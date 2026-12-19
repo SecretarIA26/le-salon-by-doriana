@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Preloader } from './components/Preloader';
 import { BookingModal } from './components/BookingModal';
+import { VirtualTryOnStudio } from './components/VirtualTryOnStudio';
 import { VersionSwitcher, type VersionId } from './components/VersionSwitcher';
 import { Version1Atelier } from './versions/Version1Atelier';
 import { Version2Vogue } from './versions/Version2Vogue';
@@ -20,9 +21,16 @@ function getInitialVersion(): VersionId {
   return 1;
 }
 
+function getInitialMirrorOpen(): boolean {
+  if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  return params.get('miroir') === '1' || params.get('tryon') === '1';
+}
+
 export const App: React.FC = () => {
   const [activeVersion, setActiveVersion] = useState<VersionId>(getInitialVersion);
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [tryOnOpen, setTryOnOpen] = useState<boolean>(getInitialMirrorOpen);
   const [selectedService, setSelectedService] = useState<string | undefined>(undefined);
 
   const openBooking = (service?: string) => {
@@ -55,7 +63,6 @@ export const App: React.FC = () => {
     gsap.ticker.add(tickerFn);
     gsap.ticker.lagSmoothing(0);
 
-    // Refresh ScrollTrigger measurements when version changes
     const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 120);
 
     return () => {
@@ -74,7 +81,17 @@ export const App: React.FC = () => {
       {activeVersion === 3 && <Version3Palais onOpenBooking={openBooking} />}
       {activeVersion === 4 && <Version4Joaillerie onOpenBooking={openBooking} />}
 
-      <VersionSwitcher activeVersion={activeVersion} onSelect={handleSelectVersion} />
+      <VersionSwitcher
+        activeVersion={activeVersion}
+        onSelect={handleSelectVersion}
+        onOpenTryOn={() => setTryOnOpen(true)}
+      />
+
+      <VirtualTryOnStudio
+        open={tryOnOpen}
+        onClose={() => setTryOnOpen(false)}
+        onBookLook={(serviceLabel) => openBooking(serviceLabel)}
+      />
 
       <BookingModal
         open={bookingOpen}
