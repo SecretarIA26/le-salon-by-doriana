@@ -1,0 +1,88 @@
+import React, { useEffect, useState } from 'react';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Preloader } from './components/Preloader';
+import { BookingModal } from './components/BookingModal';
+import { VersionSwitcher, type VersionId } from './components/VersionSwitcher';
+import { Version1Atelier } from './versions/Version1Atelier';
+import { Version2Vogue } from './versions/Version2Vogue';
+import { Version3Palais } from './versions/Version3Palais';
+import { Version4Joaillerie } from './versions/Version4Joaillerie';
+
+gsap.registerPlugin(ScrollTrigger);
+
+function getInitialVersion(): VersionId {
+  if (typeof window === 'undefined') return 1;
+  const params = new URLSearchParams(window.location.search);
+  const v = Number(params.get('v'));
+  if (v === 1 || v === 2 || v === 3 || v === 4) return v;
+  return 1;
+}
+
+export const App: React.FC = () => {
+  const [activeVersion, setActiveVersion] = useState<VersionId>(getInitialVersion);
+  const [bookingOpen, setBookingOpen] = useState(false);
+  const [selectedService, setSelectedService] = useState<string | undefined>(undefined);
+
+  const openBooking = (service?: string) => {
+    setSelectedService(service);
+    setBookingOpen(true);
+  };
+
+  const handleSelectVersion = (id: VersionId) => {
+    if (id === activeVersion) return;
+    setActiveVersion(id);
+    const url = new URL(window.location.href);
+    url.searchParams.set('v', String(id));
+    window.history.replaceState({}, '', url.toString());
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
+  // Smooth inertial scrolling across all 4 versions
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const tickerFn = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(tickerFn);
+    gsap.ticker.lagSmoothing(0);
+
+    // Refresh ScrollTrigger measurements when version changes
+    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+
+    return () => {
+      window.clearTimeout(refreshTimer);
+      gsap.ticker.remove(tickerFn);
+      lenis.destroy();
+    };
+  }, [activeVersion]);
+
+  return (
+    <div className="relative min-h-screen bg-[#FAF7F5]">
+      <Preloader />
+
+      {activeVersion === 1 && <Version1Atelier onOpenBooking={openBooking} />}
+      {activeVersion === 2 && <Version2Vogue onOpenBooking={openBooking} />}
+      {activeVersion === 3 && <Version3Palais onOpenBooking={openBooking} />}
+      {activeVersion === 4 && <Version4Joaillerie onOpenBooking={openBooking} />}
+
+      <VersionSwitcher activeVersion={activeVersion} onSelect={handleSelectVersion} />
+
+      <BookingModal
+        open={bookingOpen}
+        initialService={selectedService}
+        onClose={() => setBookingOpen(false)}
+      />
+    </div>
+  );
+};
+
+export default App;

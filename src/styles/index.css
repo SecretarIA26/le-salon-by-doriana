@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #faf7f5;
+  --ivory-deep: #f5efeb;
+  --blush: #f2dce0;
+  --blush-soft: #f7eaec;
+  --blush-velvet: #e9cfd4;
+  --rosegold: #c99384;
+  --rosegold-light: #e7c3b7;
+  --rosegold-deep: #9c6b5e;
+  --taupe: #4a423d;
+  --taupe-soft: #6c625b;
+  --taupe-muted: #8e837c;
+  --pearl: rgba(255, 253, 252, 0.78);
+}
+
+@layer base {
+  html {
+    background-color: var(--ivory);
+    color: var(--taupe);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: auto;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--ivory);
+    color: var(--taupe);
+    overflow-x: hidden;
+  }
+}
+
+.font-serif-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-brand {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.font-script {
+  font-family: 'Alex Brush', cursive;
+}
+
+/* Luminous Blush Marble Surface — faithful to Le Salon by Doriana's signature visual */
+.bg-blush-marble {
+  background-color: #f6e7e9;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 12% 18%, rgba(255, 252, 251, 0.92) 0%, transparent 58%),
+    radial-gradient(ellipse 65% 55% at 88% 22%, rgba(235, 200, 206, 0.65) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 60% at 50% 85%, rgba(215, 166, 154, 0.25) 0%, transparent 65%),
+    linear-gradient(125deg, #faf5f3 0%, #f3dfe2 42%, #f8ecee 70%, #eed7da 100%);
+}
+
+/* Subtle procedural marble veining SVG overlay */
+.marble-veins {
+  position: relative;
+}
+
+.marble-veins::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Cdefs%3E%3ClinearGradient id='rg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23D6A496' stop-opacity='0.0'/%3E%3Cstop offset='40%25' stop-color='%23C99384' stop-opacity='0.55'/%3E%3Cstop offset='75%25' stop-color='%23E8C4B8' stop-opacity='0.35'/%3E%3Cstop offset='100%25' stop-color='%23C99384' stop-opacity='0.0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-50 180 C 180 120, 320 290, 560 210 C 780 135, 960 280, 1250 140' fill='none' stroke='url(%23rg)' stroke-width='1.8'/%3E%3Cpath d='M-40 520 C 210 440, 420 620, 680 510 C 920 410, 1060 540, 1260 460' fill='none' stroke='url(%23rg)' stroke-width='1.3'/%3E%3Cpath d='M220 -20 C 310 210, 460 360, 610 540 C 720 670, 810 740, 920 830' fill='none' stroke='url(%23rg)' stroke-width='1.1' opacity='0.65'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Brushed Rose Gold Metallic Text & Hairlines (Balmain Hair Couture CGI feel) */
+.text-rosegold-metallic {
+  background: linear-gradient(
+    115deg,
+    #9e6b5e 0%,
+    #c99384 28%,
+    #f0d3c8 50%,
+    #c3897a 72%,
+    #8d5c50 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-rosegold-metallic {
+  background: linear-gradient(
+    120deg,
+    #b67d6e 0%,
+    #d8a799 35%,
+    #f0d4ca 52%,
+    #c99081 74%,
+    #a56e60 100%
+  );
+}
+
+.border-rosegold-hairline {
+  border-color: rgba(201, 147, 132, 0.34);
+}
+
+/* Luxury Frosted Pearl Glass */
+.glass-pearl {
+  background: rgba(255, 253, 252, 0.74);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  border: 1px solid rgba(201, 147, 132, 0.25);
+  box-shadow:
+    0 20px 50px -20px rgba(74, 66, 61, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Couture Button Sheen */
+.btn-couture {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+.btn-couture::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -120%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 80%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-couture:hover::after {
+  left: 150%;
+}
+
+.btn-couture:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -12px rgba(156, 107, 94, 0.35);
+}
+
+/* Infinite Couture Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle luxury float */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@keyframes scaleX {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* 3D Perspective Helper */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #faf7f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #e0b8ac, #c99384);
+  border-radius: 999px;
+}
