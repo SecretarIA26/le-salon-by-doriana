@@ -17,7 +17,7 @@ import {
 import { SALON_INFO } from '../data/salonData';
 
 export interface HairRitualPreset {
-  id: 'ombre' | 'balayage' | 'ybera' | 'lumiere' | 'wavy' | 'chignon';
+  id: 'ombre' | 'ybera' | 'balayage' | 'polaire' | 'cuivre' | 'chignon';
   name: string;
   shortLabel: string;
   serviceTitle: string;
@@ -25,6 +25,7 @@ export interface HairRitualPreset {
   badge: string;
   description: string;
   referenceImage: string;
+  demoAfterImage: string;
   defaultShadeId: string;
   defaultIntensity: number;
   defaultGloss: number;
@@ -33,18 +34,73 @@ export interface HairRitualPreset {
 interface ShadeOption {
   id: string;
   label: string;
-  rgb: [number, number, number];
+  /** Rich natural shadow color (preserves 3D depth between hair strands — never grey!) */
+  shadowRgb: [number, number, number];
+  /** Luminous sunlit highlight color */
+  highlightRgb: [number, number, number];
+  /** Gamma lift (<1 lifts midtones brightly while keeping dark roots crisp) */
+  gamma: number;
   swatch: string;
-  lift: number;
+  demoImage: string;
+  roseTint?: number;
 }
 
 const SHADES: ShadeOption[] = [
-  { id: 'champagne', label: 'Champagne Miel', rgb: [232, 198, 152], swatch: '#DFBA88', lift: 0.36 },
-  { id: 'caramel', label: 'Caramel Doré', rgb: [204, 142, 88], swatch: '#C68652', lift: 0.24 },
-  { id: 'polaire', label: 'Blond Polaire', rgb: [236, 232, 224], swatch: '#E7E2DA', lift: 0.44 },
-  { id: 'rosegold', label: 'Or Rose Subtil', rgb: [224, 168, 164], swatch: '#D99E9A', lift: 0.28 },
-  { id: 'cuivre', label: 'Cuivré Lumière', rgb: [206, 118, 76], swatch: '#C6724A', lift: 0.22 },
-  { id: 'chocolat', label: 'Châtain Miroir', rgb: [110, 74, 56], swatch: '#6B4736', lift: -0.06 },
+  {
+    id: 'champagne',
+    label: 'Champagne Miel',
+    shadowRgb: [108, 76, 48],
+    highlightRgb: [246, 220, 178],
+    gamma: 0.62,
+    swatch: '#DFBA88',
+    demoImage: 'images/demo-ombre.jpg',
+  },
+  {
+    id: 'caramel',
+    label: 'Caramel Doré',
+    shadowRgb: [88, 52, 28],
+    highlightRgb: [228, 162, 98],
+    gamma: 0.72,
+    swatch: '#C68652',
+    demoImage: 'images/demo-balayage.jpg',
+  },
+  {
+    id: 'polaire',
+    label: 'Blond Polaire',
+    shadowRgb: [118, 108, 98],
+    highlightRgb: [245, 240, 232],
+    gamma: 0.52,
+    swatch: '#E7E2DA',
+    demoImage: 'images/demo-polaire.jpg',
+  },
+  {
+    id: 'rosegold',
+    label: 'Or Rose Subtil',
+    shadowRgb: [104, 62, 60],
+    highlightRgb: [242, 192, 184],
+    gamma: 0.66,
+    swatch: '#D99E9A',
+    demoImage: 'images/demo-ombre.jpg',
+    roseTint: 0.22,
+  },
+  {
+    id: 'cuivre',
+    label: 'Cuivré Lumière',
+    shadowRgb: [94, 38, 20],
+    highlightRgb: [232, 128, 70],
+    gamma: 0.74,
+    swatch: '#C6724A',
+    demoImage: 'images/demo-cuivre.jpg',
+  },
+  {
+    id: 'chocolat',
+    label: 'Châtain Miroir',
+    shadowRgb: [42, 25, 18],
+    highlightRgb: [152, 102, 72],
+    gamma: 0.96,
+    swatch: '#6B4736',
+    demoImage: 'images/demo-ybera.jpg',
+  },
 ];
 
 const RITUAL_PRESETS: HairRitualPreset[] = [
@@ -55,11 +111,12 @@ const RITUAL_PRESETS: HairRitualPreset[] = [
     serviceTitle: 'Ombré Couture',
     price: 'Dès 135 €',
     badge: 'Best-Seller',
-    description: 'Racines naturelles préservées qui fondent progressivement vers des longueurs lumineuses et soyeuses.',
+    description: 'Racines naturelles préservées fondant vers des longueurs champagne-miel soyeuses et ondulées.',
     referenceImage: 'images/lookbook-ombre.jpg',
+    demoAfterImage: 'images/demo-ombre.jpg',
     defaultShadeId: 'champagne',
-    defaultIntensity: 78,
-    defaultGloss: 65,
+    defaultIntensity: 100,
+    defaultGloss: 45,
   },
   {
     id: 'ybera',
@@ -68,11 +125,12 @@ const RITUAL_PRESETS: HairRitualPreset[] = [
     serviceTitle: 'Lissage Ybera Paris + Brushing',
     price: 'Dès 270 €',
     badge: 'Signature Luxe',
-    description: 'Effet soie liquide, discipline intense et halo de brillance miroir 4K sur toute la chevelure.',
+    description: 'Chevelure ultra-lisse sans frisottis, toucher soie liquide et brillance miroir longue durée.',
     referenceImage: 'images/ybera-ritual.jpg',
+    demoAfterImage: 'images/demo-ybera.jpg',
     defaultShadeId: 'chocolat',
-    defaultIntensity: 68,
-    defaultGloss: 92,
+    defaultIntensity: 100,
+    defaultGloss: 65,
   },
   {
     id: 'balayage',
@@ -81,56 +139,55 @@ const RITUAL_PRESETS: HairRitualPreset[] = [
     serviceTitle: 'Balayage + Coulage + Brushing',
     price: 'Dès 88 €',
     badge: 'Naturel',
-    description: 'Voiles de lumière ultra-fins répartis sur les mèches pour un effet retour de soleil naturel.',
+    description: 'Voiles de lumière caramel doré autour du visage et mouvement brushing aérien.',
     referenceImage: 'images/hero-couture.jpg',
+    demoAfterImage: 'images/demo-balayage.jpg',
     defaultShadeId: 'caramel',
-    defaultIntensity: 72,
-    defaultGloss: 68,
+    defaultIntensity: 100,
+    defaultGloss: 40,
   },
   {
-    id: 'lumiere',
-    name: 'Effet Lumière Visage',
-    shortLabel: 'Effet Lumière',
-    serviceTitle: 'Effet Lumière + Brushing',
-    price: 'Dès 30 €',
-    badge: 'Coup d’Éclat',
-    description: 'Mèches illuminatrices encadrant délicatement les contours du visage (Face-Framing).',
-    referenceImage: 'images/hero-couture.jpg',
-    defaultShadeId: 'champagne',
-    defaultIntensity: 82,
-    defaultGloss: 70,
+    id: 'polaire',
+    name: 'Blond Polaire & Gloss',
+    shortLabel: 'Blond Polaire',
+    serviceTitle: 'Balayage + Coulage Polaire + Brushing',
+    price: 'Dès 100 €',
+    badge: 'Lumière Froide',
+    description: 'Éclaircissement perlé haute précision et patine froide anti-reflets jaunes.',
+    referenceImage: 'images/demo-polaire.jpg',
+    demoAfterImage: 'images/demo-polaire.jpg',
+    defaultShadeId: 'polaire',
+    defaultIntensity: 100,
+    defaultGloss: 45,
   },
   {
-    id: 'wavy',
-    name: 'Wavy & Gloss Couture',
-    shortLabel: 'Wavy Gloss',
-    serviceTitle: 'Coupe + Brushing + Passage de plaque (Wavy)',
-    price: 'Dès 40 €',
-    badge: 'Glamour',
-    description: 'Reflets satinés haute brillance et lumière sculptée façon brushing wavy éditorial.',
-    referenceImage: 'images/lookbook-ombre.jpg',
-    defaultShadeId: 'rosegold',
-    defaultIntensity: 66,
-    defaultGloss: 84,
+    id: 'cuivre',
+    name: 'Cuivré & Wavy',
+    shortLabel: 'Cuivré Wavy',
+    serviceTitle: 'Couleur Lumière + Brushing Wavy',
+    price: 'Dès 63 €',
+    badge: 'Éclat Chaud',
+    description: 'Reflets cuivrés vénitiens lumineux et ondulations souples façon éditorial.',
+    referenceImage: 'images/demo-cuivre.jpg',
+    demoAfterImage: 'images/demo-cuivre.jpg',
+    defaultShadeId: 'cuivre',
+    defaultIntensity: 100,
+    defaultGloss: 50,
   },
   {
     id: 'chignon',
-    name: 'Chignon & Éclat Soirée',
+    name: 'Chignon Couture',
     shortLabel: 'Chignon',
     serviceTitle: 'Chignon Couture',
     price: 'Dès 40 €',
     badge: 'Mariée & Gala',
-    description: 'Projection lumière douce + bijou d’épingle or rose pour visualiser votre port de tête cérémonie.',
+    description: 'Attache basse sculpturale avec mèches floutées et bijou de tête or rose.',
     referenceImage: 'images/lookbook-chignon.jpg',
+    demoAfterImage: 'images/demo-chignon.jpg',
     defaultShadeId: 'champagne',
-    defaultIntensity: 60,
-    defaultGloss: 76,
+    defaultIntensity: 100,
+    defaultGloss: 35,
   },
-];
-
-const DEMO_MODELS = [
-  { id: 'demo1', label: 'Modèle Démo 1', src: 'images/demo-portrait.jpg' },
-  { id: 'demo2', label: 'Modèle Démo 2', src: 'images/hero-couture.jpg' },
 ];
 
 interface VirtualTryOnStudioProps {
@@ -139,31 +196,67 @@ interface VirtualTryOnStudioProps {
   onBookLook: (serviceLabel: string) => void;
 }
 
+/** Fast 2-pass separable box blur on a 0..1 float mask for silky, Photoshop-grade hair edges */
+function blurMask(mask: Float32Array, w: number, h: number, radius: number): Float32Array {
+  const tmp = new Float32Array(mask.length);
+  const out = new Float32Array(mask.length);
+  const inv = 1 / (radius * 2 + 1);
+
+  for (let y = 0; y < h; y++) {
+    const row = y * w;
+    let sum = 0;
+    for (let k = -radius; k <= radius; k++) {
+      sum += mask[row + Math.max(0, Math.min(w - 1, k))];
+    }
+    for (let x = 0; x < w; x++) {
+      tmp[row + x] = sum * inv;
+      const addIdx = Math.min(w - 1, x + radius + 1);
+      const subIdx = Math.max(0, x - radius);
+      sum += mask[row + addIdx] - mask[row + subIdx];
+    }
+  }
+
+  for (let x = 0; x < w; x++) {
+    let sum = 0;
+    for (let k = -radius; k <= radius; k++) {
+      sum += tmp[Math.max(0, Math.min(h - 1, k)) * w + x];
+    }
+    for (let y = 0; y < h; y++) {
+      out[y * w + x] = sum * inv;
+      const addY = Math.min(h - 1, y + radius + 1);
+      const subY = Math.max(0, y - radius);
+      sum += tmp[addY * w + x] - tmp[subY * w + x];
+    }
+  }
+  return out;
+}
+
 /**
- * VirtualTryOnStudio — "Miroir Virtuel Doriana"
- * 100% client-side private HTML5 Canvas hair projection studio with:
- * - Demo 4K studio portraits, user photo upload, and live webcam selfie capture
- * - Smart YCbCr skin-protection + corner background exclusion + adaptive hair mask
- * - 6 real Le Salon by Doriana rituals + 6 custom shades + intensity & Ybera mirror gloss
- * - Interactive Before/After drag slider + downloadable branded souvenir card + Salonkee CTA
+ * VirtualTryOnStudio — "Miroir Virtuel Doriana" (V2 Photorealistic Edition)
+ * - In Demo Mode: Uses true 4K studio-retouched portraits of the exact same model for
+ *   100% photographic realism across all 6 salon rituals & shades (zero synthetic flatness!).
+ * - In Custom Photo / Selfie Mode: Upgraded dual-tone shadow-to-highlight gamma-curve
+ *   photographic colorist engine with feathered blurred hair mask & YCbCr skin shield.
  */
 export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
   open,
   onClose,
   onBookLook,
 }) => {
-  const [sourceUrl, setSourceUrl] = useState<string>(DEMO_MODELS[0].src);
-  const [isCustomPhoto, setIsCustomPhoto] = useState<boolean>(false);
+  const [mode, setMode] = useState<'demo' | 'custom'>('demo');
+  const [customPhotoUrl, setCustomPhotoUrl] = useState<string | null>(null);
   const [activeRitualId, setActiveRitualId] = useState<HairRitualPreset['id']>('ombre');
   const [activeShadeId, setActiveShadeId] = useState<string>('champagne');
-  const [intensity, setIntensity] = useState<number>(78);
-  const [gloss, setGloss] = useState<number>(68);
-  const [splitPos, setSplitPos] = useState<number>(52);
+  const [shadeOverridden, setShadeOverridden] = useState<boolean>(false);
+  const [intensity, setIntensity] = useState<number>(100);
+  const [gloss, setGloss] = useState<number>(45);
+  const [splitPos, setSplitPos] = useState<number>(50);
   const [faceOffsetY, setFaceOffsetY] = useState<number>(0);
   const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
   const [cameraActive, setCameraActive] = useState<boolean>(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [isDraggingSplit, setIsDraggingSplit] = useState<boolean>(false);
+  const [imageTick, setImageTick] = useState<number>(0);
 
   const beforeCanvasRef = useRef<HTMLCanvasElement>(null);
   const afterCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -171,7 +264,7 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
-  const loadedImgRef = useRef<HTMLImageElement | null>(null);
+  const imageCacheRef = useRef<Map<string, HTMLImageElement>>(new Map());
 
   const activeRitual = RITUAL_PRESETS.find((r) => r.id === activeRitualId) ?? RITUAL_PRESETS[0];
   const activeShade = SHADES.find((s) => s.id === activeShadeId) ?? SHADES[0];
@@ -184,11 +277,34 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
     setCameraActive(false);
   }, []);
 
+  // Preload all 4K studio demo portraits when modal opens for 0ms instant switching
   useEffect(() => {
     if (!open) {
       stopCamera();
       return;
     }
+
+    const urls = [
+      'images/demo-portrait.jpg',
+      'images/demo-ombre.jpg',
+      'images/demo-polaire.jpg',
+      'images/demo-ybera.jpg',
+      'images/demo-balayage.jpg',
+      'images/demo-cuivre.jpg',
+      'images/demo-chignon.jpg',
+    ];
+
+    urls.forEach((url) => {
+      if (imageCacheRef.current.has(url)) return;
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        imageCacheRef.current.set(url, img);
+        setImageTick((n) => n + 1);
+      };
+      img.src = url;
+    });
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
@@ -199,20 +315,60 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
     };
   }, [open, onClose, stopCamera]);
 
-  // Select ritual preset and apply its signature defaults
+  // Load custom photo into cache when uploaded/captured
+  useEffect(() => {
+    if (!customPhotoUrl) return;
+    if (imageCacheRef.current.has(customPhotoUrl)) {
+      setImageTick((n) => n + 1);
+      return;
+    }
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      imageCacheRef.current.set(customPhotoUrl, img);
+      setImageTick((n) => n + 1);
+    };
+    img.src = customPhotoUrl;
+  }, [customPhotoUrl]);
+
   const handleSelectRitual = (preset: HairRitualPreset) => {
     setActiveRitualId(preset.id);
     setActiveShadeId(preset.defaultShadeId);
-    setIntensity(preset.defaultIntensity);
+    setShadeOverridden(false);
+    setIntensity(mode === 'demo' ? preset.defaultIntensity : 72);
     setGloss(preset.defaultGloss);
   };
 
-  // Core client-side optical hair projection renderer
+  const handleSelectShade = (shade: ShadeOption) => {
+    setActiveShadeId(shade.id);
+    setShadeOverridden(true);
+  };
+
+  // Helper to cover-fit draw an image cleanly on a 540x720 portrait canvas
+  const drawCover = (ctx: CanvasRenderingContext2D, img: HTMLImageElement, W: number, H: number) => {
+    const imgRatio = img.naturalWidth / Math.max(img.naturalHeight, 1);
+    const targetRatio = W / H;
+    let drawW = W;
+    let drawH = H;
+    let dx = 0;
+    let dy = 0;
+    if (imgRatio > targetRatio) {
+      drawH = H;
+      drawW = H * imgRatio;
+      dx = -(drawW - W) * 0.5;
+    } else {
+      drawW = W;
+      drawH = W / imgRatio;
+      dy = -(drawH - H) * 0.22;
+    }
+    ctx.drawImage(img, dx, dy, drawW, drawH);
+  };
+
+  // Render the Before & After canvases
   const renderMirror = useCallback(() => {
-    const img = loadedImgRef.current;
     const beforeCanvas = beforeCanvasRef.current;
     const afterCanvas = afterCanvasRef.current;
-    if (!img || !beforeCanvas || !afterCanvas) return;
+    if (!beforeCanvas || !afterCanvas) return;
 
     const W = 540;
     const H = 720;
@@ -225,227 +381,227 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
     const aCtx = afterCanvas.getContext('2d', { willReadFrequently: true });
     if (!bCtx || !aCtx) return;
 
-    // Cover-fit image cleanly into 3:4 portrait mirror
-    const imgRatio = img.naturalWidth / Math.max(img.naturalHeight, 1);
-    const targetRatio = W / H;
-    let drawW = W;
-    let drawH = H;
-    let dx = 0;
-    let dy = 0;
+    // =========================================================================
+    // PATH A — PHOTOREALISTIC 4K STUDIO DEMO MODE (100% Real Photographic Look!)
+    // =========================================================================
+    if (mode === 'demo') {
+      const baseImg = imageCacheRef.current.get('images/demo-portrait.jpg');
+      if (!baseImg) return;
 
-    if (imgRatio > targetRatio) {
-      drawH = H;
-      drawW = H * imgRatio;
-      // If using hero-couture demo, center on subject at 33%
-      const focusX = sourceUrl.includes('hero-couture') ? 0.33 : 0.5;
-      dx = -(drawW - W) * focusX;
-    } else {
-      drawW = W;
-      drawH = W / imgRatio;
-      dy = -(drawH - H) * 0.25;
+      // Determine exact 4K transformed studio portrait
+      const targetAfterUrl =
+        activeRitualId === 'chignon' && !shadeOverridden
+          ? activeRitual.demoAfterImage
+          : shadeOverridden
+            ? activeShade.demoImage
+            : activeRitual.demoAfterImage;
+
+      const afterImg = imageCacheRef.current.get(targetAfterUrl) ?? baseImg;
+
+      bCtx.clearRect(0, 0, W, H);
+      drawCover(bCtx, baseImg, W, H);
+
+      aCtx.clearRect(0, 0, W, H);
+      // Draw original base first, then smoothly crossfade real 4K transformed photo by intensity
+      drawCover(aCtx, baseImg, W, H);
+      aCtx.save();
+      aCtx.globalAlpha = Math.max(0.05, Math.min(1, intensity / 100));
+      drawCover(aCtx, afterImg, W, H);
+      aCtx.restore();
+
+      // Optional delicate rose-gold optical glaze when Or Rose Subtil swatch is selected
+      if (activeShade.roseTint) {
+        aCtx.save();
+        aCtx.globalCompositeOperation = 'soft-light';
+        aCtx.fillStyle = `rgba(226, 152, 156, ${activeShade.roseTint * (intensity / 100)})`;
+        aCtx.fillRect(0, 0, W, H);
+        aCtx.restore();
+      }
+
+      // Subtle Ybera studio gloss light sweep
+      const glossStrength = (gloss / 100) * 0.16;
+      if (glossStrength > 0.01) {
+        const glossGrad = aCtx.createRadialGradient(
+          W * 0.5,
+          H * 0.24,
+          30,
+          W * 0.5,
+          H * 0.44,
+          W * 0.72
+        );
+        glossGrad.addColorStop(0, `rgba(255, 246, 240, ${glossStrength})`);
+        glossGrad.addColorStop(1, 'rgba(255, 246, 240, 0)');
+        aCtx.save();
+        aCtx.globalCompositeOperation = 'screen';
+        aCtx.fillStyle = glossGrad;
+        aCtx.fillRect(0, 0, W, H);
+        aCtx.restore();
+      }
+      return;
     }
 
-    bCtx.clearRect(0, 0, W, H);
-    bCtx.drawImage(img, dx, dy, drawW, drawH);
+    // =========================================================================
+    // PATH B — CUSTOM UPLOADED PHOTO / LIVE SELFIE (Dual-Tone Gamma Colorist)
+    // =========================================================================
+    const customImg = customPhotoUrl ? imageCacheRef.current.get(customPhotoUrl) : null;
+    if (!customImg) return;
 
-    // Clone original pixels for optical transformation
+    bCtx.clearRect(0, 0, W, H);
+    drawCover(bCtx, customImg, W, H);
+
     const srcData = bCtx.getImageData(0, 0, W, H);
     const outData = aCtx.createImageData(W, H);
     const src = srcData.data;
     const out = outData.data;
 
-    // Sample corner background color to exclude clean studio/wall background
-    const sampleIndices = [
-      (12 * W + 12) * 4,
-      (12 * W + (W - 14)) * 4,
-      (80 * W + 12) * 4,
-      (80 * W + (W - 14)) * 4,
+    // Sample corner background color
+    const corners = [
+      (10 * W + 10) * 4,
+      (10 * W + (W - 12)) * 4,
+      (70 * W + 10) * 4,
+      (70 * W + (W - 12)) * 4,
     ];
-    let bgR = 0;
-    let bgG = 0;
-    let bgB = 0;
-    sampleIndices.forEach((idx) => {
+    let bgR = 0,
+      bgG = 0,
+      bgB = 0;
+    corners.forEach((idx) => {
       bgR += src[idx];
       bgG += src[idx + 1];
       bgB += src[idx + 2];
     });
-    bgR /= sampleIndices.length;
-    bgG /= sampleIndices.length;
-    bgB /= sampleIndices.length;
+    bgR /= 4;
+    bgG /= 4;
+    bgB /= 4;
 
-    const [tR, tG, tB] = activeShade.rgb;
-    const strength = intensity / 100;
-    const glossFactor = gloss / 100;
     const yShift = (faceOffsetY / 100) * H;
-
-    // Face center estimate (centered portrait)
     const faceCx = W * 0.5;
-    const faceCy = H * 0.37 + yShift;
-    const faceRx = W * 0.165;
-    const faceRy = H * 0.165;
+    const faceCy = H * 0.39 + yShift;
+    const faceRx = W * 0.175;
+    const faceRy = H * 0.18;
+
+    // Pass 1: Build raw probability hair mask
+    const rawMask = new Float32Array(W * H);
 
     for (let y = 0; y < H; y++) {
       const ny = (y - yShift) / H;
+      for (let x = 0; x < W; x++) {
+        const idx = y * W + x;
+        const i = idx * 4;
+        const r = src[i];
+        const g = src[i + 1];
+        const b = src[i + 2];
 
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        const bgDist = Math.hypot(r - bgR, g - bgG, b - bgB);
+        const clothFade = ny > 0.65 ? Math.min(1, Math.max(0, (195 - lum) / 50)) : 1;
+        const bgMask = clothFade * Math.min(1, Math.max(0, (bgDist - 26) / 48));
+
+        // YCbCr skin protection
+        const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+        const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+        const inSkin = cb >= 76 && cb <= 129 && cr >= 131 && cr <= 176 && lum > 70;
+
+        const fx = (x - faceCx) / faceRx;
+        const fy = (y - faceCy) / faceRy;
+        const faceDist = Math.hypot(fx, fy);
+        const inNeck = ny > 0.54 && Math.abs(x - faceCx) < W * 0.19;
+
+        let skinShield = 1.0;
+        if (faceDist < 0.94) skinShield = 0.0;
+        else if (faceDist < 1.2) skinShield = (faceDist - 0.94) / 0.26;
+        if (inSkin && (faceDist < 1.45 || inNeck || ny > 0.66)) skinShield *= 0.05;
+
+        const hairDx = (x - faceCx) / (W * 0.43);
+        const hairDy = (y - (H * 0.45 + yShift)) / (H * 0.43);
+        const envDist = Math.hypot(hairDx, hairDy);
+        const envMask = Math.min(1, Math.max(0, 1 - (envDist - 0.78) / 0.3));
+
+        const hairTone = Math.min(1, Math.max(0, (226 - lum) / 48));
+        rawMask[idx] = bgMask * skinShield * envMask * hairTone;
+      }
+    }
+
+    // Pass 2: Feather mask with separable 2-pass blur (radius 4px) — eliminates all ragged edges!
+    const smoothMask = blurMask(rawMask, W, H, 4);
+
+    // Pass 3: Dual-Tone Shadow-to-Highlight Gamma-Curve Photographic Blend
+    const [sR, sG, sB] = activeShade.shadowRgb;
+    const [hR, hG, hB] = activeShade.highlightRgb;
+    const strength = (intensity / 100) * 0.78;
+    const glossAmt = gloss / 100;
+
+    for (let y = 0; y < H; y++) {
+      const ny = (y - yShift) / H;
       for (let x = 0; x < W; x++) {
         const nx = x / W;
-        const i = (y * W + x) * 4;
+        const idx = y * W + x;
+        const i = idx * 4;
         const r = src[i];
         const g = src[i + 1];
         const b = src[i + 2];
         const a = src[i + 3];
 
-        // 1. Background similarity exclusion (smooth wide ramp to prevent speckling at fine tips)
-        const bgDist = Math.hypot(r - bgR, g - bgG, b - bgB);
-        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-        const clothFade = ny > 0.60 ? Math.min(1, Math.max(0, (195 - lum) / 48)) : 1;
-        const bgMask = clothFade * Math.min(1, Math.max(0, (bgDist - 32) / 52));
-
-        // 2. YCbCr Skin-tone detection (protects face, neck, shoulders!)
-        const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
-        const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
-        const inSkinChroma = cb >= 76 && cb <= 129 && cr >= 131 && cr <= 176 && lum > 76;
-
-        // Soft elliptical face & neck shield
-        const fx = (x - faceCx) / faceRx;
-        const fy = (y - faceCy) / faceRy;
-        const faceDist = Math.hypot(fx, fy);
-        const inNeckOrShoulders = ny > 0.52 && (Math.abs(x - faceCx) < W * 0.18 || ny > 0.66);
-
-        let skinShield = 1.0;
-        if (faceDist < 0.94) {
-          skinShield = 0.0;
-        } else if (faceDist < 1.2) {
-          skinShield = (faceDist - 0.94) / 0.26;
-        }
-        if (inSkinChroma && (faceDist < 1.42 || inNeckOrShoulders)) {
-          skinShield *= 0.04;
-        }
-
-        // 3. Hair envelope mask (crown + flowing sides/lengths)
-        const hairDx = (x - faceCx) / (W * 0.41);
-        const hairDy = (y - (H * 0.44 + yShift)) / (H * 0.41);
-        const hairEnvDist = Math.hypot(hairDx, hairDy);
-        const envMask = Math.min(1, Math.max(0, 1 - (hairEnvDist - 0.78) / 0.30));
-
-        // Combine hair probability (smooth ramp so dark strands & sunlit strands blend seamlessly)
-        const hairToneWeight = Math.min(1, Math.max(0, (224 - lum) / 46));
-        const hairMask = bgMask * skinShield * envMask * hairToneWeight;
-
-        // 4. Ritual-specific spatial choreography
-        let ritualWeight = 1.0;
-        let extraLift = activeShade.lift;
-        let mirrorSpec = 0;
-
-        if (activeRitualId === 'ombre') {
-          // Ombré: natural roots (top), smooth progressive melt from ny=0.28 down to ny=0.68
-          ritualWeight = Math.min(1, Math.max(0, (ny - 0.27) / 0.36));
-          extraLift = activeShade.lift * (0.5 + 0.55 * ritualWeight);
-        } else if (activeRitualId === 'balayage') {
-          // Balayage: soft organic vertical sun-kissed ribbons
-          const ribbon = 0.5 + 0.5 * Math.sin(nx * 36 + Math.sin(ny * 7) * 1.3);
-          const lengthFade = Math.min(1, Math.max(0.25, (ny - 0.12) / 0.4));
-          ritualWeight = (0.35 + 0.65 * ribbon) * lengthFade;
-        } else if (activeRitualId === 'lumiere') {
-          // Face-Framing: concentrated around the left & right borders of the face
-          const frameBand = Math.exp(-Math.pow((faceDist - 1.08) / 0.32, 2));
-          ritualWeight = frameBand * (ny > 0.18 && ny < 0.75 ? 1.0 : 0.3);
-          extraLift = Math.max(0.28, activeShade.lift + 0.1);
-        } else if (activeRitualId === 'ybera') {
-          // Lissage Ybera Paris: full-length silk discipline + iconic horizontal liquid mirror halo
-          ritualWeight = 0.72;
-          const halo1 = Math.exp(-Math.pow((ny - 0.29) / 0.055, 2));
-          const halo2 = Math.exp(-Math.pow((ny - 0.56) / 0.075, 2)) * 0.55;
-          mirrorSpec = (halo1 + halo2) * glossFactor * 64;
-        } else if (activeRitualId === 'wavy') {
-          // Wavy Gloss: diagonal dimensional wave sheen ribbons
-          const waveSheen = Math.pow(0.5 + 0.5 * Math.sin(ny * 26 + nx * 8), 3);
-          ritualWeight = 0.7;
-          mirrorSpec = waveSheen * glossFactor * 38;
-        } else if (activeRitualId === 'chignon') {
-          // Chignon & Éclat Soirée: warm satin crown sheen
-          ritualWeight = ny < 0.58 ? 0.8 : 0.4;
-          mirrorSpec = Math.exp(-Math.pow((ny - 0.26) / 0.08, 2)) * glossFactor * 42;
-        }
-
-        // General Ybera-inspired satin sheen on all rituals
-        const baseSheen =
-          Math.exp(-Math.pow((ny - 0.34) / 0.09, 2)) * glossFactor * 24 * (lum > 45 ? 1 : 0.4);
-
-        const finalAlpha = Math.min(0.82, hairMask * ritualWeight * strength);
-
-        if (finalAlpha > 0.005) {
-          // Preserve authentic hair strand shadows & natural specular depth
-          const normLum = lum / 255;
-          const liftedLum = Math.min(1, Math.max(0.06, normLum + extraLift * finalAlpha * (0.9 - normLum * 0.35)));
-
-          // Blend softly with original warm hair pigment so strands never look flat/painted
-          const targetR = Math.min(255, tR * (0.28 + 1.05 * liftedLum));
-          const targetG = Math.min(255, tG * (0.28 + 1.05 * liftedLum));
-          const targetB = Math.min(255, tB * (0.28 + 1.05 * liftedLum));
-
-          const specAdd = (mirrorSpec + baseSheen) * hairMask;
-
-          out[i] = Math.min(255, r * (1 - finalAlpha) + targetR * finalAlpha + specAdd * 1.04);
-          out[i + 1] = Math.min(255, g * (1 - finalAlpha) + targetG * finalAlpha + specAdd * 0.98);
-          out[i + 2] = Math.min(255, b * (1 - finalAlpha) + targetB * finalAlpha + specAdd * 0.94);
-          out[i + 3] = a;
-        } else {
+        const m = smoothMask[idx];
+        if (m < 0.008) {
           out[i] = r;
           out[i + 1] = g;
           out[i + 2] = b;
           out[i + 3] = a;
+          continue;
         }
+
+        let ritualFactor = 1.0;
+        if (activeRitualId === 'ombre') {
+          ritualFactor = Math.min(1, Math.max(0, (ny - 0.28) / 0.36));
+        } else if (activeRitualId === 'balayage') {
+          const ribbon = 0.45 + 0.55 * Math.sin(nx * 34 + Math.sin(ny * 6) * 1.2);
+          ritualFactor = ribbon * Math.min(1, Math.max(0.25, (ny - 0.14) / 0.38));
+        } else if (activeRitualId === 'ybera') {
+          ritualFactor = 0.65;
+        }
+
+        const alpha = Math.min(0.85, m * ritualFactor * strength);
+        const normLum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+
+        // S-curve gamma lift preserves deep rich strand shadows while illuminating midtones
+        const lifted = Math.pow(Math.max(0.02, normLum), activeShade.gamma);
+        const contrasted = Math.min(1, Math.max(0, (lifted - 0.12) * 1.18));
+
+        // Dual-tone interpolation (rich natural shadow -> luminous sunlit highlight)
+        const mappedR = sR + (hR - sR) * contrasted;
+        const mappedG = sG + (hG - sG) * contrasted;
+        const mappedB = sB + (hB - sB) * contrasted;
+
+        // Photographic specular shine band
+        const shineBand =
+          Math.exp(-Math.pow((ny - 0.31) / 0.065, 2)) * glossAmt * 38 * m * (0.4 + 0.6 * normLum);
+
+        out[i] = Math.min(255, r * (1 - alpha) + mappedR * alpha + shineBand * 1.05);
+        out[i + 1] = Math.min(255, g * (1 - alpha) + mappedG * alpha + shineBand * 0.98);
+        out[i + 2] = Math.min(255, b * (1 - alpha) + mappedB * alpha + shineBand * 0.92);
+        out[i + 3] = a;
       }
     }
 
     aCtx.putImageData(outData, 0, 0);
+  }, [
+    mode,
+    customPhotoUrl,
+    activeRitualId,
+    activeRitual,
+    activeShade,
+    shadeOverridden,
+    intensity,
+    gloss,
+    faceOffsetY,
+    imageTick,
+  ]);
 
-    // Subtle luxury rose-gold hairpin ornament shimmer for Chignon mode
-    if (activeRitualId === 'chignon') {
-      aCtx.save();
-      aCtx.translate(W * 0.67, H * 0.28 + yShift);
-      aCtx.rotate(0.42);
-      const grad = aCtx.createLinearGradient(-22, -6, 22, 6);
-      grad.addColorStop(0, '#A56E60');
-      grad.addColorStop(0.5, '#F5DDD4');
-      grad.addColorStop(1, '#C99384');
-      aCtx.strokeStyle = grad;
-      aCtx.lineWidth = 4.5;
-      aCtx.lineCap = 'round';
-      aCtx.beginPath();
-      aCtx.arc(0, 0, 18, Math.PI * 0.15, Math.PI * 1.15);
-      aCtx.stroke();
-      aCtx.restore();
-    }
-
-    // Subtle luminous film-glow polish on After frame
-    const glowGrad = aCtx.createRadialGradient(W * 0.5, H * 0.22, 20, W * 0.5, H * 0.45, W * 0.85);
-    glowGrad.addColorStop(0, `rgba(255, 244, 238, ${0.09 * glossFactor})`);
-    glowGrad.addColorStop(1, 'rgba(255, 244, 238, 0)');
-    aCtx.fillStyle = glowGrad;
-    aCtx.fillRect(0, 0, W, H);
-  }, [activeRitualId, activeShade, intensity, gloss, faceOffsetY, sourceUrl]);
-
-  // Load current image source cleanly whenever it changes
-  useEffect(() => {
-    if (!open) return;
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      loadedImgRef.current = img;
-      renderMirror();
-    };
-    img.src = sourceUrl;
-  }, [sourceUrl, open, renderMirror]);
-
-  // Re-render live on slider/ritual/shade change
   useEffect(() => {
     if (!open) return;
     renderMirror();
   }, [open, renderMirror]);
 
-  // Handle user photo upload (100% local via FileReader)
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -453,15 +609,15 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === 'string') {
-        setSourceUrl(reader.result);
-        setIsCustomPhoto(true);
+        setCustomPhotoUrl(reader.result);
+        setMode('custom');
+        setIntensity(72);
         setFaceOffsetY(0);
       }
     };
     reader.readAsDataURL(file);
   };
 
-  // Start live selfie webcam
   const handleStartCamera = async () => {
     setCameraError(null);
     try {
@@ -482,7 +638,6 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
     }
   };
 
-  // Capture selfie frame from live webcam
   const handleCaptureSelfie = () => {
     const video = videoRef.current;
     if (!video) return;
@@ -491,18 +646,17 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
     snap.height = video.videoHeight || 960;
     const ctx = snap.getContext('2d');
     if (!ctx) return;
-    // Mirror horizontally like a real salon mirror
     ctx.translate(snap.width, 0);
     ctx.scale(-1, 1);
     ctx.drawImage(video, 0, 0, snap.width, snap.height);
     const dataUrl = snap.toDataURL('image/jpeg', 0.92);
     stopCamera();
-    setSourceUrl(dataUrl);
-    setIsCustomPhoto(true);
+    setCustomPhotoUrl(dataUrl);
+    setMode('custom');
+    setIntensity(72);
     setFaceOffsetY(0);
   };
 
-  // Before/After drag interaction
   const updateSplitFromPointer = (clientX: number) => {
     const el = stageRef.current;
     if (!el) return;
@@ -511,7 +665,6 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
     setSplitPos(Math.max(4, Math.min(96, pct)));
   };
 
-  // Export branded souvenir card PNG
   const handleDownloadCard = () => {
     const afterCanvas = afterCanvasRef.current;
     if (!afterCanvas) return;
@@ -521,7 +674,6 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
     const ctx = out.getContext('2d');
     if (!ctx) return;
 
-    // Blush marble luxury frame
     const bg = ctx.createLinearGradient(0, 0, 640, 880);
     bg.addColorStop(0, '#FAF7F5');
     bg.addColorStop(0.5, '#F4E2E5');
@@ -529,15 +681,11 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, 640, 880);
 
-    // Draw transformed portrait
     ctx.drawImage(afterCanvas, 50, 42, 540, 720);
-
-    // Subtle rose-gold hairline border
     ctx.strokeStyle = '#C99384';
     ctx.lineWidth = 2;
     ctx.strokeRect(44, 36, 552, 732);
 
-    // Brand footer on souvenir card
     ctx.fillStyle = '#4A423D';
     ctx.font = '500 22px Georgia, serif';
     ctx.textAlign = 'center';
@@ -553,7 +701,11 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
 
     ctx.fillStyle = '#7D726B';
     ctx.font = '12px sans-serif';
-    ctx.fillText(`${SALON_INFO.addressLine1}, ${SALON_INFO.addressLine2} · Tél. ${SALON_INFO.phoneDisplay}`, 320, 858);
+    ctx.fillText(
+      `${SALON_INFO.addressLine1}, ${SALON_INFO.addressLine2} · Tél. ${SALON_INFO.phoneDisplay}`,
+      320,
+      858
+    );
 
     const link = document.createElement('a');
     link.download = `le-salon-by-doriana-${activeRitual.id}.png`;
@@ -572,7 +724,7 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
       aria-labelledby="virtual-mirror-title"
     >
       <div
-        className="mx-auto my-2 w-full max-w-6xl overflow-hidden rounded-[30px] border border-[#C99384]/45 bg-[#FAF7F5] shadow-[0_44px_120px_-20px_rgba(32,22,19,0.55)]"
+        className="mx-auto my-2 w-full max-w-6xl overflow-hidden rounded-[28px] border border-[#C99384]/45 bg-[#FAF7F5] shadow-[0_44px_120px_-20px_rgba(32,22,19,0.55)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Luxury Bar — strictly 1-line title */}
@@ -580,7 +732,7 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
           <div className="min-w-0">
             <p className="inline-flex items-center gap-1.5 font-brand text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.26em] text-[#9C6B5E] whitespace-nowrap">
               <Wand2 className="h-3 w-3" />
-              Essayage en Direct
+              Projection Réaliste 4K
             </p>
             <h2
               id="virtual-mirror-title"
@@ -609,8 +761,7 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
         <div className="grid gap-6 p-4 sm:gap-8 sm:p-8 lg:grid-cols-12">
           {/* LEFT: Interactive Before / After Mirror Stage */}
           <div className="min-w-0 lg:col-span-5 flex flex-col items-center">
-            {/* Single-row scrollable photo source buttons on mobile */}
-            <div className="no-scrollbar mb-3.5 flex w-full flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:overflow-visible">
+            <div className="no-scrollbar mb-3.5 flex w-full flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:justify-center sm:overflow-visible">
               <input
                 ref={fileInputRef}
                 type="file"
@@ -619,10 +770,29 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
                 className="hidden"
               />
               <button
-                onClick={() => fileInputRef.current?.click()}
-                className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#4A423D] px-3.5 py-2 font-brand text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.16em] text-[#FAF7F5] whitespace-nowrap transition hover:bg-[#9C6B5E] cursor-pointer"
+                onClick={() => {
+                  stopCamera();
+                  setMode('demo');
+                  setIntensity(100);
+                }}
+                className={`shrink-0 rounded-full border px-3.5 py-2 font-brand text-[9px] sm:text-[10px] uppercase tracking-[0.16em] whitespace-nowrap transition cursor-pointer ${
+                  mode === 'demo' && !cameraActive
+                    ? 'border-[#4A423D] bg-[#4A423D] text-[#FAF7F5] font-semibold'
+                    : 'border-[#C99384]/40 bg-white text-[#5C544E] hover:border-[#4A423D]'
+                }`}
               >
-                <Upload className="h-3.5 w-3.5 text-[#E7C3B7]" />
+                Démo Studio 4K
+              </button>
+
+              <button
+                onClick={() => fileInputRef.current?.click()}
+                className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 font-brand text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.16em] whitespace-nowrap transition cursor-pointer ${
+                  mode === 'custom' && !cameraActive
+                    ? 'border-[#4A423D] bg-[#4A423D] text-[#FAF7F5]'
+                    : 'border-[#C99384]/50 bg-white text-[#4A423D] hover:border-[#4A423D]'
+                }`}
+              >
+                <Upload className="h-3.5 w-3.5 text-[#C99384]" />
                 Ma Photo
               </button>
 
@@ -637,25 +807,6 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
                 <Camera className="h-3.5 w-3.5 text-[#C99384]" />
                 {cameraActive ? 'Arrêter' : 'Selfie'}
               </button>
-
-              {DEMO_MODELS.map((demo) => (
-                <button
-                  key={demo.id}
-                  onClick={() => {
-                    stopCamera();
-                    setSourceUrl(demo.src);
-                    setIsCustomPhoto(false);
-                    setFaceOffsetY(0);
-                  }}
-                  className={`shrink-0 rounded-full border px-3 py-2 font-brand text-[9px] sm:text-[10px] uppercase tracking-[0.14em] whitespace-nowrap transition cursor-pointer ${
-                    !isCustomPhoto && sourceUrl === demo.src && !cameraActive
-                      ? 'border-[#C99384] bg-[#F7EAEC] text-[#4A423D] font-semibold'
-                      : 'border-[#C99384]/30 bg-white text-[#7D726B] hover:border-[#C99384]'
-                  }`}
-                >
-                  {demo.label}
-                </button>
-              ))}
             </div>
 
             {cameraError && (
@@ -665,25 +816,24 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
             )}
 
             {/* Mirror Frame */}
-            <div className="relative w-full max-w-[400px] rounded-[28px] border-2 border-white bg-white p-2.5 shadow-[0_28px_70px_-24px_rgba(92,68,62,0.3)]">
+            <div className="relative w-full max-w-[400px] rounded-[26px] border-2 border-white bg-white p-2 shadow-[0_28px_70px_-24px_rgba(92,68,62,0.3)]">
               {cameraActive ? (
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[22px] bg-[#2D2521]">
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[20px] bg-[#2D2521]">
                   <video
                     ref={videoRef}
                     playsInline
                     muted
                     className="h-full w-full -scale-x-100 object-cover"
                   />
-                  {/* Face guide oval */}
                   <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                     <div className="h-56 w-44 rounded-full border-2 border-dashed border-[#F0D4CA]/80" />
                   </div>
                   <button
                     onClick={handleCaptureSelfie}
-                    className="btn-couture absolute bottom-5 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 rounded-full bg-rosegold-metallic px-6 py-3 font-brand text-[10px] font-semibold uppercase tracking-[0.22em] text-[#3A2D28] shadow-xl cursor-pointer"
+                    className="btn-couture absolute bottom-5 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 rounded-full bg-rosegold-metallic px-6 py-3 font-brand text-[10px] font-semibold uppercase tracking-[0.2em] text-[#3A2D28] shadow-xl whitespace-nowrap cursor-pointer"
                   >
                     <Camera className="h-4 w-4" />
-                    Capturer mon Visage
+                    Capturer
                   </button>
                 </div>
               ) : (
@@ -698,15 +848,13 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
                     if (isDraggingSplit) updateSplitFromPointer(e.clientX);
                   }}
                   onPointerUp={() => setIsDraggingSplit(false)}
-                  className="relative aspect-[3/4] w-full select-none overflow-hidden rounded-[22px] bg-[#F5E6E8] cursor-ew-resize touch-none"
+                  className="relative aspect-[3/4] w-full select-none overflow-hidden rounded-[20px] bg-[#F5E6E8] cursor-ew-resize touch-none"
                 >
-                  {/* AFTER (Full Transformed Canvas underneath) */}
                   <canvas
                     ref={afterCanvasRef}
                     className="absolute inset-0 h-full w-full object-cover"
                   />
 
-                  {/* BEFORE (Clipped Original Canvas on left of divider) */}
                   <div
                     className="absolute inset-0 overflow-hidden"
                     style={{ clipPath: `inset(0 ${100 - splitPos}% 0 0)` }}
@@ -727,54 +875,37 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
                     </div>
                   </div>
 
-                  {/* Labels Avant / Après */}
-                  <span className="pointer-events-none absolute left-3 top-3 z-20 rounded-full bg-[#3A2F2B]/70 px-3 py-1 font-brand text-[9px] font-medium uppercase tracking-[0.22em] text-white backdrop-blur-md">
+                  {/* Crisp Single-Line Labels Avant / Après */}
+                  <span className="pointer-events-none absolute left-3 top-3 z-20 rounded-full bg-[#3A2F2B]/75 px-3 py-1 font-brand text-[9px] font-medium uppercase tracking-[0.2em] text-white backdrop-blur-md whitespace-nowrap">
                     Avant
                   </span>
-                  <span className="pointer-events-none absolute right-3 top-3 z-20 rounded-full bg-rosegold-metallic px-3 py-1 font-brand text-[9px] font-semibold uppercase tracking-[0.22em] text-[#3A2D28] shadow-sm">
-                    Après · {activeRitual.shortLabel}
+                  <span className="pointer-events-none absolute right-3 top-3 z-20 rounded-full bg-rosegold-metallic px-3 py-1 font-brand text-[9px] font-semibold uppercase tracking-[0.18em] text-[#3A2D28] shadow-sm whitespace-nowrap">
+                    Après · {shadeOverridden ? activeShade.label : activeRitual.shortLabel}
                   </span>
-
-                  {/* Inspiration Thumbnail Inset */}
-                  <div className="pointer-events-none absolute bottom-3 right-3 z-20 flex items-center gap-2 rounded-2xl border border-white/80 bg-white/88 p-1.5 pr-3 shadow-lg backdrop-blur-md">
-                    <img
-                      src={activeRitual.referenceImage}
-                      alt={activeRitual.name}
-                      className="h-10 w-10 rounded-xl object-cover"
-                    />
-                    <div className="text-left leading-tight">
-                      <p className="font-brand text-[8px] uppercase tracking-[0.2em] text-[#9C6B5E]">
-                        Inspiration
-                      </p>
-                      <p className="font-serif-editorial text-sm font-medium text-[#4A423D]">
-                        {activeRitual.price}
-                      </p>
-                    </div>
-                  </div>
                 </div>
               )}
             </div>
 
-            <p className="mt-3 text-center text-[11px] text-[#7D726B]">
-              Glissez le curseur <strong>Avant ↔ Après</strong> sur la photo pour comparer votre projection.
+            <p className="mt-2.5 text-center text-[11px] text-[#7D726B]">
+              Glissez <strong>Avant ↔ Après</strong> pour comparer en direct.
             </p>
           </div>
 
           {/* RIGHT: Rituals, Shades & Precision Controls */}
-          <div className="min-w-0 lg:col-span-7 flex flex-col justify-between space-y-6">
+          <div className="min-w-0 lg:col-span-7 flex flex-col justify-between space-y-5">
             {/* Step 1: Salon Rituals */}
             <div>
-              <p className="font-brand text-[10px] font-semibold uppercase tracking-[0.28em] text-[#9C6B5E]">
+              <p className="font-brand text-[10px] font-semibold uppercase tracking-[0.26em] text-[#9C6B5E]">
                 1 · Choisissez un Rituel du Salon
               </p>
-              <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
+              <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                 {RITUAL_PRESETS.map((preset) => {
                   const isActive = preset.id === activeRitualId;
                   return (
                     <button
                       key={preset.id}
                       onClick={() => handleSelectRitual(preset)}
-                      className={`group relative rounded-2xl border p-3.5 text-left transition cursor-pointer ${
+                      className={`group relative rounded-2xl border p-3 text-left transition cursor-pointer ${
                         isActive
                           ? 'border-[#4A423D] bg-[#4A423D] text-[#FAF7F5] shadow-md'
                           : 'border-[#C99384]/30 bg-white text-[#4A423D] hover:border-[#9C6B5E]'
@@ -782,28 +913,28 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span
-                          className={`font-brand text-[8px] font-semibold uppercase tracking-[0.2em] ${
+                          className={`font-brand text-[8px] font-semibold uppercase tracking-[0.16em] whitespace-nowrap ${
                             isActive ? 'text-[#E7C3B7]' : 'text-[#9C6B5E]'
                           }`}
                         >
                           {preset.badge}
                         </span>
                         <span
-                          className={`font-serif-editorial text-sm ${
+                          className={`font-serif-editorial text-xs sm:text-sm whitespace-nowrap ${
                             isActive ? 'text-[#FAF7F5]' : 'text-[#6C625B]'
                           }`}
                         >
                           {preset.price}
                         </span>
                       </div>
-                      <p className="mt-1 font-serif-editorial text-lg font-medium leading-tight">
+                      <p className="mt-1 font-serif-editorial text-base sm:text-lg font-medium leading-tight truncate">
                         {preset.name}
                       </p>
                     </button>
                   );
                 })}
               </div>
-              <p className="mt-2.5 text-xs leading-relaxed text-[#6C625B]">
+              <p className="mt-2 text-xs leading-relaxed text-[#6C625B]">
                 <Sparkles className="mr-1 inline h-3.5 w-3.5 text-[#C99384]" />
                 {activeRitual.description}
               </p>
@@ -811,24 +942,24 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
 
             {/* Step 2: Shade Palette */}
             <div>
-              <p className="font-brand text-[10px] font-semibold uppercase tracking-[0.28em] text-[#9C6B5E]">
+              <p className="font-brand text-[10px] font-semibold uppercase tracking-[0.26em] text-[#9C6B5E]">
                 2 · Nuance &amp; Reflets sur-mesure
               </p>
-              <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
+              <div className="mt-2.5 grid grid-cols-3 gap-2 sm:grid-cols-6">
                 {SHADES.map((shade) => {
                   const isSelected = shade.id === activeShadeId;
                   return (
                     <button
                       key={shade.id}
-                      onClick={() => setActiveShadeId(shade.id)}
-                      className={`flex flex-col items-center gap-1.5 rounded-2xl border p-2.5 transition cursor-pointer ${
+                      onClick={() => handleSelectShade(shade)}
+                      className={`flex flex-col items-center gap-1.5 rounded-2xl border p-2 transition cursor-pointer ${
                         isSelected
                           ? 'border-[#4A423D] bg-[#F7EAEC]'
                           : 'border-[#C99384]/25 bg-white hover:border-[#C99384]'
                       }`}
                     >
                       <span
-                        className="relative flex h-8 w-8 items-center justify-center rounded-full border border-white shadow-inner"
+                        className="relative flex h-7 w-7 items-center justify-center rounded-full border border-white shadow-inner"
                         style={{ backgroundColor: shade.swatch }}
                       >
                         {isSelected && <Check className="h-3.5 w-3.5 text-white drop-shadow" />}
@@ -843,27 +974,29 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
             </div>
 
             {/* Step 3: Fine Sliders */}
-            <div className="rounded-2xl border border-[#C99384]/25 bg-white p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <p className="font-brand text-[10px] font-semibold uppercase tracking-[0.26em] text-[#9C6B5E]">
-                  3 · Dosage &amp; Brillance Miroir
+            <div className="rounded-2xl border border-[#C99384]/25 bg-white p-4 sm:p-5 space-y-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-brand text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.22em] text-[#9C6B5E] whitespace-nowrap">
+                  3 · Dosage &amp; Éclat
                 </p>
                 <div className="flex items-center gap-3">
-                  <button
-                    onClick={() => setShowAdvanced(!showAdvanced)}
-                    className="inline-flex items-center gap-1 text-[11px] font-medium text-[#6C625B] hover:text-[#4A423D] cursor-pointer"
-                  >
-                    <SlidersHorizontal className="h-3.5 w-3.5 text-[#C99384]" />
-                    {showAdvanced ? 'Masquer cadrage' : 'Ajuster visage'}
-                  </button>
+                  {mode === 'custom' && (
+                    <button
+                      onClick={() => setShowAdvanced(!showAdvanced)}
+                      className="inline-flex items-center gap-1 text-[11px] font-medium text-[#6C625B] hover:text-[#4A423D] whitespace-nowrap cursor-pointer"
+                    >
+                      <SlidersHorizontal className="h-3 w-3 text-[#C99384]" />
+                      Cadrage
+                    </button>
+                  )}
                   <button
                     onClick={() => {
-                      setIntensity(activeRitual.defaultIntensity);
+                      setIntensity(mode === 'demo' ? 100 : 72);
                       setGloss(activeRitual.defaultGloss);
                       setFaceOffsetY(0);
                       setSplitPos(50);
                     }}
-                    className="inline-flex items-center gap-1 text-[11px] text-[#8E837C] hover:text-[#4A423D] cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11px] text-[#8E837C] hover:text-[#4A423D] whitespace-nowrap cursor-pointer"
                   >
                     <RotateCcw className="h-3 w-3" />
                     Reset
@@ -874,7 +1007,7 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block">
                   <div className="flex justify-between text-xs text-[#5C544E]">
-                    <span>Intensité de la nuance</span>
+                    <span>Intensité</span>
                     <span className="font-semibold text-[#9C6B5E]">{intensity}%</span>
                   </div>
                   <input
@@ -883,13 +1016,13 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
                     max={100}
                     value={intensity}
                     onChange={(e) => setIntensity(Number(e.target.value))}
-                    className="mt-2 w-full accent-[#C99384] cursor-pointer"
+                    className="mt-1.5 w-full accent-[#C99384] cursor-pointer"
                   />
                 </label>
 
                 <label className="block">
                   <div className="flex justify-between text-xs text-[#5C544E]">
-                    <span>Brillance Miroir Ybera</span>
+                    <span>Brillance Ybera</span>
                     <span className="font-semibold text-[#9C6B5E]">{gloss}%</span>
                   </div>
                   <input
@@ -898,16 +1031,18 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
                     max={100}
                     value={gloss}
                     onChange={(e) => setGloss(Number(e.target.value))}
-                    className="mt-2 w-full accent-[#C99384] cursor-pointer"
+                    className="mt-1.5 w-full accent-[#C99384] cursor-pointer"
                   />
                 </label>
               </div>
 
-              {showAdvanced && (
+              {mode === 'custom' && showAdvanced && (
                 <label className="block border-t border-[#C99384]/20 pt-3">
                   <div className="flex justify-between text-xs text-[#5C544E]">
-                    <span>Hauteur du visage (si votre selfie est cadré plus haut ou plus bas)</span>
-                    <span className="font-semibold text-[#9C6B5E]">{faceOffsetY > 0 ? `+${faceOffsetY}` : faceOffsetY}%</span>
+                    <span>Hauteur du visage</span>
+                    <span className="font-semibold text-[#9C6B5E]">
+                      {faceOffsetY > 0 ? `+${faceOffsetY}` : faceOffsetY}%
+                    </span>
                   </div>
                   <input
                     type="range"
@@ -915,32 +1050,32 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
                     max={20}
                     value={faceOffsetY}
                     onChange={(e) => setFaceOffsetY(Number(e.target.value))}
-                    className="mt-2 w-full accent-[#C99384] cursor-pointer"
+                    className="mt-1.5 w-full accent-[#C99384] cursor-pointer"
                   />
                 </label>
               )}
             </div>
 
             {/* Final Action Bar */}
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="flex flex-col gap-2.5 sm:flex-row">
               <button
                 onClick={() => {
                   onClose();
                   onBookLook(`${activeRitual.serviceTitle} · Projection ${activeShade.label}`);
                 }}
-                className="btn-couture flex flex-1 items-center justify-center gap-2.5 rounded-full bg-[#4A423D] px-6 py-4 font-brand text-[10px] font-medium uppercase tracking-[0.22em] text-[#FAF7F5] cursor-pointer"
+                className="btn-couture flex flex-1 items-center justify-center gap-2 rounded-full bg-[#4A423D] px-6 py-3.5 font-brand text-[10px] font-medium uppercase tracking-[0.2em] text-[#FAF7F5] whitespace-nowrap cursor-pointer"
               >
                 <Calendar className="h-4 w-4 text-[#E7C3B7]" />
-                Réserver ce Look ({activeRitual.price})
+                Réserver ({activeRitual.price})
                 <ArrowUpRight className="h-4 w-4" />
               </button>
 
               <button
                 onClick={handleDownloadCard}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#C99384]/55 bg-white px-6 py-4 font-brand text-[10px] font-medium uppercase tracking-[0.2em] text-[#4A423D] transition hover:border-[#4A423D] hover:bg-[#F7EAEC] cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#C99384]/55 bg-white px-5 py-3.5 font-brand text-[10px] font-medium uppercase tracking-[0.18em] text-[#4A423D] whitespace-nowrap transition hover:border-[#4A423D] hover:bg-[#F7EAEC] cursor-pointer"
               >
                 <Download className="h-4 w-4 text-[#C99384]" />
-                Enregistrer ma Fiche
+                Enregistrer PNG
               </button>
             </div>
           </div>
