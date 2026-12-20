@@ -10,15 +10,16 @@ import { Version1Atelier } from './versions/Version1Atelier';
 import { Version2Vogue } from './versions/Version2Vogue';
 import { Version3Palais } from './versions/Version3Palais';
 import { Version4Joaillerie } from './versions/Version4Joaillerie';
+import { Version5Epure } from './versions/Version5Epure';
 
 gsap.registerPlugin(ScrollTrigger);
 
 function getInitialVersion(): VersionId {
-  if (typeof window === 'undefined') return 1;
+  if (typeof window === 'undefined') return 5;
   const params = new URLSearchParams(window.location.search);
   const v = Number(params.get('v'));
-  if (v === 1 || v === 2 || v === 3 || v === 4) return v;
-  return 1;
+  if (v === 1 || v === 2 || v === 3 || v === 4 || v === 5) return v;
+  return 5;
 }
 
 function getInitialMirrorOpen(): boolean {
@@ -47,10 +48,9 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
-  // Smooth inertial scrolling across all 4 versions
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -76,6 +76,9 @@ export const App: React.FC = () => {
     <div className="relative min-h-screen bg-[#FAF7F5]">
       <Preloader />
 
+      {activeVersion === 5 && (
+        <Version5Epure onOpenBooking={openBooking} onOpenTryOn={() => setTryOnOpen(true)} />
+      )}
       {activeVersion === 1 && <Version1Atelier onOpenBooking={openBooking} />}
       {activeVersion === 2 && <Version2Vogue onOpenBooking={openBooking} />}
       {activeVersion === 3 && <Version3Palais onOpenBooking={openBooking} />}

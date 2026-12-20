@@ -21,13 +21,16 @@
     color: var(--taupe);
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     scroll-behavior: auto;
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
-  body {
+  body,
+  #root {
     background-color: var(--ivory);
     color: var(--taupe);
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
   }
 }
 
@@ -206,6 +209,16 @@
 
 .preserve-3d {
   transform-style: preserve-3d;
+}
+
+/* Clean horizontal swipe strips on mobile without ugly scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Custom subtle scrollbar */

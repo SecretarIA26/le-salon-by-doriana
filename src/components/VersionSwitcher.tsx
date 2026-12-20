@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff, Layers, Wand2 } from 'lucide-react';
 
-export type VersionId = 1 | 2 | 3 | 4;
+export type VersionId = 1 | 2 | 3 | 4 | 5;
 
 export interface VersionMeta {
   id: VersionId;
@@ -12,27 +12,33 @@ export interface VersionMeta {
 
 export const VERSIONS: VersionMeta[] = [
   {
-    id: 1,
+    id: 5,
     code: '01',
+    shortName: 'Épure Couture',
+    inspiration: 'Dior / Chanel — Mobile & Desktop Ultra-Ordonné',
+  },
+  {
+    id: 1,
+    code: '02',
     shortName: 'Atelier 3D',
-    inspiration: 'Rossano Ferretti × Balmain',
+    inspiration: 'Rossano Ferretti × Balmain (Flacon 3D 360°)',
   },
   {
     id: 2,
-    code: '02',
-    shortName: 'Vogue Éditorial',
-    inspiration: 'David Mallett × Soie GLSL',
+    code: '03',
+    shortName: 'Vogue',
+    inspiration: 'David Mallett × Soie Liquide GLSL',
   },
   {
     id: 3,
-    code: '03',
-    shortName: 'Palais Sensoriel',
-    inspiration: 'Gisou × Diagnostic & Bento',
+    code: '04',
+    shortName: 'Diagnostic',
+    inspiration: 'Gisou × Diagnostic 30s & Bento',
   },
   {
     id: 4,
-    code: '04',
-    shortName: 'Haute Joaillerie',
+    code: '05',
+    shortName: 'Joaillerie',
     inspiration: 'Mistretta Awwwards × Split 3D',
   },
 ];
@@ -52,38 +58,39 @@ export const VersionSwitcher: React.FC<VersionSwitcherProps> = ({
 
   if (hidden) {
     return (
-      <div className="fixed bottom-5 right-5 z-[90] flex items-center gap-2">
+      <div className="fixed bottom-4 right-4 z-[90] flex items-center gap-2">
         <button
           onClick={onOpenTryOn}
-          className="btn-couture inline-flex items-center gap-2 rounded-full bg-rosegold-metallic px-4 py-2.5 font-brand text-[10px] font-semibold uppercase tracking-[0.2em] text-[#3A2D28] shadow-[0_14px_35px_-10px_rgba(145,98,86,0.55)] cursor-pointer"
+          className="btn-couture inline-flex items-center gap-1.5 rounded-full bg-rosegold-metallic px-3.5 py-2 font-brand text-[10px] font-semibold uppercase tracking-[0.16em] text-[#3A2D28] shadow-lg whitespace-nowrap cursor-pointer"
         >
           <Wand2 className="h-3.5 w-3.5" />
-          <span>Miroir Virtuel</span>
+          <span>Miroir</span>
         </button>
         <button
           onClick={() => setHidden(false)}
-          title="Afficher les 4 propositions de maquettes"
-          className="inline-flex items-center gap-2 rounded-full border border-[#C99384]/50 bg-[#4A423D]/92 px-4 py-2.5 font-brand text-[10px] font-medium uppercase tracking-[0.2em] text-[#FAF7F5] shadow-[0_14px_35px_-10px_rgba(40,32,28,0.5)] backdrop-blur-md transition hover:bg-[#9C6B5E] cursor-pointer"
+          title="Afficher les 5 propositions"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C99384]/50 bg-[#3B332F]/92 text-[#FAF7F5] shadow-lg backdrop-blur-md transition hover:bg-[#9C6B5E] cursor-pointer"
+          aria-label="Afficher les propositions"
         >
-          <Layers className="h-3.5 w-3.5 text-[#E7C3B7]" />
-          <span>V{activeVersion}</span>
-          <Eye className="h-3.5 w-3.5 opacity-80" />
+          <Eye className="h-4 w-4" />
         </button>
       </div>
     );
   }
 
   return (
-    <div className="fixed bottom-4 left-1/2 z-[90] w-[calc(100%-1.5rem)] max-w-4xl -translate-x-1/2">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[22px] sm:rounded-full border border-[#C99384]/50 bg-[#3B332F]/94 p-2 shadow-[0_24px_60px_-14px_rgba(32,24,21,0.55)] backdrop-blur-xl">
-        <div className="hidden items-center gap-2 pl-3 pr-1 lg:flex">
+    <div className="fixed bottom-3 left-1/2 z-[90] w-[calc(100%-1rem)] max-w-4xl -translate-x-1/2">
+      {/* Strictly SINGLE-ROW ultra-clean pill dock on both mobile (fits 360px+) and desktop */}
+      <div className="flex items-center justify-between gap-1 rounded-full border border-[#C99384]/45 bg-[#3B332F]/94 px-1.5 py-1.5 shadow-[0_20px_50px_-14px_rgba(32,24,21,0.55)] backdrop-blur-xl sm:gap-2 sm:px-2.5">
+        <div className="hidden items-center gap-1.5 pl-2 pr-1 lg:flex shrink-0">
           <Layers className="h-3.5 w-3.5 text-[#E7C3B7]" />
-          <span className="font-brand text-[9px] font-semibold uppercase tracking-[0.26em] text-[#E7C3B7]">
-            4 Maquettes
+          <span className="font-brand text-[9px] font-semibold uppercase tracking-[0.22em] text-[#E7C3B7] whitespace-nowrap">
+            5 Choix
           </span>
         </div>
 
-        <div className="grid flex-1 grid-cols-2 gap-1.5 sm:flex sm:items-center sm:justify-center">
+        {/* Single horizontal row — 32px circles on mobile, full labels on desktop */}
+        <div className="no-scrollbar flex min-w-0 flex-1 items-center justify-start gap-1 overflow-x-auto sm:justify-center">
           {VERSIONS.map((v) => {
             const isActive = v.id === activeVersion;
             return (
@@ -91,20 +98,20 @@ export const VersionSwitcher: React.FC<VersionSwitcherProps> = ({
                 key={v.id}
                 onClick={() => onSelect(v.id)}
                 title={v.inspiration}
-                className={`group flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-left transition-all cursor-pointer sm:px-3.5 ${
+                className={`flex h-8 w-8 shrink-0 items-center justify-center gap-1.5 rounded-full transition-all whitespace-nowrap cursor-pointer md:h-auto md:w-auto md:px-3.5 md:py-2 ${
                   isActive
-                    ? 'bg-[#FAF7F5] text-[#3A2D28] shadow-md font-semibold'
-                    : 'bg-white/6 text-[#F5ECEA] hover:bg-white/14'
+                    ? 'bg-[#FAF7F5] text-[#3A2D28] shadow-sm font-semibold'
+                    : 'bg-white/8 text-[#F5ECEA] hover:bg-white/15'
                 }`}
               >
                 <span
-                  className={`font-serif-editorial text-sm italic ${
+                  className={`font-serif-editorial text-xs sm:text-sm italic ${
                     isActive ? 'text-[#9C6B5E]' : 'text-[#E7C3B7]'
                   }`}
                 >
                   {v.code}
                 </span>
-                <span className="font-brand text-[10px] uppercase tracking-[0.13em] whitespace-nowrap">
+                <span className="hidden font-brand text-[10px] uppercase tracking-[0.12em] md:inline">
                   {v.shortName}
                 </span>
               </button>
@@ -112,21 +119,22 @@ export const VersionSwitcher: React.FC<VersionSwitcherProps> = ({
           })}
         </div>
 
-        {/* Prominent Virtual Hair Mirror Tab */}
-        <div className="flex w-full items-center justify-between gap-2 sm:w-auto">
+        {/* Compact Miroir Virtuel & Hide buttons — always fits single-row */}
+        <div className="flex shrink-0 items-center gap-1">
           <button
             onClick={onOpenTryOn}
-            className="btn-couture flex flex-1 sm:flex-none items-center justify-center gap-2 rounded-full bg-rosegold-metallic px-4 py-2 font-brand text-[10px] font-semibold uppercase tracking-[0.18em] text-[#3A2D28] shadow-md cursor-pointer"
+            className="btn-couture inline-flex h-8 items-center gap-1 rounded-full bg-rosegold-metallic px-2.5 sm:h-auto sm:px-4 sm:py-2 font-brand text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-[#3A2D28] whitespace-nowrap cursor-pointer"
           >
-            <Wand2 className="h-3.5 w-3.5" />
-            <span>Miroir Virtuel</span>
+            <Wand2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+            <span>Miroir</span>
+            <span className="hidden sm:inline">Virtuel</span>
           </button>
 
           <button
             onClick={() => setHidden(true)}
-            title="Masquer la barre pour présentation client"
+            title="Masquer la barre"
             className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/8 text-[#E7C3B7] transition hover:bg-white/20 cursor-pointer"
-            aria-label="Masquer le sélecteur de versions"
+            aria-label="Masquer la barre"
           >
             <EyeOff className="h-3.5 w-3.5" />
           </button>

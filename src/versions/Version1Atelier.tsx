@@ -106,32 +106,30 @@ export const Version1Atelier: React.FC<VersionProps> = ({ onOpenBooking }) => {
         />
 
         <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-12 px-4 py-8 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-12">
-          <div className="lg:col-span-6 text-center lg:text-left">
-            <div className="hero-stagger inline-flex items-center gap-2.5 rounded-full border border-[#C99384]/40 bg-white/75 px-4 py-1.5 backdrop-blur-md shadow-sm">
+          <div className="min-w-0 lg:col-span-6 text-center lg:text-left">
+            <div className="hero-stagger inline-flex items-center gap-2 rounded-full border border-[#C99384]/40 bg-white/80 px-3.5 py-1.5 backdrop-blur-md shadow-sm">
               <span className="flex h-2 w-2 rounded-full bg-[#C99384]" />
-              <span className="font-brand text-[10px] font-medium uppercase tracking-[0.28em] text-[#6C625B]">
-                Maison de Coiffure · Baudour, Saint-Ghislain
+              <span className="font-brand text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.22em] text-[#6C625B] whitespace-nowrap">
+                Baudour · Saint-Ghislain
               </span>
             </div>
 
-            <h1 className="hero-stagger mt-7 font-serif-editorial text-5xl sm:text-6xl xl:text-[74px] font-light leading-[1.03] tracking-[-0.01em] text-[#4A423D]">
+            <h1 className="hero-stagger mt-5 font-serif-editorial text-[clamp(2.1rem,8vw,4.5rem)] font-light leading-[1.06] tracking-[-0.01em] text-[#4A423D] whitespace-nowrap">
               L’Art de la <span className="italic text-rosegold-metallic font-normal">Lumière</span>
-              <br />
-              &amp; de la Haute Coiffure
             </h1>
 
-            <p className="hero-stagger mt-3 font-script text-3xl sm:text-4xl text-[#9C6B5E]">
-              Le Salon by Doriana — Femme &amp; Enfant
+            <p className="hero-stagger mt-1.5 font-script text-[clamp(1.8rem,6.5vw,2.75rem)] text-[#9C6B5E] whitespace-nowrap">
+              Le Salon by Doriana
             </p>
 
-            <p className="hero-stagger mx-auto mt-6 max-w-xl text-sm sm:text-base leading-relaxed text-[#6C625B] lg:mx-0">
-              Un écrin lumineux dédié à la beauté du cheveu féminin. Spécialistes de l’<strong>Ombré lumineux</strong>, du <strong>Balayage couture</strong> et du <strong>Lissage d’exception Ybera Paris</strong>, dans une atmosphère intime et bienveillante.
+            <p className="hero-stagger mx-auto mt-4 max-w-xl text-xs sm:text-base leading-relaxed text-[#6C625B] lg:mx-0">
+              Un écrin lumineux dédié à la beauté du cheveu féminin. Spécialistes de l’<strong>Ombré lumineux</strong>, du <strong>Balayage couture</strong> et du <strong>Lissage d’exception Ybera Paris</strong>.
             </p>
 
-            <div className="hero-stagger mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row lg:justify-start">
+            <div className="hero-stagger mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
               <button
                 onClick={() => onOpenBooking()}
-                className="btn-couture inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-[#4A423D] px-8 py-4 font-brand text-[11px] font-medium uppercase tracking-[0.24em] text-[#FAF7F5] shadow-[0_20px_45px_-14px_rgba(74,66,61,0.45)] cursor-pointer"
+                className="btn-couture inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#4A423D] px-7 py-3.5 font-brand text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.22em] text-[#FAF7F5] whitespace-nowrap shadow-[0_20px_45px_-14px_rgba(74,66,61,0.45)] cursor-pointer"
               >
                 <Calendar className="h-4 w-4 text-[#E7C3B7]" />
                 Réserver sur Salonkee
@@ -140,45 +138,45 @@ export const Version1Atelier: React.FC<VersionProps> = ({ onOpenBooking }) => {
 
               <a
                 href="#carte"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#C99384]/55 bg-white/75 px-7 py-4 font-brand text-[11px] font-medium uppercase tracking-[0.22em] text-[#4A423D] backdrop-blur-md transition hover:border-[#4A423D] hover:bg-white"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#C99384]/55 bg-white/80 px-7 py-3.5 font-brand text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.2em] text-[#4A423D] whitespace-nowrap backdrop-blur-md transition hover:border-[#4A423D] hover:bg-white"
               >
                 Découvrir la Carte
               </a>
             </div>
 
-            <div className="hero-stagger mt-10 flex flex-wrap items-center justify-center gap-6 lg:justify-start">
-              <div className="flex items-center gap-3 rounded-2xl border border-white/80 bg-white/70 px-4 py-2.5 backdrop-blur-md shadow-sm">
+            <div className="hero-stagger mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+              <div className="flex items-center gap-3 rounded-2xl border border-white/80 bg-white/75 px-4 py-2.5 backdrop-blur-md shadow-sm">
                 <div className="flex items-center gap-0.5 text-[#C99384]">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="h-3.5 w-3.5 fill-[#C99384]" />
                   ))}
                 </div>
                 <div className="text-left">
-                  <p className="text-xs font-semibold text-[#4A423D]">
-                    {SALON_INFO.rating} / 5 <span className="font-normal text-[#7D726B]">sur Salonkee</span>
+                  <p className="text-xs font-semibold text-[#4A423D] whitespace-nowrap">
+                    {SALON_INFO.rating} / 5 <span className="font-normal text-[#7D726B]">Salonkee</span>
                   </p>
-                  <p className="text-[10px] tracking-[0.12em] uppercase text-[#9C6B5E]">
-                    {SALON_INFO.reviewCount} Avis Clients Vérifiés
+                  <p className="text-[9px] tracking-[0.12em] uppercase text-[#9C6B5E] whitespace-nowrap">
+                    {SALON_INFO.reviewCount} Avis Vérifiés
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2.5 text-xs text-[#6C625B]">
+              <div className="hidden sm:flex items-center gap-2 text-xs text-[#6C625B] whitespace-nowrap">
                 <Car className="h-4 w-4 text-[#C99384]" />
                 <span>Parking gratuit devant le salon</span>
               </div>
             </div>
           </div>
 
-          <div className="hero-stagger relative lg:col-span-6 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[500px]">
-              <div className="pointer-events-none absolute -right-4 -top-4 h-full w-full rounded-t-[260px] rounded-b-[32px] border border-[#C99384]/50" />
+          <div className="min-w-0 hero-stagger relative lg:col-span-6 flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-[460px]">
+              <div className="hidden sm:block pointer-events-none absolute -right-4 -top-4 h-full w-full rounded-t-[260px] rounded-b-[32px] border border-[#C99384]/50" />
 
               <Tilt3DCard
                 maxTilt={7}
-                className="relative rounded-t-[260px] rounded-b-[32px] border-2 border-white/85 bg-white p-2.5 shadow-[0_38px_90px_-28px_rgba(116,78,68,0.34)]"
+                className="relative rounded-t-[240px] rounded-b-[28px] border-2 border-white/85 bg-white p-2 shadow-[0_38px_90px_-28px_rgba(116,78,68,0.34)]"
               >
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[250px] rounded-b-[24px] bg-[#F4E3E6]">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[232px] rounded-b-[22px] bg-[#F4E3E6]">
                   <img
                     src="images/hero-couture.jpg"
                     alt="Le Salon by Doriana — Haute Coiffure Ombré & Lumière"
@@ -190,16 +188,16 @@ export const Version1Atelier: React.FC<VersionProps> = ({ onOpenBooking }) => {
 
               <a
                 href="#ybera"
-                className="animate-float-slow glass-pearl absolute -left-3 bottom-10 z-20 flex items-center gap-3.5 rounded-2xl px-4 py-3.5 sm:-left-10"
+                className="hidden sm:flex animate-float-slow glass-pearl absolute -left-8 bottom-10 z-20 items-center gap-3.5 rounded-2xl px-4 py-3.5"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-rosegold-metallic text-white shadow-md">
                   <Sparkles className="h-4 w-4" />
                 </div>
                 <div>
-                  <p className="font-brand text-[9px] font-semibold uppercase tracking-[0.26em] text-[#9C6B5E]">
+                  <p className="font-brand text-[9px] font-semibold uppercase tracking-[0.26em] text-[#9C6B5E] whitespace-nowrap">
                     Soin Signature 2026
                   </p>
-                  <p className="font-serif-editorial text-lg font-medium text-[#4A423D]">
+                  <p className="font-serif-editorial text-lg font-medium text-[#4A423D] whitespace-nowrap">
                     Lissage Ybera Paris
                   </p>
                 </div>
@@ -226,7 +224,7 @@ export const Version1Atelier: React.FC<VersionProps> = ({ onOpenBooking }) => {
       <section id="maison" className="relative py-24 sm:py-36 bg-[#FAF7F5]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-14 lg:grid-cols-12">
-            <div className="lg:col-span-6 reveal-up">
+            <div className="min-w-0 lg:col-span-6 reveal-up">
               <div className="relative">
                 <div className="overflow-hidden rounded-[28px] border border-[#C99384]/30 bg-[#F5E6E8] shadow-[0_32px_80px_-28px_rgba(92,84,78,0.22)]">
                   <img
@@ -246,7 +244,7 @@ export const Version1Atelier: React.FC<VersionProps> = ({ onOpenBooking }) => {
               </div>
             </div>
 
-            <div className="lg:col-span-6 reveal-up">
+            <div className="min-w-0 lg:col-span-6 reveal-up">
               <p className="font-brand text-[11px] font-medium uppercase tracking-[0.34em] text-[#9C6B5E]">
                 La Maison Doriana
               </p>
@@ -301,7 +299,7 @@ export const Version1Atelier: React.FC<VersionProps> = ({ onOpenBooking }) => {
       >
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6 reveal-up">
+            <div className="min-w-0 lg:col-span-6 reveal-up">
               <div className="glass-pearl relative overflow-hidden rounded-[32px] p-4 sm:p-6">
                 <div className="relative z-20 flex items-center justify-between gap-2 pb-3">
                   <span className="font-brand text-[10px] font-semibold uppercase tracking-[0.28em] text-[#9C6B5E]">
@@ -347,7 +345,7 @@ export const Version1Atelier: React.FC<VersionProps> = ({ onOpenBooking }) => {
               </div>
             </div>
 
-            <div className="lg:col-span-6 reveal-up">
+            <div className="min-w-0 lg:col-span-6 reveal-up">
               <p className="inline-flex items-center gap-2 font-brand text-[11px] font-medium uppercase tracking-[0.34em] text-[#9C6B5E]">
                 <Sparkles className="h-3.5 w-3.5" />
                 Rituel d’Exception
@@ -534,7 +532,7 @@ export const Version1Atelier: React.FC<VersionProps> = ({ onOpenBooking }) => {
       >
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5 reveal-up text-center lg:text-left">
+            <div className="min-w-0 lg:col-span-5 reveal-up text-center lg:text-left">
               <p className="inline-flex items-center gap-2 font-brand text-[11px] font-medium uppercase tracking-[0.34em] text-[#9C6B5E]">
                 <Gift className="h-3.5 w-3.5" />
                 L’Art d’Offrir
@@ -556,7 +554,7 @@ export const Version1Atelier: React.FC<VersionProps> = ({ onOpenBooking }) => {
               </a>
             </div>
 
-            <div className="lg:col-span-7 reveal-up">
+            <div className="min-w-0 lg:col-span-7 reveal-up">
               <GiftCard3D />
             </div>
           </div>
@@ -567,7 +565,7 @@ export const Version1Atelier: React.FC<VersionProps> = ({ onOpenBooking }) => {
       <section id="contact" className="relative py-24 sm:py-32 bg-[#FAF7F5]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5 reveal-up space-y-6">
+            <div className="min-w-0 lg:col-span-5 reveal-up space-y-6">
               <div>
                 <p className="font-brand text-[11px] font-medium uppercase tracking-[0.34em] text-[#9C6B5E]">
                   Nous Rendre Visite
@@ -631,7 +629,7 @@ export const Version1Atelier: React.FC<VersionProps> = ({ onOpenBooking }) => {
               </div>
             </div>
 
-            <div className="lg:col-span-7 reveal-up flex flex-col justify-between gap-6">
+            <div className="min-w-0 lg:col-span-7 reveal-up flex flex-col justify-between gap-6">
               <div className="grid gap-4 sm:grid-cols-2">
                 {SALON_INFO.essentials.map((e, idx) => {
                   const Icon = [Car, Calendar, Clock, Banknote][idx] ?? Sparkles;

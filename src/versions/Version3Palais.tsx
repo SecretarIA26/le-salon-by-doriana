@@ -134,71 +134,71 @@ export const Version3Palais: React.FC<VersionProps> = ({ onOpenBooking }) => {
         <QuartzOrbsCanvas3D />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/75 px-4 py-1.5 backdrop-blur-md shadow-sm">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/80 px-3.5 py-1.5 backdrop-blur-md shadow-sm">
             <Sparkles className="h-3.5 w-3.5 text-[#C99384]" />
-            <span className="font-brand text-[10px] font-medium uppercase tracking-[0.28em] text-[#6C625B]">
-              Expérience Sensorielle · Femme &amp; Enfant
+            <span className="font-brand text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.22em] text-[#6C625B] whitespace-nowrap">
+              Boudoir Femme &amp; Enfant · Baudour
             </span>
           </div>
 
-          <h1 className="mx-auto mt-6 max-w-4xl font-serif-editorial text-5xl sm:text-6xl lg:text-[78px] font-light leading-[1.02] text-[#4A423D]">
-            Votre Boudoir de <span className="italic text-rosegold-metallic">Beauté Capillaire</span>
+          <h1 className="mx-auto mt-5 font-serif-editorial text-[clamp(2rem,7.8vw,4.6rem)] font-light leading-[1.04] text-[#4A423D] whitespace-nowrap">
+            Beauté <span className="italic text-rosegold-metallic">Capillaire</span>
           </h1>
-          <p className="mt-3 font-script text-3xl sm:text-5xl text-[#9C6B5E]">
+          <p className="mt-1.5 font-script text-[clamp(1.8rem,6.5vw,3rem)] text-[#9C6B5E] whitespace-nowrap">
             Le Salon by Doriana
           </p>
-          <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-[#6C625B]">
-            Découvrez un écrin doux, lumineux et 100 % féminin à Baudour. Ombrés sur-mesure, Lissage Ybera Paris, chignons couture et soins spa — plébiscité <strong>4,9/5 sur 72 avis vérifiés</strong>.
+          <p className="mx-auto mt-3 max-w-xl text-xs sm:text-base leading-relaxed text-[#6C625B]">
+            Ombrés sur-mesure, Lissage Ybera Paris &amp; chignons couture — plébiscité <strong>4,9/5 sur 72 avis vérifiés</strong>.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+          <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
               href="#v3-diagnostic"
-              className="btn-couture inline-flex items-center gap-2.5 rounded-full bg-[#4A423D] px-7 py-4 font-brand text-[11px] font-medium uppercase tracking-[0.22em] text-[#FAF7F5]"
+              className="btn-couture inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#4A423D] px-7 py-3.5 font-brand text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.2em] text-[#FAF7F5] whitespace-nowrap"
             >
               <Wand2 className="h-4 w-4 text-[#E7C3B7]" />
-              Faire mon Diagnostic 30s
+              Diagnostic 30 secondes
             </a>
             <button
               onClick={() => onOpenBooking()}
-              className="inline-flex items-center gap-2 rounded-full border border-[#C99384]/55 bg-white/80 px-7 py-4 font-brand text-[11px] font-medium uppercase tracking-[0.22em] text-[#4A423D] backdrop-blur-md transition hover:bg-white cursor-pointer"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#C99384]/55 bg-white/85 px-7 py-3.5 font-brand text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.2em] text-[#4A423D] backdrop-blur-md transition hover:bg-white whitespace-nowrap cursor-pointer"
             >
               Réserver sur Salonkee
               <ArrowUpRight className="h-4 w-4 text-[#C99384]" />
             </button>
           </div>
 
-          {/* 3-Arch 4K Couture Triptych */}
-          <div className="mx-auto mt-14 grid max-w-5xl items-end gap-6 sm:grid-cols-3">
-            <Tilt3DCard maxTilt={8} className="rounded-t-[180px] rounded-b-[28px] border-2 border-white/85 bg-white p-2 shadow-xl sm:mb-4">
+          {/* 3-Arch 4K Couture Triptych — swipe carousel on mobile, 3-col on desktop */}
+          <div className="no-scrollbar mx-auto mt-10 sm:mt-14 flex max-w-5xl snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:items-end sm:gap-6 sm:overflow-visible">
+            <Tilt3DCard maxTilt={8} className="w-[72vw] max-w-[270px] shrink-0 snap-center sm:w-auto sm:max-w-none rounded-t-[180px] rounded-b-[28px] border-2 border-white/85 bg-white p-2 shadow-xl sm:mb-4">
               <div className="relative aspect-[3/4] overflow-hidden rounded-t-[172px] rounded-b-[22px]">
                 <img src="images/lookbook-ombre.jpg" alt="Ombré Lumière" className="h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#3B322E]/65 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 text-left text-white">
-                  <p className="font-brand text-[9px] uppercase tracking-[0.26em] text-[#F2D5CA]">Dès 90 €</p>
-                  <p className="font-serif-editorial text-2xl font-light">Ombré Couture</p>
+                  <p className="font-brand text-[9px] uppercase tracking-[0.24em] text-[#F2D5CA] whitespace-nowrap">Dès 90 €</p>
+                  <p className="font-serif-editorial text-2xl font-light whitespace-nowrap">Ombré Couture</p>
                 </div>
               </div>
             </Tilt3DCard>
 
-            <Tilt3DCard maxTilt={8} className="rounded-t-[200px] rounded-b-[28px] border-2 border-white bg-white p-2.5 shadow-[0_36px_80px_-24px_rgba(145,98,86,0.38)]">
+            <Tilt3DCard maxTilt={8} className="w-[72vw] max-w-[270px] shrink-0 snap-center sm:w-auto sm:max-w-none rounded-t-[200px] rounded-b-[28px] border-2 border-white bg-white p-2.5 shadow-[0_36px_80px_-24px_rgba(145,98,86,0.38)]">
               <div className="relative aspect-[3/4] overflow-hidden rounded-t-[190px] rounded-b-[22px]">
                 <img src="images/ybera-ritual.jpg" alt="Lissage Ybera Paris" className="h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#3B322E]/65 via-transparent to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 text-left text-white">
-                  <p className="font-brand text-[9px] uppercase tracking-[0.26em] text-[#F2D5CA]">Rituel Star · Dès 270 €</p>
-                  <p className="font-serif-editorial text-3xl font-light">Lissage Ybera Paris</p>
+                  <p className="font-brand text-[9px] uppercase tracking-[0.24em] text-[#F2D5CA] whitespace-nowrap">Dès 270 €</p>
+                  <p className="font-serif-editorial text-2xl sm:text-3xl font-light whitespace-nowrap">Ybera Paris</p>
                 </div>
               </div>
             </Tilt3DCard>
 
-            <Tilt3DCard maxTilt={8} className="rounded-t-[180px] rounded-b-[28px] border-2 border-white/85 bg-white p-2 shadow-xl sm:mb-4">
+            <Tilt3DCard maxTilt={8} className="w-[72vw] max-w-[270px] shrink-0 snap-center sm:w-auto sm:max-w-none rounded-t-[180px] rounded-b-[28px] border-2 border-white/85 bg-white p-2 shadow-xl sm:mb-4">
               <div className="relative aspect-[3/4] overflow-hidden rounded-t-[172px] rounded-b-[22px]">
                 <img src="images/lookbook-chignon.jpg" alt="Chignons Couture" className="h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#3B322E]/65 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 text-left text-white">
-                  <p className="font-brand text-[9px] uppercase tracking-[0.26em] text-[#F2D5CA]">Dès 40 €</p>
-                  <p className="font-serif-editorial text-2xl font-light">Chignons &amp; Mariée</p>
+                  <p className="font-brand text-[9px] uppercase tracking-[0.24em] text-[#F2D5CA] whitespace-nowrap">Dès 40 €</p>
+                  <p className="font-serif-editorial text-2xl font-light whitespace-nowrap">Chignons</p>
                 </div>
               </div>
             </Tilt3DCard>
@@ -220,7 +220,7 @@ export const Version3Palais: React.FC<VersionProps> = ({ onOpenBooking }) => {
 
           <div className="mt-12 grid gap-8 rounded-[32px] border border-[#C99384]/35 bg-white p-6 shadow-[0_30px_80px_-30px_rgba(120,84,74,0.22)] sm:p-10 lg:grid-cols-12">
             {/* Interactive Controls */}
-            <div className="lg:col-span-7 space-y-8">
+            <div className="min-w-0 lg:col-span-7 space-y-8">
               <div>
                 <p className="font-brand text-[10px] font-semibold uppercase tracking-[0.26em] text-[#9C6B5E]">
                   Étape 01 · Quelle est votre envie du moment ?
@@ -290,7 +290,7 @@ export const Version3Palais: React.FC<VersionProps> = ({ onOpenBooking }) => {
             </div>
 
             {/* Live Recommendation Card */}
-            <div className="lg:col-span-5 flex flex-col justify-between overflow-hidden rounded-[24px] bg-blush-marble marble-veins border border-[#C99384]/35 p-5">
+            <div className="min-w-0 lg:col-span-5 flex flex-col justify-between overflow-hidden rounded-[24px] bg-blush-marble marble-veins border border-[#C99384]/35 p-5">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-white">
                 <img
                   key={reco.image}
@@ -514,10 +514,10 @@ export const Version3Palais: React.FC<VersionProps> = ({ onOpenBooking }) => {
       {/* 5. BON CADEAU 3D & ACCÈS */}
       <section id="v3-visite" className="border-t border-[#C99384]/25 bg-blush-marble marble-veins py-20">
         <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <GiftCard3D />
           </div>
-          <div className="lg:col-span-6 rounded-[28px] border border-white/85 bg-white/85 p-8 backdrop-blur-md space-y-5">
+          <div className="min-w-0 lg:col-span-6 rounded-[28px] border border-white/85 bg-white/85 p-8 backdrop-blur-md space-y-5">
             <h3 className="font-serif-editorial text-4xl font-light text-[#4A423D]">
               Rendez-vous à <span className="italic text-[#9C6B5E]">Baudour</span>
             </h3>

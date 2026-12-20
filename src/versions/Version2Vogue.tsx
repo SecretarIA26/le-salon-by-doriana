@@ -74,18 +74,18 @@ export const Version2Vogue: React.FC<VersionProps> = ({ onOpenBooking }) => {
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-8 sm:pt-14 sm:pb-24">
           {/* Magazine Issue Line */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#4A423D]/15 pb-4 font-brand text-[10px] uppercase tracking-[0.3em] text-[#7D726B]">
-            <span>Édition 2026 · Haute Coiffure Féminine</span>
-            <span className="text-[#9C6B5E] font-semibold">★ {SALON_INFO.rating} / 5 ({SALON_INFO.reviewCount} Avis Salonkee)</span>
-            <span>Baudour · Saint-Ghislain</span>
+          <div className="flex items-center justify-between gap-2 border-b border-[#4A423D]/15 pb-3 font-brand text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-[#7D726B]">
+            <span className="whitespace-nowrap">Édition 2026</span>
+            <span className="text-[#9C6B5E] font-semibold whitespace-nowrap">★ {SALON_INFO.rating}/5 Salonkee</span>
+            <span className="hidden sm:inline whitespace-nowrap">Baudour · Saint-Ghislain</span>
           </div>
 
-          {/* Giant Editorial Headline */}
-          <div className="mt-8 text-center">
-            <p className="font-script text-3xl sm:text-5xl text-[#9C6B5E]">
+          {/* Giant Editorial Headline — strictly 1 clean line */}
+          <div className="mt-6 sm:mt-8 text-center">
+            <p className="font-script text-[clamp(1.75rem,6vw,3rem)] text-[#9C6B5E] whitespace-nowrap">
               Coiffure Femme &amp; enfant
             </p>
-            <h1 className="mt-2 font-serif-editorial text-[54px] sm:text-[86px] lg:text-[118px] font-light leading-[0.92] tracking-[-0.02em] text-[#4A423D]">
+            <h1 className="mt-1 font-serif-editorial text-[clamp(1.95rem,7.8vw,6.8rem)] font-light leading-[0.98] tracking-[-0.02em] text-[#4A423D] whitespace-nowrap">
               LE SALON <span className="italic font-light text-rosegold-metallic">by</span> DORIANA
             </h1>
           </div>
@@ -130,7 +130,7 @@ export const Version2Vogue: React.FC<VersionProps> = ({ onOpenBooking }) => {
       <section id="v2-manifeste" className="py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid gap-14 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-5 space-y-6">
+            <div className="min-w-0 lg:col-span-5 space-y-6">
               <p className="font-brand text-[10px] font-semibold uppercase tracking-[0.34em] text-[#9C6B5E]">
                 Chapitre I · Le Manifeste
               </p>
@@ -161,7 +161,7 @@ export const Version2Vogue: React.FC<VersionProps> = ({ onOpenBooking }) => {
             </div>
 
             {/* Double Staggered Magazine Photo Spread */}
-            <div className="lg:col-span-7 grid grid-cols-12 gap-4 sm:gap-6 items-end">
+            <div className="min-w-0 lg:col-span-7 grid grid-cols-12 gap-4 sm:gap-6 items-end">
               <div className="col-span-7">
                 <div className="overflow-hidden border border-[#C99384]/30 bg-white p-2 shadow-xl">
                   <img
@@ -210,7 +210,7 @@ export const Version2Vogue: React.FC<VersionProps> = ({ onOpenBooking }) => {
 
           <div className="mt-12 grid gap-12 lg:grid-cols-12 items-start">
             {/* Left Sticky Live Preview Portrait */}
-            <div className="hidden lg:block lg:col-span-4 lg:sticky lg:top-28">
+            <div className="min-w-0 hidden lg:block lg:col-span-4 lg:sticky lg:top-28">
               <div className="border border-white/80 bg-white/85 p-3 shadow-2xl backdrop-blur-md">
                 <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F4E3E6]">
                   <img
@@ -228,7 +228,7 @@ export const Version2Vogue: React.FC<VersionProps> = ({ onOpenBooking }) => {
             </div>
 
             {/* Right Couture Dotted Price Ledger */}
-            <div className="lg:col-span-8 space-y-10">
+            <div className="min-w-0 lg:col-span-8 space-y-10">
               {SERVICE_CATEGORIES.map((cat, cIdx) => (
                 <div
                   key={cat.id}
@@ -386,11 +386,11 @@ export const Version2Vogue: React.FC<VersionProps> = ({ onOpenBooking }) => {
 
         {/* Gift Card + Visit Bar */}
         <div className="mx-auto mt-20 grid max-w-7xl items-center gap-12 px-4 sm:px-8 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <GiftCard3D />
           </div>
 
-          <div className="lg:col-span-6 border border-[#C99384]/30 bg-white p-8 sm:p-10 space-y-6">
+          <div className="min-w-0 lg:col-span-6 border border-[#C99384]/30 bg-white p-8 sm:p-10 space-y-6">
             <p className="inline-flex items-center gap-2 font-brand text-[10px] font-semibold uppercase tracking-[0.32em] text-[#9C6B5E]">
               <Gift className="h-3.5 w-3.5" />
               Informations &amp; Accès Baudour
