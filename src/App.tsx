@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Megaphone } from 'lucide-react';
 import { SalonCmsProvider, useSalonCms } from './context/SalonCmsContext';
 import { Preloader } from './components/Preloader';
+import { ChristmasGiftReveal } from './components/ChristmasGiftReveal';
 import { BookingModal } from './components/BookingModal';
 import { VirtualTryOnStudio } from './components/VirtualTryOnStudio';
 import { AdminConsoleModal } from './components/AdminConsoleModal';
@@ -32,9 +33,16 @@ function getInitialFlag(keys: string[]): boolean {
   return keys.some((k) => params.get(k) === '1');
 }
 
+function isChristmasGiftMode(): boolean {
+  if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  return params.get('cadeau') === 'noel' || params.get('noel') === '1' || params.get('surprise') === '1';
+}
+
 const SalonExperience: React.FC = () => {
   const { data, setPalette } = useSalonCms();
   const [activeVersion, setActiveVersion] = useState<VersionId>(getInitialVersion);
+  const [christmasMode] = useState<boolean>(isChristmasGiftMode);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [tryOnOpen, setTryOnOpen] = useState<boolean>(() => getInitialFlag(['miroir', 'tryon']));
   const [adminOpen, setAdminOpen] = useState<boolean>(() => getInitialFlag(['admin', 'doriana']));
@@ -113,7 +121,8 @@ const SalonExperience: React.FC = () => {
 
   return (
     <div className="relative min-h-screen bg-[var(--bg-page)]">
-      <Preloader />
+      {!christmasMode && <Preloader />}
+      <ChristmasGiftReveal enabled={christmasMode} />
 
       {/* Live Announcement Flash Bar controlled by Doriana from Admin Console */}
       {data.announcement.enabled && data.announcement.text.trim() && (

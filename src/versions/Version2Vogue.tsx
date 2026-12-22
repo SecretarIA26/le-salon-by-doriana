@@ -165,13 +165,13 @@ export const Version2Vogue: React.FC<VersionProps> = ({ onOpenBooking }) => {
               <div className="col-span-7">
                 <div className="overflow-hidden border border-[#C99384]/30 bg-white p-2 shadow-xl">
                   <img
-                    src="images/salon-interior.jpg"
-                    alt="Salon d'exception"
-                    className="aspect-[4/5] w-full object-cover"
+                    src="images/real/real-cover.jpg"
+                    alt="Intérieur réel — Le Salon by Doriana à Baudour"
+                    className="aspect-[4/5] w-full object-cover object-[40%_center]"
                   />
                 </div>
                 <p className="mt-2.5 font-brand text-[9px] uppercase tracking-[0.26em] text-[#8E837C]">
-                  Fig. 01 — L’Atmosphère Lumineuse &amp; Marbre Rose
+                  Fig. 01 — Le Salon by Doriana · Miroirs en Arche &amp; Rose Poudré
                 </p>
               </div>
               <div className="col-span-5 -mb-8">
