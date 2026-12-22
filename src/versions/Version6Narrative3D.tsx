@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
+  ArrowLeft,
   ArrowUpRight,
   Calendar,
   Car,
@@ -29,6 +30,8 @@ import { SUPPLIER_BRANDS, VERIFIED_REVIEWS } from '../data/salonData';
 
 gsap.registerPlugin(ScrollTrigger);
 
+type V6Page = 'accueil' | 'equipe' | 'videos' | 'galerie' | 'carte';
+
 interface Version6Props {
   onOpenBooking: (service?: string) => void;
   onOpenTryOn: () => void;
@@ -45,6 +48,22 @@ const NARRATIVE_ACTS = [
   { id: 'act-5', code: '05', label: 'Le Salon' },
 ];
 
+const NAV_TABS: { id: V6Page; label: string; mobileLabel: string }[] = [
+  { id: 'accueil', label: 'Accueil', mobileLabel: 'Accueil' },
+  { id: 'equipe', label: 'Doriana & son équipe', mobileLabel: 'Doriana & son équipe' },
+  { id: 'videos', label: 'Vidéos', mobileLabel: 'Vidéo & Photos' },
+  { id: 'galerie', label: 'Galerie 3D', mobileLabel: 'Galerie 3D' },
+  { id: 'carte', label: 'La Carte', mobileLabel: 'La Carte' },
+];
+
+function getInitialV6Page(): V6Page {
+  if (typeof window === 'undefined') return 'accueil';
+  const tab = new URLSearchParams(window.location.search).get('tab');
+  if (tab === 'equipe' || tab === 'videos' || tab === 'galerie' || tab === 'carte') return tab;
+  if (window.location.hash === '#doriana-equipe') return 'equipe';
+  return 'accueil';
+}
+
 export const Version6Narrative3D: React.FC<Version6Props> = ({
   onOpenBooking,
   onOpenTryOn,
@@ -58,8 +77,22 @@ export const Version6Narrative3D: React.FC<Version6Props> = ({
   const storyRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<number>(0);
   const [activeAct, setActiveAct] = useState<number>(0);
+  const [activePage, setActivePage] = useState<V6Page>(getInitialV6Page);
+
+  const navigateToPage = (page: V6Page) => {
+    setActivePage(page);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    const url = new URL(window.location.href);
+    if (page === 'accueil') {
+      url.searchParams.delete('tab');
+    } else {
+      url.searchParams.set('tab', page);
+    }
+    window.history.replaceState({}, '', url.pathname + url.search);
+  };
 
   useEffect(() => {
+    if (activePage !== 'accueil') return;
     const ctx = gsap.context(() => {
       if (storyRef.current) {
         ScrollTrigger.create({
@@ -130,8 +163,12 @@ export const Version6Narrative3D: React.FC<Version6Props> = ({
       }
     }, rootRef);
 
-    return () => ctx.revert();
-  }, []);
+    const timer = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+    return () => {
+      window.clearTimeout(timer);
+      ctx.revert();
+    };
+  }, [activePage]);
 
   return (
     <div
@@ -139,26 +176,39 @@ export const Version6Narrative3D: React.FC<Version6Props> = ({
       id="top"
       className="relative min-h-screen bg-[var(--bg-page)] text-[var(--ink-primary)] pb-24"
     >
-      {/* Crisp High-Contrast Couture Header */}
-      <header className="sticky top-0 z-50 border-b border-[var(--border-accent)] bg-white/92 backdrop-blur-xl">
+      {/* Crisp High-Contrast Couture Header with Dedicated Multi-Page Tabs */}
+      <header className="sticky top-0 z-50 border-b border-[var(--border-accent)] bg-white/94 backdrop-blur-xl">
         <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
-          <a href="#top" className="shrink-0">
+          <button
+            type="button"
+            onClick={() => navigateToPage('accueil')}
+            className="shrink-0 text-left cursor-pointer"
+          >
             <span className="font-brand text-[11px] sm:text-[13px] font-semibold tracking-[0.26em] text-[var(--ink-primary)] whitespace-nowrap">
               LE SALON BY DORIANA
             </span>
-          </a>
+          </button>
 
-          <nav className="hidden items-center gap-5 font-brand text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--ink-secondary)] lg:flex">
-            <a
-              href="#doriana-equipe"
-              className="rounded-full bg-[var(--bg-soft)] px-3 py-1.5 font-semibold text-[var(--rose-vivid)] transition hover:bg-[var(--rose-vivid)] hover:text-white whitespace-nowrap"
-            >
-              Doriana &amp; son équipe
-            </a>
-            <a href="#v6-video" className="hover:text-[var(--rose-vivid)] transition whitespace-nowrap">Vidéos</a>
-            <a href="#v6-galerie" className="hover:text-[var(--rose-vivid)] transition whitespace-nowrap">Galerie 3D</a>
-            <a href="#act-4" className="hover:text-[var(--rose-vivid)] transition whitespace-nowrap">Marques</a>
-            <a href="#carte" className="hover:text-[var(--rose-vivid)] transition whitespace-nowrap">La Carte</a>
+          <nav className="hidden items-center gap-2 font-brand text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--ink-secondary)] lg:flex">
+            {NAV_TABS.map((tab) => {
+              const isActive = activePage === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => navigateToPage(tab.id)}
+                  className={`rounded-full px-3.5 py-1.5 whitespace-nowrap transition cursor-pointer ${
+                    isActive
+                      ? 'bg-[var(--rose-vivid)] font-semibold text-white shadow-xs'
+                      : tab.id === 'equipe'
+                        ? 'bg-[var(--bg-soft)] font-semibold text-[var(--rose-vivid)] hover:bg-[var(--rose-vivid)] hover:text-white'
+                        : 'hover:bg-[var(--bg-soft)] hover:text-[var(--rose-vivid)]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
@@ -179,38 +229,66 @@ export const Version6Narrative3D: React.FC<Version6Props> = ({
           </div>
         </div>
 
-        {/* Clean 1-line Mobile Quick-Tab Strip (always reachable on iPhone/Android) */}
+        {/* Clean 1-line Mobile Page Tab Strip (opens clean dedicated pages without dizzying scroll) */}
         <nav className="no-scrollbar flex items-center gap-2 overflow-x-auto border-t border-[var(--border-accent)]/50 bg-white/95 px-4 py-2 lg:hidden">
-          <a
-            href="#doriana-equipe"
-            className="shrink-0 rounded-full bg-[var(--rose-vivid)] px-3.5 py-1 font-brand text-[9px] font-semibold uppercase tracking-[0.15em] text-white whitespace-nowrap"
-          >
-            Doriana &amp; son équipe
-          </a>
-          <a
-            href="#v6-video"
-            className="shrink-0 rounded-full border border-[var(--border-accent)] bg-[var(--bg-soft)] px-3 py-1 font-brand text-[9px] font-medium uppercase tracking-[0.15em] text-[var(--ink-primary)] whitespace-nowrap"
-          >
-            Vidéo &amp; Photos
-          </a>
-          <a
-            href="#v6-galerie"
-            className="shrink-0 rounded-full border border-[var(--border-accent)] bg-white px-3 py-1 font-brand text-[9px] font-medium uppercase tracking-[0.15em] text-[var(--ink-secondary)] whitespace-nowrap"
-          >
-            Galerie 3D
-          </a>
-          <a
-            href="#carte"
-            className="shrink-0 rounded-full border border-[var(--border-accent)] bg-white px-3 py-1 font-brand text-[9px] font-medium uppercase tracking-[0.15em] text-[var(--ink-secondary)] whitespace-nowrap"
-          >
-            La Carte
-          </a>
+          {NAV_TABS.map((tab) => {
+            const isActive = activePage === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => navigateToPage(tab.id)}
+                className={`shrink-0 rounded-full px-3.5 py-1 font-brand text-[9px] uppercase tracking-[0.15em] whitespace-nowrap transition cursor-pointer ${
+                  isActive
+                    ? 'bg-[var(--rose-vivid)] font-semibold text-white shadow-xs'
+                    : 'border border-[var(--border-accent)] bg-white font-medium text-[var(--ink-secondary)]'
+                }`}
+              >
+                {tab.mobileLabel}
+              </button>
+            );
+          })}
         </nav>
       </header>
 
       {/* ===================================================================== */}
-      {/* 5-ACT TINYPOD-STYLE 3D NARRATIVE SCROLL STAGE                         */}
+      {/* DEDICATED FULL-PAGE TAB VIEWS (Instant, calm, zero dizzying scroll)   */}
       {/* ===================================================================== */}
+      {activePage !== 'accueil' ? (
+        <main className="min-h-[82vh] animate-[fadeIn_0.35s_ease-out]">
+          {/* Calm Page Return Bar */}
+          <div className="border-b border-[var(--border-accent)] bg-[var(--bg-soft)]/70">
+            <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
+              <button
+                type="button"
+                onClick={() => navigateToPage('accueil')}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-accent)] bg-white px-4 py-1.5 font-brand text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--ink-primary)] transition hover:border-[var(--rose-vivid)] hover:text-[var(--rose-vivid)] whitespace-nowrap cursor-pointer"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Retour à l’Accueil
+              </button>
+              <span className="font-brand text-[9px] uppercase tracking-[0.22em] text-[var(--ink-muted)] whitespace-nowrap">
+                {NAV_TABS.find((t) => t.id === activePage)?.label}
+              </span>
+            </div>
+          </div>
+
+          {activePage === 'equipe' && <DorianaTeamSection onOpenBooking={onOpenBooking} />}
+          {activePage === 'videos' && (
+            <InstagramReelShowcase onBookLook={(title) => onOpenBooking(title)} />
+          )}
+          {activePage === 'galerie' && (
+            <Gallery3DCarousel onBookLook={(title) => onOpenBooking(title)} />
+          )}
+          {activePage === 'carte' && (
+            <ServicesMenu onSelectService={(name) => onOpenBooking(name)} />
+          )}
+        </main>
+      ) : (
+        <>
+          {/* ===================================================================== */}
+          {/* 5-ACT TINYPOD-STYLE 3D NARRATIVE SCROLL STAGE                         */}
+          {/* ===================================================================== */}
       <div ref={storyRef} className="relative bg-blush-marble marble-veins">
         <div className="pointer-events-none sticky top-14 sm:top-16 z-10 h-[calc(100vh-3.5rem)] sm:h-[calc(100vh-4rem)] w-full overflow-hidden">
           <NarrativeCanvas3D progressRef={progressRef} />
@@ -271,13 +349,14 @@ export const Version6Narrative3D: React.FC<Version6Props> = ({
                   <Calendar className="h-3.5 w-3.5 text-[var(--rose-bright)]" />
                   Prendre Rendez-vous
                 </button>
-                <a
-                  href="#v6-galerie"
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[var(--rose-vivid)]/45 bg-white/90 px-6 py-3.5 font-brand text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--ink-primary)] backdrop-blur-md whitespace-nowrap transition hover:border-[var(--rose-vivid)]"
+                <button
+                  type="button"
+                  onClick={() => navigateToPage('galerie')}
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[var(--rose-vivid)]/45 bg-white/90 px-6 py-3.5 font-brand text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--ink-primary)] backdrop-blur-md whitespace-nowrap transition hover:border-[var(--rose-vivid)] cursor-pointer"
                 >
                   <Sparkles className="h-3.5 w-3.5 text-[var(--rose-vivid)]" />
                   Galerie Photo 3D
-                </a>
+                </button>
               </div>
               <div className="flex items-center justify-center gap-1.5 font-brand text-[9px] uppercase tracking-[0.26em] text-[var(--ink-secondary)]">
                 <span>Défiler</span>
@@ -632,6 +711,8 @@ export const Version6Narrative3D: React.FC<Version6Props> = ({
           </div>
         </div>
       </section>
+        </>
+      )}
     </div>
   );
 };

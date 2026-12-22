@@ -64,9 +64,10 @@ const SalonExperience: React.FC = () => {
 
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      duration: 1.45,
+      easing: (t) => 1 - Math.pow(1 - t, 3.2),
       smoothWheel: true,
+      wheelMultiplier: 0.85,
     });
 
     lenis.on('scroll', ScrollTrigger.update);
@@ -85,25 +86,20 @@ const SalonExperience: React.FC = () => {
       const dest = document.querySelector(hash) as HTMLElement | null;
       if (!dest) return;
       e.preventDefault();
-      lenis.scrollTo(dest, { offset: -92, duration: 1.05 });
+      lenis.scrollTo(dest, {
+        offset: -92,
+        duration: 2.2,
+        easing: (t) => 1 - Math.pow(1 - t, 3),
+      });
       window.history.replaceState({}, '', `${window.location.pathname}${window.location.search}${hash}`);
     };
     document.addEventListener('click', handleAnchorClick);
 
     const refreshTimer = window.setTimeout(() => {
       ScrollTrigger.refresh();
-      const params = new URLSearchParams(window.location.search);
       const hash = window.location.hash;
-      const targetSelector =
-        params.get('tab') === 'equipe'
-          ? '#doriana-equipe'
-          : params.get('tab') === 'video'
-            ? '#v6-video'
-            : hash && hash.length > 1
-              ? hash
-              : null;
-      if (targetSelector) {
-        const dest = document.querySelector(targetSelector) as HTMLElement | null;
+      if (hash && hash.length > 1) {
+        const dest = document.querySelector(hash) as HTMLElement | null;
         if (dest) {
           const top = dest.getBoundingClientRect().top + window.scrollY - 92;
           lenis.scrollTo(top, { immediate: true, force: true });

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  ArrowLeft,
   ArrowUpRight,
   Calendar,
   Car,
@@ -21,7 +22,17 @@ import { Signature3DAtelier } from '../components/Signature3DAtelier';
 import { GiftCard3D } from '../components/GiftCard3D';
 import { DorianaTeamSection } from '../components/DorianaTeamSection';
 import { InstagramReelShowcase } from '../components/InstagramReelShowcase';
+import { ServicesMenu } from '../components/ServicesMenu';
 import { LOOKBOOK_ITEMS, SALON_INFO, SERVICE_CATEGORIES, VERIFIED_REVIEWS } from '../data/salonData';
+
+type V5Page = 'accueil' | 'equipe' | 'videos' | 'carte';
+
+const V5_TABS: { id: V5Page; label: string }[] = [
+  { id: 'accueil', label: 'Accueil' },
+  { id: 'equipe', label: 'Doriana & son équipe' },
+  { id: 'videos', label: 'Vidéos & Photos' },
+  { id: 'carte', label: 'La Carte' },
+];
 
 interface Version5Props {
   onOpenBooking: (service?: string) => void;
@@ -32,40 +43,64 @@ interface Version5Props {
  * Version 5 — "Épure Couture" (Inspiration Dior Beauty / Chanel Mobile & Desktop)
  * Engineered for spotless order on both iPhone (375–430px) and 4K Desktop:
  * - Strictly single-line fluid headings (zero awkward 2-line breaks)
- * - Clean 56px header with zero clutter
- * - Horizontal thumb-swipe carousels on mobile, balanced grids on desktop
+ * - Clean multi-page tab navigation (zero dizzying fast scroll)
  * - Direct integrated Miroir Virtuel spotlight + 3D Ybera Paris showcase
  */
 export const Version5Epure: React.FC<Version5Props> = ({ onOpenBooking, onOpenTryOn }) => {
   const [activeCatId, setActiveCatId] = useState<string>(SERVICE_CATEGORIES[0].id);
   const [show3DFlacon, setShow3DFlacon] = useState<boolean>(false);
+  const [activePage, setActivePage] = useState<V5Page>('accueil');
+
+  const navigateToPage = (page: V5Page) => {
+    setActivePage(page);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
 
   const activeCategory =
     SERVICE_CATEGORIES.find((c) => c.id === activeCatId) ?? SERVICE_CATEGORIES[0];
 
   return (
     <div id="top" className="relative min-h-screen bg-[#FAF7F5] text-[#4A423D] pb-24">
-      {/* 1. ULTRA-PURE 58px DIOR-STYLE HEADER (100% single-line) */}
-      <header className="sticky top-0 z-50 border-b border-[#C99384]/20 bg-[#FAF7F5]/92 backdrop-blur-xl">
+      {/* 1. ULTRA-PURE 58px DIOR-STYLE HEADER WITH DEDICATED PAGE TABS */}
+      <header className="sticky top-0 z-50 border-b border-[#C99384]/20 bg-[#FAF7F5]/94 backdrop-blur-xl">
         <div className="mx-auto flex h-14 sm:h-16 max-w-6xl items-center justify-between px-4 sm:px-8">
-          <a href="#top" className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => navigateToPage('accueil')}
+            className="flex items-center gap-2.5 shrink-0 cursor-pointer"
+          >
             <span className="font-brand text-[11px] sm:text-[13px] font-medium tracking-[0.26em] text-[#4A423D] whitespace-nowrap">
               LE SALON BY DORIANA
             </span>
-          </a>
+          </button>
 
-          <nav className="hidden items-center gap-5 font-brand text-[10px] font-medium uppercase tracking-[0.2em] text-[#6C625B] lg:flex">
-            <a
-              href="#doriana-equipe"
-              className="rounded-full bg-[var(--bg-soft)] px-3 py-1.5 font-semibold text-[var(--rose-vivid)] transition hover:bg-[var(--rose-vivid)] hover:text-white whitespace-nowrap"
+          <nav className="hidden items-center gap-2 font-brand text-[10px] font-medium uppercase tracking-[0.18em] text-[#6C625B] lg:flex">
+            {V5_TABS.map((tab) => {
+              const isActive = activePage === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => navigateToPage(tab.id)}
+                  className={`rounded-full px-3.5 py-1.5 whitespace-nowrap transition cursor-pointer ${
+                    isActive
+                      ? 'bg-[var(--rose-vivid)] font-semibold text-white'
+                      : tab.id === 'equipe'
+                        ? 'bg-[var(--bg-soft)] font-semibold text-[var(--rose-vivid)] hover:bg-[var(--rose-vivid)] hover:text-white'
+                        : 'hover:bg-white hover:text-[#9C6B5E]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={onOpenTryOn}
+              className="rounded-full px-3.5 py-1.5 hover:bg-white hover:text-[#9C6B5E] transition whitespace-nowrap cursor-pointer"
             >
-              Doriana &amp; son équipe
-            </a>
-            <a href="#v5-video" className="hover:text-[#9C6B5E] transition whitespace-nowrap">Vidéos</a>
-            <a href="#v5-signatures" className="hover:text-[#9C6B5E] transition whitespace-nowrap">Signatures</a>
-            <a href="#v5-carte" className="hover:text-[#9C6B5E] transition whitespace-nowrap">La Carte</a>
-            <a href="#v5-miroir" className="hover:text-[#9C6B5E] transition whitespace-nowrap">Miroir</a>
-            <a href="#v5-contact" className="hover:text-[#9C6B5E] transition whitespace-nowrap">Accès</a>
+              Miroir
+            </button>
           </nav>
 
           <button
@@ -78,32 +113,53 @@ export const Version5Epure: React.FC<Version5Props> = ({ onOpenBooking, onOpenTr
         </div>
 
         <nav className="no-scrollbar flex items-center gap-2 overflow-x-auto border-t border-[#C99384]/15 bg-[#FAF7F5]/95 px-4 py-2 lg:hidden">
-          <a
-            href="#doriana-equipe"
-            className="shrink-0 rounded-full bg-[var(--rose-vivid)] px-3.5 py-1 font-brand text-[9px] font-semibold uppercase tracking-[0.15em] text-white whitespace-nowrap"
-          >
-            Doriana &amp; son équipe
-          </a>
-          <a
-            href="#v5-video"
-            className="shrink-0 rounded-full border border-[#C99384]/35 bg-white px-3 py-1 font-brand text-[9px] font-medium uppercase tracking-[0.15em] text-[#4A423D] whitespace-nowrap"
-          >
-            Vidéo &amp; Photos
-          </a>
-          <a
-            href="#v5-carte"
-            className="shrink-0 rounded-full border border-[#C99384]/35 bg-white px-3 py-1 font-brand text-[9px] font-medium uppercase tracking-[0.15em] text-[#6C625B] whitespace-nowrap"
-          >
-            La Carte
-          </a>
-          <a
-            href="#v5-miroir"
-            className="shrink-0 rounded-full border border-[#C99384]/35 bg-white px-3 py-1 font-brand text-[9px] font-medium uppercase tracking-[0.15em] text-[#6C625B] whitespace-nowrap"
-          >
-            Miroir Virtuel
-          </a>
+          {V5_TABS.map((tab) => {
+            const isActive = activePage === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => navigateToPage(tab.id)}
+                className={`shrink-0 rounded-full px-3.5 py-1 font-brand text-[9px] uppercase tracking-[0.15em] whitespace-nowrap cursor-pointer ${
+                  isActive
+                    ? 'bg-[var(--rose-vivid)] font-semibold text-white'
+                    : 'border border-[#C99384]/35 bg-white font-medium text-[#6C625B]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </nav>
       </header>
+
+      {activePage !== 'accueil' ? (
+        <main className="min-h-[82vh]">
+          <div className="border-b border-[#C99384]/20 bg-white/80">
+            <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
+              <button
+                type="button"
+                onClick={() => navigateToPage('accueil')}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#C99384]/40 bg-white px-4 py-1.5 font-brand text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4A423D] transition hover:border-[var(--rose-vivid)] hover:text-[var(--rose-vivid)] whitespace-nowrap cursor-pointer"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Retour à l’Accueil
+              </button>
+              <span className="font-brand text-[9px] uppercase tracking-[0.22em] text-[#8E837C] whitespace-nowrap">
+                {V5_TABS.find((t) => t.id === activePage)?.label}
+              </span>
+            </div>
+          </div>
+          {activePage === 'equipe' && <DorianaTeamSection onOpenBooking={onOpenBooking} />}
+          {activePage === 'videos' && (
+            <InstagramReelShowcase onBookLook={(title) => onOpenBooking(title)} />
+          )}
+          {activePage === 'carte' && (
+            <ServicesMenu onSelectService={(name) => onOpenBooking(name)} />
+          )}
+        </main>
+      ) : (
+        <>
 
       {/* 2. HERO — ORDERED, LUMINOUS, ZERO CLUTTER ON MOBILE & DESKTOP */}
       <section className="relative overflow-hidden bg-blush-marble marble-veins border-b border-[#C99384]/25">
@@ -534,6 +590,8 @@ export const Version5Epure: React.FC<Version5Props> = ({ onOpenBooking, onOpenTr
           </p>
         </div>
       </section>
+        </>
+      )}
     </div>
   );
 };
