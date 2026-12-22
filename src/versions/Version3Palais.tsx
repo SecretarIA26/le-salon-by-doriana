@@ -357,7 +357,7 @@ export const Version3Palais: React.FC<VersionProps> = ({ onOpenBooking }) => {
             {/* Large Salon Photo Tile */}
             <div className="md:col-span-7 overflow-hidden rounded-[28px] border border-white bg-white p-2.5 shadow-lg">
               <div className="relative h-full min-h-[300px] overflow-hidden rounded-[22px]">
-                <img src="images/salon-interior.jpg" alt="Intérieur salon" className="h-full w-full object-cover" />
+                <img src="images/real/real-1.jpg" alt="Intérieur réel de Le Salon by Doriana" className="h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#3B322E]/65 via-transparent to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6 text-white">
                   <p className="font-brand text-[9px] uppercase tracking-[0.28em] text-[#F2D5CA]">Baudour · Saint-Ghislain</p>

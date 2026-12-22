@@ -33,6 +33,12 @@ export interface LookbookItem {
   image: string;
   aspect: string;
   note: string;
+  isReal?: boolean;
+}
+
+export interface SupplierBrand {
+  name: string;
+  specialty: string;
 }
 
 export const SALON_INFO = {
@@ -51,6 +57,7 @@ export const SALON_INFO = {
   facebookLabel: 'LE SALON BY DORIANA',
   facebookUrl: 'https://www.facebook.com/search/top?q=Le%20Salon%20by%20Doriana',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Rue+Ch%C3%AAne+Hayette+60+7331+Baudour+Belgique',
+  supplierUrl: 'https://colorplus.be/fr/',
   rating: '4,9',
   reviewCount: 72,
   fiveStarCount: 69,
@@ -80,12 +87,96 @@ export const SALON_INFO = {
   ],
 };
 
+/** Official professional haircare & coloring brands from Color Plus (colorplus.be/fr/) + Ybera Paris */
+export const SUPPLIER_BRANDS: SupplierBrand[] = [
+  { name: 'Ybera Paris', specialty: 'Lissage Haute Couture' },
+  { name: 'L’Oréal Professionnel', specialty: 'Blond Studio & Coloration' },
+  { name: 'Color Wow', specialty: 'Dream Coat & Brillance Miroir' },
+  { name: 'Fanola', specialty: 'No Yellow & Glow Glossy' },
+  { name: 'Inebrya', specialty: 'Élixir Kératine & Soins' },
+  { name: 'Hair Company', specialty: 'Expertise Professionnelle' },
+  { name: 'Oro Therapy', specialty: 'Or Micro-Actif & Argan' },
+  { name: 'Hairtoxx', specialty: 'Cryothérapie & Botox Capillaire' },
+  { name: 'Be Hair', specialty: 'Coloration & Rituels Pro' },
+  { name: 'BaByliss PRO 4Artists', specialty: 'Coiffage Haute Précision' },
+  { name: 'Keratin Structure', specialty: 'Réparation Profonde' },
+  { name: 'Framar', specialty: 'Accessoires Coloration Pro' },
+];
+
+/** Authentic high-resolution photos of Le Salon by Doriana & real client transformations */
+export const REAL_SALON_GALLERY = [
+  {
+    id: 'real-ombre',
+    title: 'Ombré Wavy Caramel',
+    category: 'Réalisation Salon',
+    priceHint: 'Dès 90 €',
+    image: 'images/real/real-5.jpg',
+    note: 'Ondulations souples et mèches caramel fondues sur base brune.',
+  },
+  {
+    id: 'real-ybera',
+    title: 'Lissage Miroir Ybera',
+    category: 'Lissage Ybera Paris',
+    priceHint: 'Dès 270 €',
+    image: 'images/real/real-8.jpg',
+    note: 'Brillance miroir liquide et discipline extrême signée Doriana.',
+  },
+  {
+    id: 'real-polaire',
+    title: 'Blond Polaire Perlé',
+    category: 'Balayage & Coulage',
+    priceHint: 'Dès 88 €',
+    image: 'images/real/real-6.jpg',
+    note: 'Voiles de blond froid ultra-fins et patine lumineuse.',
+  },
+  {
+    id: 'real-carre-blond',
+    title: 'Carré Blond Couture',
+    category: 'Coupe & Balayage',
+    priceHint: 'Dès 100 €',
+    image: 'images/real/real-7.jpg',
+    note: 'Carré graphique ultra-précis et reflets perle.',
+  },
+  {
+    id: 'real-cuivre',
+    title: 'Carré Cuivré Lumière',
+    category: 'Coloration & Brushing',
+    priceHint: 'Dès 35 €',
+    image: 'images/real/real-4.jpg',
+    note: 'Cuivré flamboyant ultra-glossy et coupe carrée nette.',
+  },
+  {
+    id: 'real-espace',
+    title: 'L’Atelier Rose Poudré',
+    category: 'Le Salon · Baudour',
+    priceHint: '60 Rue Chêne Hayette',
+    image: 'images/real/real-1.jpg',
+    note: 'Nos miroirs en arche et notre atmosphère douce et lumineuse.',
+  },
+  {
+    id: 'real-bacs',
+    title: 'Espace Bacs & Soins',
+    category: 'Rituel Spa',
+    priceHint: 'Dès 25 €',
+    image: 'images/real/real-2.jpg',
+    note: 'Détente, gommage cuir chevelu et masques professionnels.',
+  },
+  {
+    id: 'real-accueil',
+    title: 'L’Accueil du Salon',
+    category: 'Parking Privé Devant',
+    priceHint: 'Sur Rendez-vous',
+    image: 'images/real/real-3.jpg',
+    note: 'Un accueil chaleureux et souriant dès votre arrivée.',
+  },
+];
+
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
   {
     id: 'coloration',
     label: 'Coloration & Lumière',
     subtitle: 'Fondu sur-mesure, ombrés lumineux et nuances haute couture',
-    previewImage: 'images/lookbook-ombre.jpg',
+    previewImage: 'images/real/real-5.jpg',
     items: [
       {
         id: 'ombre-naturel',
@@ -144,7 +235,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     id: 'ybera',
     label: 'Lissage Ybera Paris',
     subtitle: 'L’excellence du soin lissant haute parfumerie & brillance miroir',
-    previewImage: 'images/ybera-ritual.jpg',
+    previewImage: 'images/real/real-8.jpg',
     items: [
       {
         id: 'ybera-lissage',
@@ -161,7 +252,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     id: 'coupe',
     label: 'Coupe & Brushing',
     subtitle: 'Mouvement fluide, élégance quotidienne et finitions soyeuses',
-    previewImage: 'images/hero-couture.jpg',
+    previewImage: 'images/real/real-7.jpg',
     items: [
       {
         id: 'brushing',
@@ -206,7 +297,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     id: 'soins',
     label: 'Soins & Rituel Spa',
     subtitle: 'Détoxification du cuir chevelu et nutrition intense',
-    previewImage: 'images/lookbook-soin.jpg',
+    previewImage: 'images/real/real-2.jpg',
     items: [
       {
         id: 'gommage',
@@ -234,7 +325,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     id: 'enfants',
     label: 'Enfants (-12 ans)',
     subtitle: 'Douceur, patience et style pour les plus jeunes',
-    previewImage: 'images/salon-interior.jpg',
+    previewImage: 'images/real/real-1.jpg',
     items: [
       {
         id: 'coupe-garcon',
@@ -300,38 +391,42 @@ export const VERIFIED_REVIEWS: ReviewItem[] = [
 export const LOOKBOOK_ITEMS: LookbookItem[] = [
   {
     id: 'lb-1',
-    title: 'Ombré Champagne & Miel',
-    category: 'Coloration Couture',
+    title: 'Ombré Wavy Caramel',
+    category: 'Réalisation Salon',
     priceHint: 'À partir de 90 €',
-    image: 'images/lookbook-ombre.jpg',
+    image: 'images/real/real-5.jpg',
     aspect: 'aspect-[3/4]',
     note: 'Fondu soyeux multi-tons et ondulations lumineuses.',
+    isReal: true,
   },
   {
     id: 'lb-2',
-    title: 'Lissage Miroir Ybera Paris',
+    title: 'Lissage Miroir Ybera',
     category: 'Rituel Signature',
     priceHint: 'À partir de 270 €',
-    image: 'images/ybera-ritual.jpg',
+    image: 'images/real/real-8.jpg',
     aspect: 'aspect-[4/5]',
-    note: 'Discipline haute parfumerie et brillance liquide.',
+    note: 'Discipline haute couture et brillance miroir liquide.',
+    isReal: true,
   },
   {
     id: 'lb-3',
-    title: 'Chignon Bas Sculptural',
-    category: 'Mariée & Soirée',
-    priceHint: 'À partir de 40 €',
-    image: 'images/lookbook-chignon.jpg',
+    title: 'Blond Polaire Perlé',
+    category: 'Balayage & Patine',
+    priceHint: 'À partir de 88 €',
+    image: 'images/real/real-6.jpg',
     aspect: 'aspect-[3/4]',
-    note: 'Attache couture vaporeuse aux reflets or rose.',
+    note: 'Voiles de blond froid sur-mesure et soin gloss.',
+    isReal: true,
   },
   {
     id: 'lb-4',
-    title: 'Rituel Gommage & Masque',
-    category: 'Spa Capillaire',
-    priceHint: 'À partir de 25 €',
-    image: 'images/lookbook-soin.jpg',
+    title: 'Carré Blond Couture',
+    category: 'Coupe & Lumière',
+    priceHint: 'À partir de 100 €',
+    image: 'images/real/real-7.jpg',
     aspect: 'aspect-[4/3]',
-    note: 'Détoxification du cuir chevelu et nutrition soyeuse.',
+    note: 'Précision de ligne et reflets perle lumineux.',
+    isReal: true,
   },
 ];

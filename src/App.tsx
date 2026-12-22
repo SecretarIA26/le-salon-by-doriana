@@ -11,15 +11,16 @@ import { Version2Vogue } from './versions/Version2Vogue';
 import { Version3Palais } from './versions/Version3Palais';
 import { Version4Joaillerie } from './versions/Version4Joaillerie';
 import { Version5Epure } from './versions/Version5Epure';
+import { Version6Narrative3D } from './versions/Version6Narrative3D';
 
 gsap.registerPlugin(ScrollTrigger);
 
 function getInitialVersion(): VersionId {
-  if (typeof window === 'undefined') return 5;
+  if (typeof window === 'undefined') return 6;
   const params = new URLSearchParams(window.location.search);
   const v = Number(params.get('v'));
-  if (v === 1 || v === 2 || v === 3 || v === 4 || v === 5) return v;
-  return 5;
+  if (v === 1 || v === 2 || v === 3 || v === 4 || v === 5 || v === 6) return v;
+  return 6;
 }
 
 function getInitialMirrorOpen(): boolean {
@@ -63,7 +64,7 @@ export const App: React.FC = () => {
     gsap.ticker.add(tickerFn);
     gsap.ticker.lagSmoothing(0);
 
-    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 160);
 
     return () => {
       window.clearTimeout(refreshTimer);
@@ -76,6 +77,9 @@ export const App: React.FC = () => {
     <div className="relative min-h-screen bg-[#FAF7F5]">
       <Preloader />
 
+      {activeVersion === 6 && (
+        <Version6Narrative3D onOpenBooking={openBooking} onOpenTryOn={() => setTryOnOpen(true)} />
+      )}
       {activeVersion === 5 && (
         <Version5Epure onOpenBooking={openBooking} onOpenTryOn={() => setTryOnOpen(true)} />
       )}

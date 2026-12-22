@@ -228,8 +228,8 @@ export const Version1Atelier: React.FC<VersionProps> = ({ onOpenBooking }) => {
               <div className="relative">
                 <div className="overflow-hidden rounded-[28px] border border-[#C99384]/30 bg-[#F5E6E8] shadow-[0_32px_80px_-28px_rgba(92,84,78,0.22)]">
                   <img
-                    src="images/salon-interior.jpg"
-                    alt="Intérieur lumineux et féminin d'inspiration Le Salon by Doriana"
+                    src="images/real/real-cover.jpg"
+                    alt="Intérieur authentique de Le Salon by Doriana à Baudour"
                     className="parallax-img aspect-[16/11] w-full scale-110 object-cover"
                   />
                 </div>

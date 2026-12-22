@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff, Layers, Wand2 } from 'lucide-react';
 
-export type VersionId = 1 | 2 | 3 | 4 | 5;
+export type VersionId = 1 | 2 | 3 | 4 | 5 | 6;
 
 export interface VersionMeta {
   id: VersionId;
@@ -12,32 +12,38 @@ export interface VersionMeta {
 
 export const VERSIONS: VersionMeta[] = [
   {
-    id: 5,
+    id: 6,
     code: '01',
-    shortName: 'Épure Couture',
+    shortName: '3D Narrative',
+    inspiration: 'tinyPod Scroll 3D · Vraies Photos · Color Plus',
+  },
+  {
+    id: 5,
+    code: '02',
+    shortName: 'Épure',
     inspiration: 'Dior / Chanel — Mobile & Desktop Ultra-Ordonné',
   },
   {
     id: 1,
-    code: '02',
+    code: '03',
     shortName: 'Atelier 3D',
     inspiration: 'Rossano Ferretti × Balmain (Flacon 3D 360°)',
   },
   {
     id: 2,
-    code: '03',
+    code: '04',
     shortName: 'Vogue',
     inspiration: 'David Mallett × Soie Liquide GLSL',
   },
   {
     id: 3,
-    code: '04',
+    code: '05',
     shortName: 'Diagnostic',
     inspiration: 'Gisou × Diagnostic 30s & Bento',
   },
   {
     id: 4,
-    code: '05',
+    code: '06',
     shortName: 'Joaillerie',
     inspiration: 'Mistretta Awwwards × Split 3D',
   },
@@ -68,7 +74,7 @@ export const VersionSwitcher: React.FC<VersionSwitcherProps> = ({
         </button>
         <button
           onClick={() => setHidden(false)}
-          title="Afficher les 5 propositions"
+          title="Afficher les propositions"
           className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C99384]/50 bg-[#3B332F]/92 text-[#FAF7F5] shadow-lg backdrop-blur-md transition hover:bg-[#9C6B5E] cursor-pointer"
           aria-label="Afficher les propositions"
         >
@@ -79,17 +85,17 @@ export const VersionSwitcher: React.FC<VersionSwitcherProps> = ({
   }
 
   return (
-    <div className="fixed bottom-3 left-1/2 z-[90] w-[calc(100%-1rem)] max-w-4xl -translate-x-1/2">
-      {/* Strictly SINGLE-ROW ultra-clean pill dock on both mobile (fits 360px+) and desktop */}
+    <div className="fixed bottom-3 left-1/2 z-[90] w-[calc(100%-1rem)] max-w-5xl -translate-x-1/2">
+      {/* Strictly SINGLE-ROW ultra-clean pill dock on both mobile (360px+) and desktop */}
       <div className="flex items-center justify-between gap-1 rounded-full border border-[#C99384]/45 bg-[#3B332F]/94 px-1.5 py-1.5 shadow-[0_20px_50px_-14px_rgba(32,24,21,0.55)] backdrop-blur-xl sm:gap-2 sm:px-2.5">
-        <div className="hidden items-center gap-1.5 pl-2 pr-1 lg:flex shrink-0">
+        <div className="hidden items-center gap-1.5 pl-2 pr-1 xl:flex shrink-0">
           <Layers className="h-3.5 w-3.5 text-[#E7C3B7]" />
           <span className="font-brand text-[9px] font-semibold uppercase tracking-[0.22em] text-[#E7C3B7] whitespace-nowrap">
-            5 Choix
+            Maquettes
           </span>
         </div>
 
-        {/* Single horizontal row — 32px circles on mobile, full labels on desktop */}
+        {/* Single horizontal row — 28px circles on mobile, full labels on desktop */}
         <div className="no-scrollbar flex min-w-0 flex-1 items-center justify-start gap-1 overflow-x-auto sm:justify-center">
           {VERSIONS.map((v) => {
             const isActive = v.id === activeVersion;
@@ -98,7 +104,7 @@ export const VersionSwitcher: React.FC<VersionSwitcherProps> = ({
                 key={v.id}
                 onClick={() => onSelect(v.id)}
                 title={v.inspiration}
-                className={`flex h-8 w-8 shrink-0 items-center justify-center gap-1.5 rounded-full transition-all whitespace-nowrap cursor-pointer md:h-auto md:w-auto md:px-3.5 md:py-2 ${
+                className={`flex h-7 w-7 shrink-0 items-center justify-center gap-1.5 rounded-full transition-all whitespace-nowrap cursor-pointer md:h-auto md:w-auto md:px-3 md:py-1.5 ${
                   isActive
                     ? 'bg-[#FAF7F5] text-[#3A2D28] shadow-sm font-semibold'
                     : 'bg-white/8 text-[#F5ECEA] hover:bg-white/15'
@@ -111,7 +117,7 @@ export const VersionSwitcher: React.FC<VersionSwitcherProps> = ({
                 >
                   {v.code}
                 </span>
-                <span className="hidden font-brand text-[10px] uppercase tracking-[0.12em] md:inline">
+                <span className="hidden font-brand text-[10px] uppercase tracking-[0.11em] md:inline">
                   {v.shortName}
                 </span>
               </button>
@@ -123,7 +129,7 @@ export const VersionSwitcher: React.FC<VersionSwitcherProps> = ({
         <div className="flex shrink-0 items-center gap-1">
           <button
             onClick={onOpenTryOn}
-            className="btn-couture inline-flex h-8 items-center gap-1 rounded-full bg-rosegold-metallic px-2.5 sm:h-auto sm:px-4 sm:py-2 font-brand text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-[#3A2D28] whitespace-nowrap cursor-pointer"
+            className="btn-couture inline-flex h-7 items-center gap-1 rounded-full bg-rosegold-metallic px-2.5 sm:h-auto sm:px-3.5 sm:py-1.5 font-brand text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-[#3A2D28] whitespace-nowrap cursor-pointer"
           >
             <Wand2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
             <span>Miroir</span>
@@ -133,7 +139,7 @@ export const VersionSwitcher: React.FC<VersionSwitcherProps> = ({
           <button
             onClick={() => setHidden(true)}
             title="Masquer la barre"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/8 text-[#E7C3B7] transition hover:bg-white/20 cursor-pointer"
+            className="inline-flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/8 text-[#E7C3B7] transition hover:bg-white/20 cursor-pointer"
             aria-label="Masquer la barre"
           >
             <EyeOff className="h-3.5 w-3.5" />
