@@ -1,24 +1,115 @@
 @import "tailwindcss";
 
-:root {
-  --ivory: #faf7f5;
-  --ivory-deep: #f5efeb;
-  --blush: #f2dce0;
-  --blush-soft: #f7eaec;
-  --blush-velvet: #e9cfd4;
-  --rosegold: #c99384;
-  --rosegold-light: #e7c3b7;
-  --rosegold-deep: #9c6b5e;
-  --taupe: #4a423d;
-  --taupe-soft: #6c625b;
-  --taupe-muted: #8e837c;
-  --pearl: rgba(255, 253, 252, 0.78);
+/* ========================================================================= */
+/* VIBRANT ROSE COUTURE PALETTE SYSTEM (3 Live Switchable Combinations!)     */
+/* ========================================================================= */
+
+:root,
+[data-palette="noir-rose"] {
+  --bg-page: #fffafc;
+  --bg-surface: #ffffff;
+  --bg-soft: #fff0f6;
+  --ink-primary: #171215;
+  --ink-secondary: #4e3f47;
+  --ink-muted: #7c6873;
+  --rose-vivid: #e53e78;
+  --rose-bright: #ff669c;
+  --rose-soft: #ffd6e6;
+  --gold-main: #d9a441;
+  --gold-light: #f9dfa0;
+  --border-accent: rgba(229, 62, 120, 0.24);
+  --marble-bg:
+    radial-gradient(ellipse 75% 58% at 15% 16%, rgba(255, 255, 255, 0.96) 0%, transparent 56%),
+    radial-gradient(ellipse 68% 58% at 86% 20%, rgba(255, 182, 212, 0.72) 0%, transparent 60%),
+    radial-gradient(ellipse 72% 62% at 52% 88%, rgba(246, 206, 130, 0.28) 0%, transparent 62%),
+    linear-gradient(128deg, #ffffff 0%, #ffe6f0 45%, #fff4f8 74%, #ffd8e8 100%);
+  --metallic-gradient: linear-gradient(
+    115deg,
+    #c72660 0%,
+    #e84a83 28%,
+    #ff8eb5 50%,
+    #d9a441 78%,
+    #b87c24 100%
+  );
+  --metallic-btn: linear-gradient(
+    120deg,
+    #d6336c 0%,
+    #f05a8d 45%,
+    #ff88b0 62%,
+    #e5a94c 100%
+  );
+}
+
+[data-palette="prune-framboise"] {
+  --bg-page: #fff8fb;
+  --bg-surface: #ffffff;
+  --bg-soft: #fce8f2;
+  --ink-primary: #34102c;
+  --ink-secondary: #633358;
+  --ink-muted: #8b5d81;
+  --rose-vivid: #df296b;
+  --rose-bright: #ff5c97;
+  --rose-soft: #ffcce0;
+  --gold-main: #e87da3;
+  --gold-light: #ffc2d9;
+  --border-accent: rgba(223, 41, 107, 0.26);
+  --marble-bg:
+    radial-gradient(ellipse 75% 58% at 15% 18%, rgba(255, 255, 255, 0.94) 0%, transparent 56%),
+    radial-gradient(ellipse 70% 58% at 88% 22%, rgba(255, 160, 202, 0.68) 0%, transparent 60%),
+    radial-gradient(ellipse 68% 60% at 48% 90%, rgba(138, 43, 112, 0.16) 0%, transparent 65%),
+    linear-gradient(128deg, #fffafd 0%, #ffe0ee 44%, #f9e6f3 75%, #ffd2e6 100%);
+  --metallic-gradient: linear-gradient(
+    115deg,
+    #6d1452 0%,
+    #df296b 38%,
+    #ff78a8 65%,
+    #9e2071 100%
+  );
+  --metallic-btn: linear-gradient(
+    120deg,
+    #821961 0%,
+    #df296b 50%,
+    #ff6b9e 100%
+  );
+}
+
+[data-palette="blanc-or24k"] {
+  --bg-page: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-soft: #fff2f7;
+  --ink-primary: #21171c;
+  --ink-secondary: #5a444f;
+  --ink-muted: #886f7c;
+  --rose-vivid: #ec4884;
+  --rose-bright: #ff77aa;
+  --rose-soft: #ffe0ec;
+  --gold-main: #d49621;
+  --gold-light: #fae094;
+  --border-accent: rgba(212, 150, 33, 0.3);
+  --marble-bg:
+    radial-gradient(ellipse 78% 60% at 14% 16%, rgba(255, 255, 255, 0.98) 0%, transparent 56%),
+    radial-gradient(ellipse 66% 56% at 86% 24%, rgba(255, 196, 220, 0.62) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 58% at 50% 88%, rgba(248, 205, 108, 0.34) 0%, transparent 62%),
+    linear-gradient(128deg, #ffffff 0%, #fff0f6 44%, #fffbf0 74%, #ffe4ef 100%);
+  --metallic-gradient: linear-gradient(
+    115deg,
+    #b67b14 0%,
+    #e5ad36 32%,
+    #ff7aa8 62%,
+    #d43873 100%
+  );
+  --metallic-btn: linear-gradient(
+    120deg,
+    #d49621 0%,
+    #f3c155 42%,
+    #f05a8d 100%
+  );
 }
 
 @layer base {
   html {
-    background-color: var(--ivory);
-    color: var(--taupe);
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     scroll-behavior: auto;
     overflow-x: clip;
@@ -27,8 +118,8 @@
 
   body,
   #root {
-    background-color: var(--ivory);
-    color: var(--taupe);
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
     overflow-x: clip;
     max-width: 100%;
   }
@@ -46,17 +137,13 @@
   font-family: 'Alex Brush', cursive;
 }
 
-/* Luminous Blush Marble Surface — faithful to Le Salon by Doriana's signature visual */
+/* Vibrant Luminous Rose Marble Surface */
 .bg-blush-marble {
-  background-color: #f6e7e9;
-  background-image:
-    radial-gradient(ellipse 80% 60% at 12% 18%, rgba(255, 252, 251, 0.92) 0%, transparent 58%),
-    radial-gradient(ellipse 65% 55% at 88% 22%, rgba(235, 200, 206, 0.65) 0%, transparent 60%),
-    radial-gradient(ellipse 70% 60% at 50% 85%, rgba(215, 166, 154, 0.25) 0%, transparent 65%),
-    linear-gradient(125deg, #faf5f3 0%, #f3dfe2 42%, #f8ecee 70%, #eed7da 100%);
+  background-color: var(--bg-soft);
+  background-image: var(--marble-bg);
 }
 
-/* Subtle procedural marble veining SVG overlay */
+/* Subtle shimmering rose & gold marble veining overlay */
 .marble-veins {
   position: relative;
 }
@@ -66,51 +153,53 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.42;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Cdefs%3E%3ClinearGradient id='rg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23D6A496' stop-opacity='0.0'/%3E%3Cstop offset='40%25' stop-color='%23C99384' stop-opacity='0.55'/%3E%3Cstop offset='75%25' stop-color='%23E8C4B8' stop-opacity='0.35'/%3E%3Cstop offset='100%25' stop-color='%23C99384' stop-opacity='0.0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-50 180 C 180 120, 320 290, 560 210 C 780 135, 960 280, 1250 140' fill='none' stroke='url(%23rg)' stroke-width='1.8'/%3E%3Cpath d='M-40 520 C 210 440, 420 620, 680 510 C 920 410, 1060 540, 1260 460' fill='none' stroke='url(%23rg)' stroke-width='1.3'/%3E%3Cpath d='M220 -20 C 310 210, 460 360, 610 540 C 720 670, 810 740, 920 830' fill='none' stroke='url(%23rg)' stroke-width='1.1' opacity='0.65'/%3E%3C/svg%3E");
+  opacity: 0.45;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Cdefs%3E%3ClinearGradient id='rg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23E53E78' stop-opacity='0.0'/%3E%3Cstop offset='40%25' stop-color='%23F05A8D' stop-opacity='0.48'/%3E%3Cstop offset='75%25' stop-color='%23E5B45C' stop-opacity='0.42'/%3E%3Cstop offset='100%25' stop-color='%23E53E78' stop-opacity='0.0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-50 180 C 180 120, 320 290, 560 210 C 780 135, 960 280, 1250 140' fill='none' stroke='url(%23rg)' stroke-width='1.8'/%3E%3Cpath d='M-40 520 C 210 440, 420 620, 680 510 C 920 410, 1060 540, 1260 460' fill='none' stroke='url(%23rg)' stroke-width='1.3'/%3E%3Cpath d='M220 -20 C 310 210, 460 360, 610 540 C 720 670, 810 740, 920 830' fill='none' stroke='url(%23rg)' stroke-width='1.1' opacity='0.65'/%3E%3C/svg%3E");
   background-size: cover;
   background-position: center;
 }
 
-/* Brushed Rose Gold Metallic Text & Hairlines (Balmain Hair Couture CGI feel) */
+/* Luminous Vibrant Rose-Gold / Champagne Metallic Text */
 .text-rosegold-metallic {
-  background: linear-gradient(
-    115deg,
-    #9e6b5e 0%,
-    #c99384 28%,
-    #f0d3c8 50%,
-    #c3897a 72%,
-    #8d5c50 100%
-  );
+  background: var(--metallic-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .bg-rosegold-metallic {
-  background: linear-gradient(
-    120deg,
-    #b67d6e 0%,
-    #d8a799 35%,
-    #f0d4ca 52%,
-    #c99081 74%,
-    #a56e60 100%
-  );
+  background: var(--metallic-btn);
 }
 
-.border-rosegold-hairline {
-  border-color: rgba(201, 147, 132, 0.34);
+.bg-ink-primary {
+  background-color: var(--ink-primary);
 }
 
-/* Luxury Frosted Pearl Glass */
+.text-ink-primary {
+  color: var(--ink-primary);
+}
+
+.text-rose-vivid {
+  color: var(--rose-vivid);
+}
+
+.bg-rose-vivid {
+  background-color: var(--rose-vivid);
+}
+
+.border-rose-accent {
+  border-color: var(--border-accent);
+}
+
+/* Luxury Frosted Pearl Glass with crisp Rose-Gold specular border */
 .glass-pearl {
-  background: rgba(255, 253, 252, 0.74);
-  backdrop-filter: blur(20px) saturate(135%);
-  -webkit-backdrop-filter: blur(20px) saturate(135%);
-  border: 1px solid rgba(201, 147, 132, 0.25);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--border-accent);
   box-shadow:
-    0 20px 50px -20px rgba(74, 66, 61, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    0 24px 55px -20px rgba(229, 62, 120, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 /* Couture Button Sheen */
@@ -130,7 +219,7 @@
   background: linear-gradient(
     105deg,
     transparent 20%,
-    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0.5) 50%,
     transparent 80%
   );
   transform: skewX(-20deg);
@@ -143,7 +232,7 @@
 
 .btn-couture:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 36px -12px rgba(156, 107, 94, 0.35);
+  box-shadow: 0 18px 38px -12px rgba(229, 62, 120, 0.38);
 }
 
 /* Infinite Couture Marquee */
@@ -166,7 +255,6 @@
   animation-play-state: paused;
 }
 
-/* Subtle luxury float */
 @keyframes float-slow {
   0%, 100% {
     transform: translateY(0px);
@@ -202,7 +290,6 @@
   animation: fadeIn 0.3s ease-out forwards;
 }
 
-/* 3D Perspective Helper */
 .perspective-1200 {
   perspective: 1200px;
 }
@@ -211,7 +298,6 @@
   transform-style: preserve-3d;
 }
 
-/* Clean horizontal swipe strips on mobile without ugly scrollbars */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -221,16 +307,15 @@
   scrollbar-width: none;
 }
 
-/* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #faf7f5;
+  background: var(--bg-page);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #e0b8ac, #c99384);
+  background: linear-gradient(180deg, var(--rose-bright), var(--rose-vivid));
   border-radius: 999px;
 }

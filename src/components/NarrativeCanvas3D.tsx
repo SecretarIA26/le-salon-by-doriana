@@ -70,83 +70,83 @@ export const NarrativeCanvas3D: React.FC<NarrativeCanvas3DProps> = ({ progressRe
     const heroRig = new THREE.Group();
     scene.add(heroRig);
 
-    // Materials — rich rose-quartz translucent crystal & brushed metallic rose gold
+    // Materials — vibrant luminous rose-quartz crystal & brilliant champagne gold (never dull!)
     const crystalGlassMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#f4cfd6'),
+      color: new THREE.Color('#ff8eb6'),
       metalness: 0.08,
-      roughness: 0.08,
-      transmission: 0.52,
+      roughness: 0.06,
+      transmission: 0.45,
       transparent: true,
-      opacity: 0.9,
-      thickness: 1.4,
-      ior: 1.5,
+      opacity: 0.92,
+      thickness: 1.5,
+      ior: 1.52,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.04,
-      envMapIntensity: 1.65,
+      clearcoatRoughness: 0.03,
+      envMapIntensity: 1.85,
     });
 
     const elixirCoreMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#e3a2ab'),
-      emissive: new THREE.Color('#c8827a'),
-      emissiveIntensity: 0.18,
-      metalness: 0.16,
-      roughness: 0.14,
+      color: new THREE.Color('#e8437f'),
+      emissive: new THREE.Color('#d62b69'),
+      emissiveIntensity: 0.28,
+      metalness: 0.18,
+      roughness: 0.12,
       clearcoat: 1.0,
     });
 
     const brushedRoseGoldMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#dba090'),
-      metalness: 0.95,
-      roughness: 0.16,
+      color: new THREE.Color('#eab85e'),
+      metalness: 0.96,
+      roughness: 0.14,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.08,
-      envMapIntensity: 1.8,
+      clearcoatRoughness: 0.06,
+      envMapIntensity: 1.95,
     });
 
     const champagneMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#f2d6cb'),
-      metalness: 0.9,
-      roughness: 0.22,
-      clearcoat: 0.8,
-      envMapIntensity: 1.55,
+      color: new THREE.Color('#f7d58b'),
+      metalness: 0.92,
+      roughness: 0.18,
+      clearcoat: 0.85,
+      envMapIntensity: 1.75,
     });
 
-    // Crisp engraved couture medallion texture ("LE SALON — BY DORIANA")
+    // Crisp engraved couture medallion texture ("LE SALON — BY DORIANA") in Noir Velours & Rose Couture
     const labelCanvas = document.createElement('canvas');
     labelCanvas.width = 512;
     labelCanvas.height = 600;
     const lctx = labelCanvas.getContext('2d');
     if (lctx) {
       const g = lctx.createLinearGradient(0, 0, 512, 600);
-      g.addColorStop(0, '#fcf8f6');
-      g.addColorStop(0.5, '#f6e6e8');
-      g.addColorStop(1, '#faf4f2');
+      g.addColorStop(0, '#ffffff');
+      g.addColorStop(0.55, '#fff0f6');
+      g.addColorStop(1, '#ffe4ef');
       lctx.fillStyle = g;
       lctx.fillRect(0, 0, 512, 600);
-      lctx.strokeStyle = '#C99384';
-      lctx.lineWidth = 8;
+      lctx.strokeStyle = '#E53E78';
+      lctx.lineWidth = 10;
       lctx.strokeRect(22, 22, 468, 556);
-      lctx.fillStyle = '#4A423D';
+      lctx.fillStyle = '#171215';
       lctx.textAlign = 'center';
-      lctx.font = '600 44px sans-serif';
+      lctx.font = '700 46px sans-serif';
       lctx.fillText('LE SALON', 256, 255);
-      lctx.fillStyle = '#9C6B5E';
-      lctx.font = '500 24px sans-serif';
+      lctx.fillStyle = '#E53E78';
+      lctx.font = '600 25px sans-serif';
       lctx.fillText('— BY DORIANA —', 256, 308);
-      lctx.fillStyle = '#7D726B';
-      lctx.font = 'italic 30px Georgia, serif';
-      lctx.fillText('Édition Couture', 256, 378);
-      lctx.font = '500 18px sans-serif';
-      lctx.fillStyle = '#9C6B5E';
-      lctx.fillText('BAUDOUR · BELGIQUE', 256, 470);
+      lctx.fillStyle = '#4E3F47';
+      lctx.font = 'italic 32px Georgia, serif';
+      lctx.fillText('Édition Couture', 256, 380);
+      lctx.font = '600 18px sans-serif';
+      lctx.fillStyle = '#B87C24';
+      lctx.fillText('BAUDOUR · BELGIQUE', 256, 472);
     }
     const labelTex = new THREE.CanvasTexture(labelCanvas);
     labelTex.colorSpace = THREE.SRGBColorSpace;
     const ivoryPlaqueMat = new THREE.MeshPhysicalMaterial({
       map: labelTex,
-      roughness: 0.3,
+      roughness: 0.25,
       metalness: 0.08,
-      clearcoat: 0.65,
+      clearcoat: 0.75,
     });
 
     // --- PART 1: Bottle Body Group ---

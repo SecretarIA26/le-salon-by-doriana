@@ -6,6 +6,7 @@ import { Preloader } from './components/Preloader';
 import { BookingModal } from './components/BookingModal';
 import { VirtualTryOnStudio } from './components/VirtualTryOnStudio';
 import { VersionSwitcher, type VersionId } from './components/VersionSwitcher';
+import { type PaletteId } from './components/PaletteSwitcher';
 import { Version1Atelier } from './versions/Version1Atelier';
 import { Version2Vogue } from './versions/Version2Vogue';
 import { Version3Palais } from './versions/Version3Palais';
@@ -31,9 +32,14 @@ function getInitialMirrorOpen(): boolean {
 
 export const App: React.FC = () => {
   const [activeVersion, setActiveVersion] = useState<VersionId>(getInitialVersion);
+  const [activePalette, setActivePalette] = useState<PaletteId>('noir-rose');
   const [bookingOpen, setBookingOpen] = useState(false);
   const [tryOnOpen, setTryOnOpen] = useState<boolean>(getInitialMirrorOpen);
   const [selectedService, setSelectedService] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    document.documentElement.dataset.palette = activePalette;
+  }, [activePalette]);
 
   const openBooking = (service?: string) => {
     setSelectedService(service);
@@ -74,11 +80,16 @@ export const App: React.FC = () => {
   }, [activeVersion]);
 
   return (
-    <div className="relative min-h-screen bg-[#FAF7F5]">
+    <div className="relative min-h-screen bg-[var(--bg-page)]">
       <Preloader />
 
       {activeVersion === 6 && (
-        <Version6Narrative3D onOpenBooking={openBooking} onOpenTryOn={() => setTryOnOpen(true)} />
+        <Version6Narrative3D
+          onOpenBooking={openBooking}
+          onOpenTryOn={() => setTryOnOpen(true)}
+          activePalette={activePalette}
+          onChangePalette={setActivePalette}
+        />
       )}
       {activeVersion === 5 && (
         <Version5Epure onOpenBooking={openBooking} onOpenTryOn={() => setTryOnOpen(true)} />
