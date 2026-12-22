@@ -37,8 +37,11 @@ export interface LookbookItem {
 }
 
 export interface SupplierBrand {
+  id: string;
   name: string;
   specialty: string;
+  origin: string;
+  maisonNote: string;
 }
 
 export const SALON_INFO = {
@@ -94,18 +97,90 @@ export const SALON_INFO = {
 
 /** Official professional haircare & coloring brands from Color Plus (colorplus.be/fr/) + Ybera Paris */
 export const SUPPLIER_BRANDS: SupplierBrand[] = [
-  { name: 'Ybera Paris', specialty: 'Lissage Haute Couture' },
-  { name: 'L’Oréal Professionnel', specialty: 'Blond Studio & Coloration' },
-  { name: 'Color Wow', specialty: 'Dream Coat & Brillance Miroir' },
-  { name: 'Fanola', specialty: 'No Yellow & Glow Glossy' },
-  { name: 'Inebrya', specialty: 'Élixir Kératine & Soins' },
-  { name: 'Hair Company', specialty: 'Expertise Professionnelle' },
-  { name: 'Oro Therapy', specialty: 'Or Micro-Actif & Argan' },
-  { name: 'Hairtoxx', specialty: 'Cryothérapie & Botox Capillaire' },
-  { name: 'Be Hair', specialty: 'Coloration & Rituels Pro' },
-  { name: 'BaByliss PRO 4Artists', specialty: 'Coiffage Haute Précision' },
-  { name: 'Keratin Structure', specialty: 'Réparation Profonde' },
-  { name: 'Framar', specialty: 'Accessoires Coloration Pro' },
+  {
+    id: 'ybera',
+    name: 'Ybera Paris',
+    specialty: 'Lissage Haute Couture',
+    origin: 'Paris · Rituel Signature',
+    maisonNote: 'Protocole exclusif de lissage et réparation profonde pour une brillance miroir soyeuse sans frisottis.',
+  },
+  {
+    id: 'loreal',
+    name: 'L’Oréal Professionnel',
+    specialty: 'Blond Studio & Coloration',
+    origin: 'Paris · Maison Historique',
+    maisonNote: 'Référence mondiale de l’éclaircissement sur-mesure, des blonds perlés lumineux et de la protection de la fibre.',
+  },
+  {
+    id: 'colorwow',
+    name: 'Color Wow',
+    specialty: 'Dream Coat & Brillance Miroir',
+    origin: 'New York · Soin Anti-Humidité',
+    maisonNote: 'Finition « glass hair » imperméable à l’humidité pour un brushing soyeux et lumineux longue tenue.',
+  },
+  {
+    id: 'fanola',
+    name: 'Fanola',
+    specialty: 'No Yellow & Glow Glossy',
+    origin: 'Italie · Coloration Experte',
+    maisonNote: 'Neutralisation haute précision des reflets chauds pour préserver la pureté des blonds froids et polaires.',
+  },
+  {
+    id: 'inebrya',
+    name: 'Inebrya',
+    specialty: 'Élixir Kératine & Soins',
+    origin: 'Italie · Soins Capillaires',
+    maisonNote: 'Rituels nourrissants à la kératine et aux huiles précieuses pour redonner souplesse et éclat aux longueurs.',
+  },
+  {
+    id: 'haircompany',
+    name: 'Hair Company',
+    specialty: 'Expertise Professionnelle',
+    origin: 'Italie · Cosmétique Salon',
+    maisonNote: 'Formules techniques dédiées aux salons exigeants pour allier tenue de couleur et confort du cuir chevelu.',
+  },
+  {
+    id: 'orotherapy',
+    name: 'Oro Therapy',
+    specialty: 'Or Micro-Actif & Argan',
+    origin: 'Italie · Or 24K & Argan',
+    maisonNote: 'Soins enrichis en or micro-actif 24 carats et huile d’argan bio pour une douceur satinée immédiate.',
+  },
+  {
+    id: 'hairtoxx',
+    name: 'Hairtoxx',
+    specialty: 'Cryothérapie & Botox Capillaire',
+    origin: 'Traitement Reconstructeur',
+    maisonNote: 'Soin intense à l’acide hyaluronique et au froid pour régénérer en profondeur les cheveux sensibilisés.',
+  },
+  {
+    id: 'behair',
+    name: 'Be Hair',
+    specialty: 'Coloration & Rituels Pro',
+    origin: 'Italie · Beauté Sur-Mesure',
+    maisonNote: 'Nuances riches et lumineuses enrichies en caviar, collagène et kératine pour une brillance durable.',
+  },
+  {
+    id: 'babyliss',
+    name: 'BaByliss PRO 4Artists',
+    specialty: 'Coiffage Haute Précision',
+    origin: 'Outils Haute Performance',
+    maisonNote: 'Appareils professionnels à contrôle thermique précis pour des brushings et ondulations wavy respectueux.',
+  },
+  {
+    id: 'keratin',
+    name: 'Keratin Structure',
+    specialty: 'Réparation Profonde',
+    origin: 'Soin Structurant',
+    maisonNote: 'Reconstruction ciblée des écailles et renfort de kératine pour des longueurs disciplinées et soyeuses.',
+  },
+  {
+    id: 'framar',
+    name: 'Framar',
+    specialty: 'Accessoires Coloration Pro',
+    origin: 'Canada · Précision Balayage',
+    maisonNote: 'Pinceaux et feuilles haute précision plébiscités par les coloristes pour des fondus et ombrés ultra-nets.',
+  },
 ];
 
 /** Authentic high-resolution photos of Le Salon by Doriana & real client transformations */

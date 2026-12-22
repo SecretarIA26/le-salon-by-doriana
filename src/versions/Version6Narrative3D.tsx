@@ -21,6 +21,7 @@ import { NarrativeCanvas3D } from '../components/NarrativeCanvas3D';
 import { Gallery3DCarousel } from '../components/Gallery3DCarousel';
 import { InstagramReelShowcase } from '../components/InstagramReelShowcase';
 import { DorianaTeamSection } from '../components/DorianaTeamSection';
+import { PartnerBrandsShowcase } from '../components/PartnerBrandsShowcase';
 import { PaletteSwitcher, type PaletteId } from '../components/PaletteSwitcher';
 import { ServicesMenu } from '../components/ServicesMenu';
 import { GiftCard3D } from '../components/GiftCard3D';
@@ -504,19 +505,7 @@ export const Version6Narrative3D: React.FC<Version6Props> = ({
                     Pour sublimer et protéger vos cheveux, nous travaillons avec les grandes maisons professionnelles sélectionnées chez notre fournisseur belge <strong>Color Plus</strong> ainsi que <strong>Ybera Paris</strong>.
                   </p>
 
-                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                    {SUPPLIER_BRANDS.map((brand) => (
-                      <div
-                        key={brand.name}
-                        className="rounded-2xl border border-[var(--border-accent)] bg-white px-3.5 py-3 transition hover:border-[var(--rose-vivid)] hover:shadow-md"
-                      >
-                        <p className="font-brand text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-primary)] truncate">
-                          {brand.name}
-                        </p>
-                        <p className="mt-0.5 text-[10px] text-[var(--ink-muted)] truncate">{brand.specialty}</p>
-                      </div>
-                    ))}
-                  </div>
+                  <PartnerBrandsShowcase />
                 </div>
               </div>
             </div>
