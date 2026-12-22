@@ -13,6 +13,7 @@ import {
 import { SilkShaderCanvas3D } from '../components/SilkShaderCanvas3D';
 import { Tilt3DCard } from '../components/Tilt3DCard';
 import { GiftCard3D } from '../components/GiftCard3D';
+import { DorianaFounderMedallion } from '../components/DorianaFounderMedallion';
 import { LOOKBOOK_ITEMS, SALON_INFO, SERVICE_CATEGORIES, VERIFIED_REVIEWS } from '../data/salonData';
 
 interface VersionProps {
@@ -131,9 +132,12 @@ export const Version2Vogue: React.FC<VersionProps> = ({ onOpenBooking }) => {
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid gap-14 lg:grid-cols-12 items-center">
             <div className="min-w-0 lg:col-span-5 space-y-6">
-              <p className="font-brand text-[10px] font-semibold uppercase tracking-[0.34em] text-[#9C6B5E]">
-                Chapitre I · Le Manifeste
-              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="font-brand text-[10px] font-semibold uppercase tracking-[0.34em] text-[#9C6B5E]">
+                  Chapitre I · Le Manifeste
+                </p>
+                <DorianaFounderMedallion variant="pill" />
+              </div>
               <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.06]">
                 Une allure <span className="italic text-[#9C6B5E]">parisiennement</span> lumineuse, au cœur de Baudour.
               </h2>

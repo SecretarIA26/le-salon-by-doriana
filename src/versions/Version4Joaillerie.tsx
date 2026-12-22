@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { CrystalFacetCanvas3D } from '../components/CrystalFacetCanvas3D';
 import { GiftCard3D } from '../components/GiftCard3D';
+import { DorianaFounderMedallion } from '../components/DorianaFounderMedallion';
 import { SALON_INFO, SERVICE_CATEGORIES, VERIFIED_REVIEWS } from '../data/salonData';
 
 interface VersionProps {
@@ -130,6 +131,9 @@ export const Version4Joaillerie: React.FC<VersionProps> = ({ onOpenBooking }) =>
           </div>
 
           <div className="relative z-10 my-8 sm:my-12">
+            <div className="mb-4">
+              <DorianaFounderMedallion variant="pill" />
+            </div>
             <p className="font-script text-[clamp(1.75rem,6vw,2.6rem)] text-[#9C6B5E] whitespace-nowrap">
               Haute Coiffure Femme &amp; enfant
             </p>

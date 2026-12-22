@@ -21,6 +21,7 @@ import { NarrativeCanvas3D } from '../components/NarrativeCanvas3D';
 import { Gallery3DCarousel } from '../components/Gallery3DCarousel';
 import { InstagramReelShowcase } from '../components/InstagramReelShowcase';
 import { DorianaTeamSection } from '../components/DorianaTeamSection';
+import { DorianaFounderMedallion } from '../components/DorianaFounderMedallion';
 import { PartnerBrandsShowcase } from '../components/PartnerBrandsShowcase';
 import { PaletteSwitcher, type PaletteId } from '../components/PaletteSwitcher';
 import { ServicesMenu } from '../components/ServicesMenu';
@@ -320,8 +321,16 @@ export const Version6Narrative3D: React.FC<Version6Props> = ({
           {/* ACTE 01 — OUVERTURE VIBRANTE + SÉLECTEUR DE PALETTES ROSE */}
           <section
             id="act-1"
-            className="mx-auto flex min-h-[calc(100svh-6.5rem)] sm:min-h-[calc(100vh-4.5rem)] max-w-6xl flex-col items-center justify-between px-4 pt-5 pb-20 text-center sm:px-8 sm:pt-8 sm:pb-24"
+            className="relative mx-auto flex min-h-[calc(100svh-6.5rem)] sm:min-h-[calc(100vh-4.5rem)] max-w-6xl flex-col items-center justify-between px-4 pt-5 pb-20 text-center sm:px-8 sm:pt-8 sm:pb-24"
           >
+            {/* Discreet Arched Portrait Signature of Doriana (Desktop Left Margin) */}
+            <div className="hidden lg:block absolute left-6 xl:left-4 top-1/2 -translate-y-1/2 z-30">
+              <DorianaFounderMedallion
+                variant="arch-card"
+                onAction={() => navigateToPage('equipe')}
+              />
+            </div>
+
             <div className="flex flex-col items-center space-y-2.5">
               {/* Live 3 Vibrant Rose Palette Switcher */}
               <PaletteSwitcher activePalette={activePalette} onChange={onChangePalette} />
@@ -335,11 +344,19 @@ export const Version6Narrative3D: React.FC<Version6Props> = ({
             </div>
 
             <div className="w-full max-w-xl space-y-3.5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-accent)] bg-white/88 px-4 py-1.5 backdrop-blur-md shadow-sm">
-                <Star className="h-3.5 w-3.5 fill-[var(--rose-vivid)] text-[var(--rose-vivid)]" />
-                <span className="font-brand text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--ink-primary)] whitespace-nowrap">
-                  Baudour · {SALON_INFO.rating}/5 ({SALON_INFO.reviewCount} Avis)
-                </span>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-accent)] bg-white/88 px-4 py-1.5 backdrop-blur-md shadow-sm">
+                  <Star className="h-3.5 w-3.5 fill-[var(--rose-vivid)] text-[var(--rose-vivid)]" />
+                  <span className="font-brand text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--ink-primary)] whitespace-nowrap">
+                    Baudour · {SALON_INFO.rating}/5 ({SALON_INFO.reviewCount} Avis)
+                  </span>
+                </div>
+                <div className="lg:hidden">
+                  <DorianaFounderMedallion
+                    variant="pill"
+                    onAction={() => navigateToPage('equipe')}
+                  />
+                </div>
               </div>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5">

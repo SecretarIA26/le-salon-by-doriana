@@ -23,6 +23,7 @@ import { HeroCanvas3D } from '../components/HeroCanvas3D';
 import { Signature3DAtelier } from '../components/Signature3DAtelier';
 import { Tilt3DCard } from '../components/Tilt3DCard';
 import { GiftCard3D } from '../components/GiftCard3D';
+import { DorianaFounderMedallion } from '../components/DorianaFounderMedallion';
 import { Navbar } from '../components/Navbar';
 import { ServicesMenu } from '../components/ServicesMenu';
 import { LOOKBOOK_ITEMS, SALON_INFO, VERIFIED_REVIEWS } from '../data/salonData';
@@ -107,11 +108,14 @@ export const Version1Atelier: React.FC<VersionProps> = ({ onOpenBooking }) => {
 
         <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-12 px-4 py-8 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-12">
           <div className="min-w-0 lg:col-span-6 text-center lg:text-left">
-            <div className="hero-stagger inline-flex items-center gap-2 rounded-full border border-[#C99384]/40 bg-white/80 px-3.5 py-1.5 backdrop-blur-md shadow-sm">
-              <span className="flex h-2 w-2 rounded-full bg-[#C99384]" />
-              <span className="font-brand text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.22em] text-[#6C625B] whitespace-nowrap">
-                Baudour · Saint-Ghislain
-              </span>
+            <div className="hero-stagger flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#C99384]/40 bg-white/80 px-3.5 py-1.5 backdrop-blur-md shadow-sm">
+                <span className="flex h-2 w-2 rounded-full bg-[#C99384]" />
+                <span className="font-brand text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.22em] text-[#6C625B] whitespace-nowrap">
+                  Baudour · Saint-Ghislain
+                </span>
+              </div>
+              <DorianaFounderMedallion variant="pill" />
             </div>
 
             <h1 className="hero-stagger mt-5 font-serif-editorial text-[clamp(2.1rem,8vw,4.5rem)] font-light leading-[1.06] tracking-[-0.01em] text-[#4A423D] whitespace-nowrap">

@@ -18,6 +18,7 @@ import {
 import { QuartzOrbsCanvas3D } from '../components/QuartzOrbsCanvas3D';
 import { Tilt3DCard } from '../components/Tilt3DCard';
 import { GiftCard3D } from '../components/GiftCard3D';
+import { DorianaFounderMedallion } from '../components/DorianaFounderMedallion';
 import { SALON_INFO, SERVICE_CATEGORIES, VERIFIED_REVIEWS } from '../data/salonData';
 
 interface VersionProps {
@@ -134,11 +135,14 @@ export const Version3Palais: React.FC<VersionProps> = ({ onOpenBooking }) => {
         <QuartzOrbsCanvas3D />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/80 px-3.5 py-1.5 backdrop-blur-md shadow-sm">
-            <Sparkles className="h-3.5 w-3.5 text-[#C99384]" />
-            <span className="font-brand text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.22em] text-[#6C625B] whitespace-nowrap">
-              Boudoir Femme &amp; Enfant · Baudour
-            </span>
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/80 px-3.5 py-1.5 backdrop-blur-md shadow-sm">
+              <Sparkles className="h-3.5 w-3.5 text-[#C99384]" />
+              <span className="font-brand text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.22em] text-[#6C625B] whitespace-nowrap">
+                Boudoir Femme &amp; Enfant · Baudour
+              </span>
+            </div>
+            <DorianaFounderMedallion variant="pill" />
           </div>
 
           <h1 className="mx-auto mt-5 font-serif-editorial text-[clamp(2rem,7.8vw,4.6rem)] font-light leading-[1.04] text-[#4A423D] whitespace-nowrap">

@@ -21,6 +21,7 @@ import { HeroCanvas3D } from '../components/HeroCanvas3D';
 import { Signature3DAtelier } from '../components/Signature3DAtelier';
 import { GiftCard3D } from '../components/GiftCard3D';
 import { DorianaTeamSection } from '../components/DorianaTeamSection';
+import { DorianaFounderMedallion } from '../components/DorianaFounderMedallion';
 import { InstagramReelShowcase } from '../components/InstagramReelShowcase';
 import { ServicesMenu } from '../components/ServicesMenu';
 import { LOOKBOOK_ITEMS, SALON_INFO, SERVICE_CATEGORIES, VERIFIED_REVIEWS } from '../data/salonData';
@@ -171,11 +172,17 @@ export const Version5Epure: React.FC<Version5Props> = ({ onOpenBooking, onOpenTr
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             {/* Editorial Copy Block */}
             <div className="min-w-0 lg:col-span-6 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#C99384]/35 bg-white/80 px-3.5 py-1.5 backdrop-blur-md">
-                <Star className="h-3 w-3 fill-[#C99384] text-[#C99384]" />
-                <span className="font-brand text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.22em] text-[#5C544E] whitespace-nowrap">
-                  Baudour · {SALON_INFO.rating}/5 ({SALON_INFO.reviewCount} Avis)
-                </span>
+              <div className="flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#C99384]/35 bg-white/80 px-3.5 py-1.5 backdrop-blur-md">
+                  <Star className="h-3 w-3 fill-[#C99384] text-[#C99384]" />
+                  <span className="font-brand text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.22em] text-[#5C544E] whitespace-nowrap">
+                    Baudour · {SALON_INFO.rating}/5 ({SALON_INFO.reviewCount} Avis)
+                  </span>
+                </div>
+                <DorianaFounderMedallion
+                  variant="pill"
+                  onAction={() => navigateToPage('equipe')}
+                />
               </div>
 
               {/* Strictly 1-line monumental headline + script signature */}
