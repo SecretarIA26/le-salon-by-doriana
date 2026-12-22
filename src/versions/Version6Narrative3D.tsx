@@ -18,6 +18,8 @@ import {
 } from 'lucide-react';
 import { NarrativeCanvas3D } from '../components/NarrativeCanvas3D';
 import { Gallery3DCarousel } from '../components/Gallery3DCarousel';
+import { InstagramReelShowcase } from '../components/InstagramReelShowcase';
+import { DorianaTeamSection } from '../components/DorianaTeamSection';
 import { PaletteSwitcher, type PaletteId } from '../components/PaletteSwitcher';
 import { ServicesMenu } from '../components/ServicesMenu';
 import { GiftCard3D } from '../components/GiftCard3D';
@@ -146,9 +148,15 @@ export const Version6Narrative3D: React.FC<Version6Props> = ({
             </span>
           </a>
 
-          <nav className="hidden items-center gap-6 font-brand text-[10px] font-medium uppercase tracking-[0.2em] text-[var(--ink-secondary)] lg:flex">
+          <nav className="hidden items-center gap-5 font-brand text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--ink-secondary)] lg:flex">
+            <a
+              href="#doriana-equipe"
+              className="rounded-full bg-[var(--bg-soft)] px-3 py-1.5 font-semibold text-[var(--rose-vivid)] transition hover:bg-[var(--rose-vivid)] hover:text-white whitespace-nowrap"
+            >
+              Doriana &amp; son équipe
+            </a>
+            <a href="#v6-video" className="hover:text-[var(--rose-vivid)] transition whitespace-nowrap">Vidéos</a>
             <a href="#v6-galerie" className="hover:text-[var(--rose-vivid)] transition whitespace-nowrap">Galerie 3D</a>
-            <a href="#act-3" className="hover:text-[var(--rose-vivid)] transition whitespace-nowrap">Ybera Paris</a>
             <a href="#act-4" className="hover:text-[var(--rose-vivid)] transition whitespace-nowrap">Marques</a>
             <a href="#carte" className="hover:text-[var(--rose-vivid)] transition whitespace-nowrap">La Carte</a>
           </nav>
@@ -170,6 +178,34 @@ export const Version6Narrative3D: React.FC<Version6Props> = ({
             </button>
           </div>
         </div>
+
+        {/* Clean 1-line Mobile Quick-Tab Strip (always reachable on iPhone/Android) */}
+        <nav className="no-scrollbar flex items-center gap-2 overflow-x-auto border-t border-[var(--border-accent)]/50 bg-white/95 px-4 py-2 lg:hidden">
+          <a
+            href="#doriana-equipe"
+            className="shrink-0 rounded-full bg-[var(--rose-vivid)] px-3.5 py-1 font-brand text-[9px] font-semibold uppercase tracking-[0.15em] text-white whitespace-nowrap"
+          >
+            Doriana &amp; son équipe
+          </a>
+          <a
+            href="#v6-video"
+            className="shrink-0 rounded-full border border-[var(--border-accent)] bg-[var(--bg-soft)] px-3 py-1 font-brand text-[9px] font-medium uppercase tracking-[0.15em] text-[var(--ink-primary)] whitespace-nowrap"
+          >
+            Vidéo &amp; Photos
+          </a>
+          <a
+            href="#v6-galerie"
+            className="shrink-0 rounded-full border border-[var(--border-accent)] bg-white px-3 py-1 font-brand text-[9px] font-medium uppercase tracking-[0.15em] text-[var(--ink-secondary)] whitespace-nowrap"
+          >
+            Galerie 3D
+          </a>
+          <a
+            href="#carte"
+            className="shrink-0 rounded-full border border-[var(--border-accent)] bg-white px-3 py-1 font-brand text-[9px] font-medium uppercase tracking-[0.15em] text-[var(--ink-secondary)] whitespace-nowrap"
+          >
+            La Carte
+          </a>
+        </nav>
       </header>
 
       {/* ===================================================================== */}
@@ -205,7 +241,7 @@ export const Version6Narrative3D: React.FC<Version6Props> = ({
           {/* ACTE 01 — OUVERTURE VIBRANTE + SÉLECTEUR DE PALETTES ROSE */}
           <section
             id="act-1"
-            className="mx-auto flex min-h-[92vh] max-w-6xl flex-col items-center justify-between px-4 py-7 text-center sm:px-8 sm:py-10"
+            className="mx-auto flex min-h-[calc(100svh-6.5rem)] sm:min-h-[calc(100vh-4.5rem)] max-w-6xl flex-col items-center justify-between px-4 pt-5 pb-20 text-center sm:px-8 sm:pt-8 sm:pb-24"
           >
             <div className="flex flex-col items-center space-y-2.5">
               {/* Live 3 Vibrant Rose Palette Switcher */}
@@ -270,9 +306,9 @@ export const Version6Narrative3D: React.FC<Version6Props> = ({
 
                   <div className="grid grid-cols-3 gap-2.5 pt-1">
                     {[
+                      { src: 'images/real/insta-1.jpg', label: 'Blond & Frange' },
+                      { src: 'images/real/insta-2.jpg', label: 'Duo Lumière' },
                       { src: 'images/real/real-5.jpg', label: 'Ombré Wavy' },
-                      { src: 'images/real/real-6.jpg', label: 'Blond Polaire' },
-                      { src: 'images/real/real-4.jpg', label: 'Cuivré Miroir' },
                     ].map((ph) => (
                       <div key={ph.label} className="overflow-hidden rounded-2xl border border-white bg-white p-1 shadow-sm">
                         <img src={ph.src} alt={ph.label} className="aspect-[3/4] w-full rounded-xl object-cover" />
@@ -468,6 +504,16 @@ export const Version6Narrative3D: React.FC<Version6Props> = ({
           ))}
         </div>
       </section>
+
+      {/* ===================================================================== */}
+      {/* DORIANA & SON ÉQUIPE — VIDÉO DE PRÉSENTATION + PHOTO ÉQUIPE           */}
+      {/* ===================================================================== */}
+      <DorianaTeamSection id="doriana-equipe" onOpenBooking={onOpenBooking} />
+
+      {/* ===================================================================== */}
+      {/* VIDÉO INSTAGRAM COIFFURES & 2 VRAIES RÉALISATIONS                     */}
+      {/* ===================================================================== */}
+      <InstagramReelShowcase id="v6-video" onBookLook={(title) => onOpenBooking(title)} />
 
       {/* ===================================================================== */}
       {/* INTERACTIVE 3D PHOTO GALLERY (CARROUSEL 3D CYLINDRIQUE)               */}

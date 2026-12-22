@@ -69,9 +69,42 @@ const SalonExperience: React.FC = () => {
     gsap.ticker.add(tickerFn);
     gsap.ticker.lagSmoothing(0);
 
-    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 160);
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!target) return;
+      const hash = target.getAttribute('href');
+      if (!hash || hash === '#') return;
+      const dest = document.querySelector(hash) as HTMLElement | null;
+      if (!dest) return;
+      e.preventDefault();
+      lenis.scrollTo(dest, { offset: -92, duration: 1.05 });
+      window.history.replaceState({}, '', `${window.location.pathname}${window.location.search}${hash}`);
+    };
+    document.addEventListener('click', handleAnchorClick);
+
+    const refreshTimer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+      const params = new URLSearchParams(window.location.search);
+      const hash = window.location.hash;
+      const targetSelector =
+        params.get('tab') === 'equipe'
+          ? '#doriana-equipe'
+          : params.get('tab') === 'video'
+            ? '#v6-video'
+            : hash && hash.length > 1
+              ? hash
+              : null;
+      if (targetSelector) {
+        const dest = document.querySelector(targetSelector) as HTMLElement | null;
+        if (dest) {
+          const top = dest.getBoundingClientRect().top + window.scrollY - 92;
+          lenis.scrollTo(top, { immediate: true, force: true });
+        }
+      }
+    }, 320);
 
     return () => {
+      document.removeEventListener('click', handleAnchorClick);
       window.clearTimeout(refreshTimer);
       gsap.ticker.remove(tickerFn);
       lenis.destroy();

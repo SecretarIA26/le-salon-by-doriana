@@ -19,6 +19,8 @@ import {
 import { HeroCanvas3D } from '../components/HeroCanvas3D';
 import { Signature3DAtelier } from '../components/Signature3DAtelier';
 import { GiftCard3D } from '../components/GiftCard3D';
+import { DorianaTeamSection } from '../components/DorianaTeamSection';
+import { InstagramReelShowcase } from '../components/InstagramReelShowcase';
 import { LOOKBOOK_ITEMS, SALON_INFO, SERVICE_CATEGORIES, VERIFIED_REVIEWS } from '../data/salonData';
 
 interface Version5Props {
@@ -52,11 +54,17 @@ export const Version5Epure: React.FC<Version5Props> = ({ onOpenBooking, onOpenTr
             </span>
           </a>
 
-          <nav className="hidden items-center gap-7 font-brand text-[10px] font-medium uppercase tracking-[0.22em] text-[#6C625B] md:flex">
+          <nav className="hidden items-center gap-5 font-brand text-[10px] font-medium uppercase tracking-[0.2em] text-[#6C625B] lg:flex">
+            <a
+              href="#doriana-equipe"
+              className="rounded-full bg-[var(--bg-soft)] px-3 py-1.5 font-semibold text-[var(--rose-vivid)] transition hover:bg-[var(--rose-vivid)] hover:text-white whitespace-nowrap"
+            >
+              Doriana &amp; son équipe
+            </a>
+            <a href="#v5-video" className="hover:text-[#9C6B5E] transition whitespace-nowrap">Vidéos</a>
             <a href="#v5-signatures" className="hover:text-[#9C6B5E] transition whitespace-nowrap">Signatures</a>
             <a href="#v5-carte" className="hover:text-[#9C6B5E] transition whitespace-nowrap">La Carte</a>
-            <a href="#v5-miroir" className="hover:text-[#9C6B5E] transition whitespace-nowrap">Miroir Virtuel</a>
-            <a href="#v5-avis" className="hover:text-[#9C6B5E] transition whitespace-nowrap">Avis 4,9★</a>
+            <a href="#v5-miroir" className="hover:text-[#9C6B5E] transition whitespace-nowrap">Miroir</a>
             <a href="#v5-contact" className="hover:text-[#9C6B5E] transition whitespace-nowrap">Accès</a>
           </nav>
 
@@ -68,6 +76,33 @@ export const Version5Epure: React.FC<Version5Props> = ({ onOpenBooking, onOpenTr
             <ArrowUpRight className="h-3 w-3 text-[#E7C3B7]" />
           </button>
         </div>
+
+        <nav className="no-scrollbar flex items-center gap-2 overflow-x-auto border-t border-[#C99384]/15 bg-[#FAF7F5]/95 px-4 py-2 lg:hidden">
+          <a
+            href="#doriana-equipe"
+            className="shrink-0 rounded-full bg-[var(--rose-vivid)] px-3.5 py-1 font-brand text-[9px] font-semibold uppercase tracking-[0.15em] text-white whitespace-nowrap"
+          >
+            Doriana &amp; son équipe
+          </a>
+          <a
+            href="#v5-video"
+            className="shrink-0 rounded-full border border-[#C99384]/35 bg-white px-3 py-1 font-brand text-[9px] font-medium uppercase tracking-[0.15em] text-[#4A423D] whitespace-nowrap"
+          >
+            Vidéo &amp; Photos
+          </a>
+          <a
+            href="#v5-carte"
+            className="shrink-0 rounded-full border border-[#C99384]/35 bg-white px-3 py-1 font-brand text-[9px] font-medium uppercase tracking-[0.15em] text-[#6C625B] whitespace-nowrap"
+          >
+            La Carte
+          </a>
+          <a
+            href="#v5-miroir"
+            className="shrink-0 rounded-full border border-[#C99384]/35 bg-white px-3 py-1 font-brand text-[9px] font-medium uppercase tracking-[0.15em] text-[#6C625B] whitespace-nowrap"
+          >
+            Miroir Virtuel
+          </a>
+        </nav>
       </header>
 
       {/* 2. HERO — ORDERED, LUMINOUS, ZERO CLUTTER ON MOBILE & DESKTOP */}
@@ -212,6 +247,12 @@ export const Version5Epure: React.FC<Version5Props> = ({ onOpenBooking, onOpenTr
           </div>
         </div>
       </section>
+
+      {/* 3B. DORIANA & SON ÉQUIPE — VIDÉO DE PRÉSENTATION + PHOTO */}
+      <DorianaTeamSection id="doriana-equipe" onOpenBooking={onOpenBooking} />
+
+      {/* 3C. VIDÉO INSTAGRAM & VRAIES RÉALISATIONS */}
+      <InstagramReelShowcase id="v5-video" onBookLook={(title) => onOpenBooking(title)} />
 
       {/* 4. LA CARTE DES SOINS — ULTRA-ORDONNÉE SUR MOBILE & DESKTOP */}
       <section id="v5-carte" className="border-y border-[#C99384]/20 bg-white py-14 sm:py-24">

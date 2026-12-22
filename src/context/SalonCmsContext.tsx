@@ -42,6 +42,10 @@ export interface CmsSalonInfo {
   facebookUrl: string;
   mapsUrl: string;
   supplierUrl: string;
+  featuredReelUrl: string;
+  teamIntroReelUrl: string;
+  teamPhoto: string;
+  teamBio: string;
   rating: string;
   reviewCount: number;
   fiveStarCount: number;
@@ -63,10 +67,10 @@ export interface SalonCmsData {
   adminPin: string;
 }
 
-const STORAGE_KEY = 'le_salon_by_doriana_cms_v1';
+const STORAGE_KEY = 'le_salon_by_doriana_cms_v3';
 
 const DEFAULT_GALLERY: CmsGalleryItem[] = [
-  ...REAL_SALON_GALLERY.slice(0, 5).map((item) => ({
+  ...REAL_SALON_GALLERY.slice(0, 7).map((item) => ({
     ...item,
     group: 'coiffure' as const,
   })),
@@ -79,7 +83,7 @@ const DEFAULT_GALLERY: CmsGalleryItem[] = [
     image: 'images/real/real-cover.jpg',
     note: 'Notre écrin rose lumineux avec 3 grands miroirs en arche.',
   },
-  ...REAL_SALON_GALLERY.slice(5).map((item) => ({
+  ...REAL_SALON_GALLERY.slice(7).map((item) => ({
     ...item,
     group: 'salon' as const,
   })),
@@ -100,6 +104,10 @@ export const DEFAULT_CMS_DATA: SalonCmsData = {
     facebookUrl: SALON_INFO.facebookUrl,
     mapsUrl: SALON_INFO.mapsUrl,
     supplierUrl: SALON_INFO.supplierUrl,
+    featuredReelUrl: SALON_INFO.featuredReelUrl,
+    teamIntroReelUrl: SALON_INFO.teamIntroReelUrl,
+    teamPhoto: SALON_INFO.teamPhoto,
+    teamBio: SALON_INFO.teamBio,
     rating: SALON_INFO.rating,
     reviewCount: SALON_INFO.reviewCount,
     fiveStarCount: SALON_INFO.fiveStarCount,

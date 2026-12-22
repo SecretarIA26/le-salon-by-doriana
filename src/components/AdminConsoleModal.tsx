@@ -346,6 +346,49 @@ export const AdminConsoleModal: React.FC<AdminConsoleModalProps> = ({ open, onCl
                     </button>
                   </div>
 
+                  {/* Instagram Videos (Reels) Manager */}
+                  <div className="rounded-[22px] border border-[var(--border-accent)] bg-white p-5 space-y-3.5">
+                    <h3 className="font-serif-editorial text-2xl text-[var(--ink-primary)]">
+                      Vidéos / Reels Instagram intégrés
+                    </h3>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <label className="block space-y-1">
+                        <span className="font-brand text-[9px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
+                          Vidéo Présentation « Doriana &amp; son équipe »
+                        </span>
+                        <input
+                          type="url"
+                          value={data.salonInfo.teamIntroReelUrl}
+                          onChange={(e) =>
+                            updateData((prev) => ({
+                              ...prev,
+                              salonInfo: { ...prev.salonInfo, teamIntroReelUrl: e.target.value },
+                            }))
+                          }
+                          placeholder="https://www.instagram.com/p/..."
+                          className="w-full rounded-xl border border-[var(--border-accent)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--rose-vivid)]"
+                        />
+                      </label>
+                      <label className="block space-y-1">
+                        <span className="font-brand text-[9px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
+                          Vidéo Coiffures à la une (Instagram)
+                        </span>
+                        <input
+                          type="url"
+                          value={data.salonInfo.featuredReelUrl}
+                          onChange={(e) =>
+                            updateData((prev) => ({
+                              ...prev,
+                              salonInfo: { ...prev.salonInfo, featuredReelUrl: e.target.value },
+                            }))
+                          }
+                          placeholder="https://www.instagram.com/p/..."
+                          className="w-full rounded-xl border border-[var(--border-accent)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--rose-vivid)]"
+                        />
+                      </label>
+                    </div>
+                  </div>
+
                   {/* Existing Photos Manager */}
                   <div className="space-y-3">
                     <p className="font-brand text-[10px] font-semibold uppercase tracking-[0.24em] text-[var(--ink-muted)]">
@@ -746,6 +789,24 @@ export const AdminConsoleModal: React.FC<AdminConsoleModalProps> = ({ open, onCl
                         className="w-full rounded-xl border border-[var(--border-accent)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--rose-vivid)]"
                       />
                     </label>
+                  </div>
+
+                  {/* Team Presentation Bio Editor */}
+                  <div className="rounded-[22px] border border-[var(--border-accent)] bg-white p-5 space-y-2.5">
+                    <h3 className="font-serif-editorial text-2xl text-[var(--ink-primary)]">
+                      Texte de présentation « Doriana &amp; son équipe »
+                    </h3>
+                    <textarea
+                      rows={3}
+                      value={data.salonInfo.teamBio}
+                      onChange={(e) =>
+                        updateData((prev) => ({
+                          ...prev,
+                          salonInfo: { ...prev.salonInfo, teamBio: e.target.value },
+                        }))
+                      }
+                      className="w-full rounded-xl border border-[var(--border-accent)] bg-[var(--bg-page)] p-3 text-sm outline-none focus:border-[var(--rose-vivid)]"
+                    />
                   </div>
 
                   {/* Practical Rules (Parking, Espèces, 48h...) */}
