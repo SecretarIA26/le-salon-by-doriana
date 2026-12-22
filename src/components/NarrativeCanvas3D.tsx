@@ -143,58 +143,66 @@ export const NarrativeCanvas3D: React.FC<NarrativeCanvas3DProps> = ({ progressRe
       envMapIntensity: 2.0,
     });
 
-    // 5. Crisp Parisian Cotton-Paper Couture Label ("LE SALON — BY DORIANA")
+    // 5. Crisp High-Contrast Matte Cotton-Paper Couture Label ("LE SALON BY DORIANA")
     const labelCanvas = document.createElement('canvas');
-    labelCanvas.width = 640;
-    labelCanvas.height = 760;
+    labelCanvas.width = 1024;
+    labelCanvas.height = 1200;
     const lctx = labelCanvas.getContext('2d');
     if (lctx) {
-      lctx.fillStyle = '#fdfaf7';
-      lctx.fillRect(0, 0, 640, 760);
+      // Warm matte cream-ivory base (calibrated for ACES tone mapping so white never blows out!)
+      lctx.fillStyle = '#ebe5df';
+      lctx.fillRect(0, 0, 1024, 1200);
 
-      // Subtle ivory-cotton border & double hairline Chanel frame
-      lctx.strokeStyle = '#171215';
-      lctx.lineWidth = 10;
-      lctx.strokeRect(24, 24, 592, 712);
+      // Bold Chanel-style obsidian outer frame + fine gold inner hairline
+      lctx.strokeStyle = '#080507';
+      lctx.lineWidth = 26;
+      lctx.strokeRect(36, 36, 952, 1128);
 
-      lctx.strokeStyle = '#c59c54';
-      lctx.lineWidth = 3;
-      lctx.strokeRect(42, 42, 556, 676);
+      lctx.strokeStyle = '#b5842e';
+      lctx.lineWidth = 8;
+      lctx.strokeRect(72, 72, 880, 1056);
 
       lctx.textAlign = 'center';
-      lctx.fillStyle = '#9c7838';
-      lctx.font = '500 20px sans-serif';
-      lctx.fillText('HAUTE COIFFURE', 320, 150);
 
-      lctx.fillStyle = '#151013';
-      lctx.font = '400 68px Georgia, serif';
-      lctx.fillText('LE SALON', 320, 315);
+      // Top micro-kicker
+      lctx.fillStyle = '#7d591d';
+      lctx.font = '700 38px "Montserrat", sans-serif';
+      lctx.fillText('HAUTE COIFFURE', 512, 225);
 
-      lctx.fillStyle = '#a8345e';
-      lctx.font = 'italic 42px Georgia, serif';
-      lctx.fillText('by Doriana', 320, 382);
+      // Bold unmistakable "LE SALON"
+      lctx.fillStyle = '#050304';
+      lctx.font = '700 158px Georgia, serif';
+      lctx.fillText('LE SALON', 512, 500);
 
-      // Thin gold divider
-      lctx.fillStyle = '#c59c54';
-      lctx.fillRect(240, 442, 160, 2);
+      // Bold deep couture rose "BY DORIANA"
+      lctx.fillStyle = '#9c0f42';
+      lctx.font = '800 92px "Montserrat", sans-serif';
+      lctx.fillText('BY DORIANA', 512, 640);
 
-      lctx.fillStyle = '#4a3d43';
-      lctx.font = '500 22px sans-serif';
-      lctx.fillText('ÉLIXIR DE SOIE', 320, 515);
+      // Crisp gold divider
+      lctx.fillStyle = '#b5842e';
+      lctx.fillRect(332, 735, 360, 6);
 
-      lctx.fillStyle = '#8b7780';
-      lctx.font = '500 18px sans-serif';
-      lctx.fillText('BAUDOUR  ·  BELGIQUE', 320, 622);
+      // Subtitle
+      lctx.fillStyle = '#140d10';
+      lctx.font = 'italic 60px Georgia, serif';
+      lctx.fillText('Élixir de Soie', 512, 860);
+
+      // City footer
+      lctx.fillStyle = '#3c3035';
+      lctx.font = '700 36px "Montserrat", sans-serif';
+      lctx.fillText('BAUDOUR  ·  BELGIQUE', 512, 1015);
     }
     const labelTex = new THREE.CanvasTexture(labelCanvas);
     labelTex.colorSpace = THREE.SRGBColorSpace;
-    labelTex.anisotropy = 8;
+    labelTex.anisotropy = 16;
 
-    const labelMat = new THREE.MeshPhysicalMaterial({
+    // Pure calibrated matte label material (zero glare washout)
+    const labelMat = new THREE.MeshStandardMaterial({
       map: labelTex,
-      roughness: 0.42,
-      metalness: 0.02,
-      clearcoat: 0.15,
+      roughness: 0.96,
+      metalness: 0.0,
+      envMapIntensity: 0.08,
     });
 
     // =========================================================================
@@ -258,13 +266,13 @@ export const NarrativeCanvas3D: React.FC<NarrativeCanvas3DProps> = ({ progressRe
     atomizer.position.y = 1.32;
     bodyGroup.add(atomizer);
 
-    // Flush Haute-Parfumerie Front Label Plaque (recessed cleanly on front glass plane)
-    const goldBackGeom = new THREE.BoxGeometry(0.98, 1.18, 0.018);
+    // Flush Haute-Parfumerie Front Label Plaque (generous Chanel N°5 proportions)
+    const goldBackGeom = new THREE.BoxGeometry(1.16, 1.34, 0.018);
     const goldBack = new THREE.Mesh(goldBackGeom, brushedGoldMat);
     goldBack.position.set(0, -0.1, 0.506);
     bodyGroup.add(goldBack);
 
-    const labelPlaneGeom = new THREE.PlaneGeometry(0.94, 1.14);
+    const labelPlaneGeom = new THREE.PlaneGeometry(1.12, 1.3);
     const labelPlane = new THREE.Mesh(labelPlaneGeom, labelMat);
     labelPlane.position.set(0, -0.1, 0.518);
     bodyGroup.add(labelPlane);
@@ -304,16 +312,18 @@ export const NarrativeCanvas3D: React.FC<NarrativeCanvas3DProps> = ({ progressRe
     capGroup.add(topRing);
 
     // =========================================================================
-    // PART 3: TWO WHISPER-THIN SCULPTURAL GOLD SILK RIBBONS (NO candy balls!)
+    // PART 3: TWO WHISPER-THIN SCULPTURAL GOLD SILK RIBBONS (Framed cleanly around label)
     // =========================================================================
-    const ring1Geom = new THREE.TorusGeometry(1.92, 0.011, 20, 140);
+    const ring1Geom = new THREE.TorusGeometry(2.1, 0.011, 20, 140);
     const ring1 = new THREE.Mesh(ring1Geom, brushedGoldMat);
-    ring1.rotation.set(1.18, 0.35, 0.16);
+    ring1.rotation.set(1.38, 0.24, 0.14);
+    ring1.position.y = -0.35;
     heroRig.add(ring1);
 
-    const ring2Geom = new THREE.TorusGeometry(2.34, 0.0065, 16, 140);
+    const ring2Geom = new THREE.TorusGeometry(2.42, 0.007, 16, 140);
     const ring2 = new THREE.Mesh(ring2Geom, brushedGoldMat);
-    ring2.rotation.set(0.82, -0.48, 0.28);
+    ring2.rotation.set(1.48, -0.32, -0.18);
+    ring2.position.y = 0.25;
     heroRig.add(ring2);
 
     // Ultra-fine champagne-gold micro-dust (barely-there luxury ambiance)
@@ -410,7 +420,7 @@ export const NarrativeCanvas3D: React.FC<NarrativeCanvas3DProps> = ({ progressRe
       heroRig.position.y = targetY + Math.sin(t * 0.95) * 0.06;
 
       // Graceful couture 3/4 starting angle (never flat straight-on) + scroll rotation
-      heroRig.rotation.y = -0.32 + smoothP * Math.PI * 3.4 + t * 0.14 + smoothPointer.x * 0.2;
+      heroRig.rotation.y = -0.18 + smoothP * Math.PI * 3.4 + t * 0.12 + smoothPointer.x * 0.2;
       heroRig.rotation.x = 0.08 + Math.sin(smoothP * Math.PI * 2.2) * 0.26 + smoothPointer.y * 0.1;
       heroRig.rotation.z = Math.sin(smoothP * Math.PI * 2) * 0.14;
 
