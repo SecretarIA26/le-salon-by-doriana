@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Gift, Layers, Sparkles, Star } from 'lucide-react';
+import { Gift, Layers, Music, Sparkles, Star, Volume2, VolumeX } from 'lucide-react';
+import { ChristmasMusicBox } from '../utils/christmasMusic';
 
 interface ChristmasGiftRevealProps {
   enabled: boolean;
   onComplete?: () => void;
 }
 
-interface SparkleParticle {
+interface GlitterFlake {
   x: number;
   y: number;
   vx: number;
@@ -17,19 +18,29 @@ interface SparkleParticle {
   color: string;
   rotation: number;
   vRot: number;
+  tilt: number;
+  vTilt: number;
+  shape: 'star' | 'diamond' | 'disc';
 }
 
 /**
  * ChristmasGiftReveal — Theatrical Luxury Velvet Curtain Reveal for Doriana's Christmas Gift.
- * Signed by Massimo and explains that 6 switchable versions are waiting for her to explore.
+ * Features:
+ * - Enchanting Parisian Christmas Music Box melody playing from QR scan until curtain open
+ * - Instant mobile unlock on first tap anywhere + visible 🔊 Musique toggle
+ * - Magical harp glissando + dense waterfall of 240+ shimmering 3D gold & rose paillettes on reveal
+ * - Signed by Massimo with clear guide to the 6 switchable website versions
  */
 export const ChristmasGiftReveal: React.FC<ChristmasGiftRevealProps> = ({
   enabled,
   onComplete,
 }) => {
   const [phase, setPhase] = useState<'closed' | 'opening' | 'done'>(enabled ? 'closed' : 'done');
+  const [musicState, setMusicState] = useState<'playing' | 'awaiting-tap' | 'muted'>('awaiting-tap');
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const particlesRef = useRef<SparkleParticle[]>([]);
+  const particlesRef = useRef<GlitterFlake[]>([]);
+  const musicRef = useRef<ChristmasMusicBox | null>(null);
+  const mutedRef = useRef<boolean>(false);
 
   useEffect(() => {
     if (enabled) {
@@ -39,6 +50,45 @@ export const ChristmasGiftReveal: React.FC<ChristmasGiftRevealProps> = ({
     }
   }, [enabled]);
 
+  // Initialize Christmas Music Box on mount & attempt immediate playback + auto-unlock on first touch
+  useEffect(() => {
+    if (!enabled) return;
+    const box = new ChristmasMusicBox();
+    musicRef.current = box;
+
+    let mounted = true;
+    box.start().then((started) => {
+      if (!mounted) return;
+      if (started) {
+        setMusicState('playing');
+      } else {
+        setMusicState('awaiting-tap');
+      }
+    });
+
+    // On iOS/Android Safari, unlock & start Christmas music on the very first touch/pointer anywhere
+    const unlockOnGesture = () => {
+      if (mutedRef.current || !musicRef.current) return;
+      musicRef.current.start().then((ok) => {
+        if (mounted && ok) {
+          setMusicState('playing');
+        }
+      });
+    };
+
+    window.addEventListener('pointerdown', unlockOnGesture, { passive: true });
+    window.addEventListener('touchstart', unlockOnGesture, { passive: true });
+
+    return () => {
+      mounted = false;
+      window.removeEventListener('pointerdown', unlockOnGesture);
+      window.removeEventListener('touchstart', unlockOnGesture);
+      box.destroy();
+      musicRef.current = null;
+    };
+  }, [enabled]);
+
+  // Lock background scrolling while curtain is closed
   useEffect(() => {
     if (phase === 'done') return;
     const prevOverflow = document.body.style.overflow;
@@ -48,6 +98,7 @@ export const ChristmasGiftReveal: React.FC<ChristmasGiftRevealProps> = ({
     };
   }, [phase]);
 
+  // 60fps Luxury Golden & Rose Glitter / Paillettes Canvas
   useEffect(() => {
     if (phase === 'done') return;
     const canvas = canvasRef.current;
@@ -64,65 +115,107 @@ export const ChristmasGiftReveal: React.FC<ChristmasGiftRevealProps> = ({
     resize();
     window.addEventListener('resize', resize);
 
-    const palette = ['#f9dfa0', '#e5b45c', '#ff8eb5', '#ffd6e6', '#ffffff'];
+    const palette = ['#fff6db', '#f9dfa0', '#e5b45c', '#ff7aa8', '#ffd6e6', '#ffffff'];
 
-    const ambient = Array.from({ length: 42 }, () => ({
+    // Ambient floating Christmas stardust & glitter while closed
+    const ambient = Array.from({ length: 64 }, () => ({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
-      r: 0.9 + Math.random() * 2.1,
-      vy: 0.16 + Math.random() * 0.36,
-      vx: (Math.random() - 0.5) * 0.22,
+      r: 1.0 + Math.random() * 2.6,
+      vy: 0.22 + Math.random() * 0.46,
+      vx: (Math.random() - 0.5) * 0.28,
       twinkle: Math.random() * Math.PI * 2,
       color: palette[Math.floor(Math.random() * palette.length)],
+      isStar: Math.random() > 0.55,
     }));
+
+    const drawFourPointStar = (size: number) => {
+      ctx.beginPath();
+      ctx.moveTo(0, -size);
+      ctx.lineTo(size * 0.28, -size * 0.28);
+      ctx.lineTo(size, 0);
+      ctx.lineTo(size * 0.28, size * 0.28);
+      ctx.lineTo(0, size);
+      ctx.lineTo(-size * 0.28, size * 0.28);
+      ctx.lineTo(-size, 0);
+      ctx.lineTo(-size * 0.28, -size * 0.28);
+      ctx.closePath();
+      ctx.fill();
+    };
 
     let rafId = 0;
     const render = () => {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
+      // Gentle drifting Christmas glitter while curtains are closed
       if (phase === 'closed') {
         for (const s of ambient) {
           s.y += s.vy;
-          s.x += s.vx + Math.sin(s.twinkle * 0.5) * 0.14;
-          s.twinkle += 0.028;
-          if (s.y > window.innerHeight + 10) {
-            s.y = -10;
+          s.x += s.vx + Math.sin(s.twinkle * 0.55) * 0.18;
+          s.twinkle += 0.036;
+          if (s.y > window.innerHeight + 12) {
+            s.y = -12;
             s.x = Math.random() * window.innerWidth;
           }
-          const alpha = 0.28 + 0.52 * (0.5 + 0.5 * Math.sin(s.twinkle));
+          const alpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(s.twinkle));
+          ctx.save();
           ctx.globalAlpha = alpha;
           ctx.fillStyle = s.color;
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.translate(s.x, s.y);
+          if (s.isStar) {
+            drawFourPointStar(s.r * 2.1);
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
         }
       }
 
+      // Dense shimmering 3D tumbling paillettes during curtain reveal!
       const burst = particlesRef.current;
       for (let i = burst.length - 1; i >= 0; i--) {
         const p = burst[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.07;
-        p.vx *= 0.985;
+        p.vy += 0.065; // soft dreamy glitter gravity
+        p.vx *= 0.988;
         p.alpha -= p.decay;
         p.rotation += p.vRot;
-        if (p.alpha <= 0) {
+        p.tilt += p.vTilt;
+        if (p.alpha <= 0 || p.y > window.innerHeight + 40) {
           burst.splice(i, 1);
           continue;
         }
+
+        const shimmerScale = Math.max(0.18, Math.abs(Math.cos(p.tilt)));
+        const glintBoost = shimmerScale > 0.85 ? 1 : 0.72;
+
         ctx.save();
-        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.globalAlpha = Math.max(0, p.alpha * glintBoost);
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rotation);
+        ctx.scale(shimmerScale, 1);
         ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.moveTo(0, -p.size);
-        ctx.lineTo(p.size * 0.45, 0);
-        ctx.lineTo(0, p.size);
-        ctx.lineTo(-p.size * 0.45, 0);
-        ctx.closePath();
-        ctx.fill();
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = p.size * 1.4;
+
+        if (p.shape === 'star') {
+          drawFourPointStar(p.size * 1.35);
+        } else if (p.shape === 'diamond') {
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size);
+          ctx.lineTo(p.size * 0.65, 0);
+          ctx.lineTo(0, p.size);
+          ctx.lineTo(-p.size * 0.65, 0);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size * 0.62, 0, Math.PI * 2);
+          ctx.fill();
+        }
         ctx.restore();
       }
       ctx.globalAlpha = 1;
@@ -137,36 +230,87 @@ export const ChristmasGiftReveal: React.FC<ChristmasGiftRevealProps> = ({
     };
   }, [phase]);
 
+  const handleToggleMusic = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const box = musicRef.current;
+    if (!box) return;
+    if (musicState === 'playing') {
+      mutedRef.current = true;
+      box.stop();
+      setMusicState('muted');
+    } else {
+      mutedRef.current = false;
+      box.start().then((ok) => {
+        if (ok) setMusicState('playing');
+      });
+    }
+  };
+
   const handleOpenCurtain = () => {
     if (phase !== 'closed') return;
 
-    const cx = window.innerWidth / 2;
-    const cy = window.innerHeight / 2;
-    const colors = ['#f9dfa0', '#d9a441', '#ff669c', '#ffd6e6', '#ffffff'];
-    const burst: SparkleParticle[] = [];
-    for (let i = 0; i < 88; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 2.0 + Math.random() * 8.2;
-      burst.push({
-        x: cx + (Math.random() - 0.5) * 60,
-        y: cy + (Math.random() - 0.5) * 60,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 2.2,
-        size: 3 + Math.random() * 6.5,
-        alpha: 0.95,
-        decay: 0.008 + Math.random() * 0.011,
+    // Trigger festive harp & bell sparkle finale, then smooth fade-out as curtains part
+    if (!mutedRef.current && musicRef.current) {
+      musicRef.current.playCurtainRevealFinale(2.2);
+    }
+
+    // Spawn 240+ shimmering 3D gold, rose & diamond paillettes:
+    // 1) Radiant burst along the vertical center curtain seam
+    // 2) Magical glitter cascade raining from the top pelmet across the whole screen
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const colors = ['#fff8e6', '#f9dfa0', '#e5b45c', '#ff669c', '#ff9ec2', '#ffd6e6', '#ffffff'];
+    const shapes: GlitterFlake['shape'][] = ['star', 'diamond', 'disc'];
+    const flakes: GlitterFlake[] = [];
+
+    // Center burst & seam sparkle spray (130 flakes)
+    for (let i = 0; i < 130; i++) {
+      const fromSeamY = h * (0.12 + Math.random() * 0.76);
+      const side = Math.random() > 0.5 ? 1 : -1;
+      flakes.push({
+        x: w / 2 + (Math.random() - 0.5) * 44,
+        y: fromSeamY,
+        vx: side * (1.8 + Math.random() * 8.6),
+        vy: -3.2 + Math.random() * 5.2,
+        size: 3.2 + Math.random() * 6.8,
+        alpha: 0.98,
+        decay: 0.0055 + Math.random() * 0.0065,
         color: colors[Math.floor(Math.random() * colors.length)],
-        rotation: Math.random() * Math.PI,
-        vRot: (Math.random() - 0.5) * 0.16,
+        rotation: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.14,
+        tilt: Math.random() * Math.PI * 2,
+        vTilt: 0.08 + Math.random() * 0.18,
+        shape: shapes[Math.floor(Math.random() * shapes.length)],
       });
     }
-    particlesRef.current = burst;
+
+    // Full-screen waterfall of sparkling paillettes from top (120 flakes)
+    for (let i = 0; i < 120; i++) {
+      flakes.push({
+        x: Math.random() * w,
+        y: -20 - Math.random() * (h * 0.35),
+        vx: (Math.random() - 0.5) * 2.2,
+        vy: 1.6 + Math.random() * 4.4,
+        size: 2.8 + Math.random() * 5.6,
+        alpha: 0.95,
+        decay: 0.0045 + Math.random() * 0.0055,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.12,
+        tilt: Math.random() * Math.PI * 2,
+        vTilt: 0.09 + Math.random() * 0.2,
+        shape: shapes[Math.floor(Math.random() * shapes.length)],
+      });
+    }
+
+    particlesRef.current = flakes;
     setPhase('opening');
 
+    // Allow curtains (1.7s) + extra floating glitter veil (0.7s) before unmounting cleanly
     window.setTimeout(() => {
       setPhase('done');
       onComplete?.();
-    }, 1900);
+    }, 2400);
   };
 
   if (phase === 'done') return null;
@@ -191,7 +335,9 @@ export const ChristmasGiftReveal: React.FC<ChristmasGiftRevealProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[220] overflow-y-auto overflow-x-hidden select-none"
+      className={`fixed inset-0 z-[220] overflow-y-auto overflow-x-hidden select-none ${
+        isOpening ? 'pointer-events-none' : ''
+      }`}
       role="dialog"
       aria-modal="true"
       aria-label="Surprise de Noël pour Doriana"
@@ -200,50 +346,76 @@ export const ChristmasGiftReveal: React.FC<ChristmasGiftRevealProps> = ({
       <div
         style={{
           ...curtainPleatsStyle,
-          transition: 'transform 1.65s cubic-bezier(0.76, 0, 0.24, 1)',
+          transition: 'transform 1.75s cubic-bezier(0.76, 0, 0.24, 1)',
           transform: isOpening ? 'translateX(-104%) skewY(-1.5deg)' : 'translateX(0%)',
         }}
         className="fixed inset-y-0 left-0 w-1/2 shadow-[14px_0_50px_rgba(0,0,0,0.75)]"
       >
-        <div className="absolute inset-y-0 right-0 w-[3px] bg-gradient-to-b from-[#f9dfa0] via-[#d9a441] to-[#f9dfa0] opacity-85 shadow-[0_0_18px_rgba(249,223,160,0.65)]" />
+        <div className="absolute inset-y-0 right-0 w-[3px] bg-gradient-to-b from-[#f9dfa0] via-[#d9a441] to-[#f9dfa0] opacity-90 shadow-[0_0_20px_rgba(249,223,160,0.75)]" />
       </div>
 
       {/* RIGHT VELVET CURTAIN */}
       <div
         style={{
           ...curtainPleatsStyle,
-          transition: 'transform 1.65s cubic-bezier(0.76, 0, 0.24, 1)',
+          transition: 'transform 1.75s cubic-bezier(0.76, 0, 0.24, 1)',
           transform: isOpening ? 'translateX(104%) skewY(1.5deg)' : 'translateX(0%)',
         }}
         className="fixed inset-y-0 right-0 w-1/2 shadow-[-14px_0_50px_rgba(0,0,0,0.75)]"
       >
-        <div className="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-[#f9dfa0] via-[#d9a441] to-[#f9dfa0] opacity-85 shadow-[0_0_18px_rgba(249,223,160,0.65)]" />
+        <div className="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-[#f9dfa0] via-[#d9a441] to-[#f9dfa0] opacity-90 shadow-[0_0_20px_rgba(249,223,160,0.75)]" />
       </div>
 
       {/* Top Velvet Pelmet / Theatre Valance */}
       <div
         style={{
-          transition: 'transform 1.3s cubic-bezier(0.76, 0, 0.24, 1), opacity 1.1s ease',
+          transition: 'transform 1.35s cubic-bezier(0.76, 0, 0.24, 1), opacity 1.1s ease',
           transform: isOpening ? 'translateY(-110%)' : 'translateY(0%)',
           opacity: isOpening ? 0 : 1,
         }}
         className="pointer-events-none fixed inset-x-0 top-0 h-10 sm:h-14 bg-gradient-to-b from-[#0b0509] via-[#1c0a14] to-transparent border-b border-[#f9dfa0]/20"
       />
 
-      {/* Ambient Stardust & Opening Sparkle Burst Canvas */}
+      {/* Discreet Top-Right Christmas Music Control Pill */}
+      {!isOpening && (
+        <button
+          type="button"
+          onClick={handleToggleMusic}
+          className="fixed right-4 top-4 z-30 inline-flex items-center gap-2 rounded-full border border-[#f9dfa0]/45 bg-[#180c13]/85 px-3.5 py-2 font-brand text-[9px] font-semibold uppercase tracking-[0.18em] text-[#f9dfa0] backdrop-blur-md shadow-lg transition hover:bg-[#e53e78] hover:text-white cursor-pointer"
+        >
+          {musicState === 'playing' ? (
+            <>
+              <Volume2 className="h-3.5 w-3.5 animate-pulse" />
+              <span>Musique de Noël</span>
+            </>
+          ) : musicState === 'muted' ? (
+            <>
+              <VolumeX className="h-3.5 w-3.5" />
+              <span>Son coupé</span>
+            </>
+          ) : (
+            <>
+              <Music className="h-3.5 w-3.5 animate-bounce" />
+              <span>Activer la musique ✨</span>
+            </>
+          )}
+        </button>
+      )}
+
+      {/* Ambient Stardust & Opening 240+ Paillettes Glitter Canvas */}
       <canvas
         ref={canvasRef}
-        className="pointer-events-none fixed inset-0 z-10 h-full w-full"
+        className="pointer-events-none fixed inset-0 z-[25] h-full w-full"
       />
 
       {/* CENTER LUXURY CHRISTMAS INVITATION CARD */}
       <div
         style={{
-          transition: 'opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)',
+          transition: 'opacity 0.5s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)',
           opacity: isOpening ? 0 : 1,
           transform: isOpening ? 'scale(0.92) translateY(-14px)' : 'scale(1) translateY(0)',
         }}
-        className="relative z-20 flex min-h-full w-full items-center justify-center px-4 py-6"
+        className="relative z-20 flex min-h-full w-full items-center justify-center px-4 py-14 sm:py-6"
       >
         <div className="w-full max-w-[460px] sm:max-w-[540px] rounded-[32px] border border-[#f9dfa0]/40 bg-[#180c13]/88 p-6 sm:p-9 text-center text-white backdrop-blur-xl shadow-[0_35px_110px_rgba(0,0,0,0.78),0_0_80px_rgba(229,62,120,0.24)]">
           {/* Glowing Gift Emblem */}
@@ -300,6 +472,12 @@ export const ChristmasGiftReveal: React.FC<ChristmasGiftRevealProps> = ({
             <span>Lever le Rideau</span>
             <Sparkles className="h-4 w-4 text-[#f9dfa0] transition-transform duration-300 group-hover:-rotate-12" />
           </button>
+
+          {musicState === 'awaiting-tap' && (
+            <p className="mt-3 font-brand text-[8.5px] uppercase tracking-[0.24em] text-[#f9dfa0]/85 whitespace-nowrap">
+              🔊 Touche l’écran pour lancer la musique de Noël ✨
+            </p>
+          )}
         </div>
       </div>
     </div>
