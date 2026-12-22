@@ -22,13 +22,15 @@ import { PaletteSwitcher, type PaletteId } from '../components/PaletteSwitcher';
 import { ServicesMenu } from '../components/ServicesMenu';
 import { GiftCard3D } from '../components/GiftCard3D';
 import { Tilt3DCard } from '../components/Tilt3DCard';
-import { SALON_INFO, SUPPLIER_BRANDS, VERIFIED_REVIEWS } from '../data/salonData';
+import { useSalonCms } from '../context/SalonCmsContext';
+import { SUPPLIER_BRANDS, VERIFIED_REVIEWS } from '../data/salonData';
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface Version6Props {
   onOpenBooking: (service?: string) => void;
   onOpenTryOn: () => void;
+  onOpenAdmin: () => void;
   activePalette: PaletteId;
   onChangePalette: (id: PaletteId) => void;
 }
@@ -44,9 +46,12 @@ const NARRATIVE_ACTS = [
 export const Version6Narrative3D: React.FC<Version6Props> = ({
   onOpenBooking,
   onOpenTryOn,
+  onOpenAdmin,
   activePalette,
   onChangePalette,
 }) => {
+  const { data } = useSalonCms();
+  const SALON_INFO = data.salonInfo;
   const rootRef = useRef<HTMLDivElement>(null);
   const storyRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<number>(0);
@@ -527,9 +532,17 @@ export const Version6Narrative3D: React.FC<Version6Props> = ({
             </div>
 
             <div className="min-w-0 lg:col-span-6 rounded-[26px] border border-[var(--border-accent)] bg-white p-6 sm:p-8 space-y-4 shadow-sm">
-              <h3 className="font-serif-editorial text-3xl font-light text-[var(--ink-primary)] whitespace-nowrap">
-                Nous <span className="italic text-rosegold-metallic">Trouver</span>
-              </h3>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-serif-editorial text-3xl font-light text-[var(--ink-primary)] whitespace-nowrap">
+                  Nous <span className="italic text-rosegold-metallic">Trouver</span>
+                </h3>
+                <button
+                  onClick={onOpenAdmin}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-accent)] bg-[var(--bg-soft)] px-3 py-1 font-brand text-[9px] font-semibold uppercase tracking-[0.16em] text-[var(--rose-vivid)] whitespace-nowrap transition hover:bg-[var(--rose-vivid)] hover:text-white cursor-pointer"
+                >
+                  Espace Doriana
+                </button>
+              </div>
               <div className="space-y-3 text-xs sm:text-sm text-[var(--ink-secondary)]">
                 <p className="flex items-center gap-3">
                   <MapPin className="h-4 w-4 shrink-0 text-[var(--rose-vivid)]" />
@@ -541,17 +554,26 @@ export const Version6Narrative3D: React.FC<Version6Props> = ({
                     {SALON_INFO.phoneDisplay}
                   </a>
                 </p>
-                <p className="flex items-center gap-3">
-                  <Clock className="h-4 w-4 shrink-0 text-[var(--rose-vivid)]" />
-                  Jeu–Ven 09:00–18:00 · Samedi 09:00–17:00
-                </p>
+                <div className="flex items-start gap-3">
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--rose-vivid)]" />
+                  <div className="w-full space-y-1">
+                    {SALON_INFO.hours.map((h, i) => (
+                      <div key={i} className="flex justify-between gap-2 text-xs">
+                        <span>{h.days}</span>
+                        <span className={h.open ? 'font-semibold text-[var(--ink-primary)]' : 'text-[var(--ink-muted)]'}>
+                          {h.time}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
                 <p className="flex items-center gap-3 text-xs text-[var(--ink-muted)]">
                   <Car className="h-4 w-4 shrink-0 text-[var(--rose-vivid)]" />
-                  Parking privé gratuit devant le salon
+                  {SALON_INFO.essentials[0]?.title} — {SALON_INFO.essentials[0]?.detail}
                 </p>
                 <p className="flex items-center gap-3 text-xs text-[var(--ink-muted)]">
                   <Banknote className="h-4 w-4 shrink-0 text-[var(--rose-vivid)]" />
-                  Règlement espèces · Préavis 48h · TVA {SALON_INFO.vat}
+                  {SALON_INFO.essentials[3]?.title} · {SALON_INFO.essentials[2]?.title} · TVA {SALON_INFO.vat}
                 </p>
               </div>
               <button

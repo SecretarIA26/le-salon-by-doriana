@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Eye, EyeOff, Layers, Wand2 } from 'lucide-react';
+import { Eye, EyeOff, Layers, Lock, Wand2 } from 'lucide-react';
 
 export type VersionId = 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -53,12 +53,14 @@ interface VersionSwitcherProps {
   activeVersion: VersionId;
   onSelect: (id: VersionId) => void;
   onOpenTryOn: () => void;
+  onOpenAdmin: () => void;
 }
 
 export const VersionSwitcher: React.FC<VersionSwitcherProps> = ({
   activeVersion,
   onSelect,
   onOpenTryOn,
+  onOpenAdmin,
 }) => {
   const [hidden, setHidden] = useState(false);
 
@@ -67,15 +69,23 @@ export const VersionSwitcher: React.FC<VersionSwitcherProps> = ({
       <div className="fixed bottom-4 right-4 z-[90] flex items-center gap-2">
         <button
           onClick={onOpenTryOn}
-          className="btn-couture inline-flex items-center gap-1.5 rounded-full bg-rosegold-metallic px-3.5 py-2 font-brand text-[10px] font-semibold uppercase tracking-[0.16em] text-[#3A2D28] shadow-lg whitespace-nowrap cursor-pointer"
+          className="btn-couture inline-flex items-center gap-1.5 rounded-full bg-rosegold-metallic px-3.5 py-2 font-brand text-[10px] font-semibold uppercase tracking-[0.16em] text-white shadow-lg whitespace-nowrap cursor-pointer"
         >
           <Wand2 className="h-3.5 w-3.5" />
           <span>Miroir</span>
         </button>
         <button
+          onClick={onOpenAdmin}
+          title="Espace Administration Doriana"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#171215]/92 text-white shadow-lg backdrop-blur-md transition hover:bg-[var(--rose-vivid)] cursor-pointer"
+          aria-label="Espace Administration"
+        >
+          <Lock className="h-3.5 w-3.5" />
+        </button>
+        <button
           onClick={() => setHidden(false)}
           title="Afficher les propositions"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C99384]/50 bg-[#3B332F]/92 text-[#FAF7F5] shadow-lg backdrop-blur-md transition hover:bg-[#9C6B5E] cursor-pointer"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#171215]/92 text-white shadow-lg backdrop-blur-md transition hover:bg-[var(--rose-vivid)] cursor-pointer"
           aria-label="Afficher les propositions"
         >
           <Eye className="h-4 w-4" />
@@ -86,16 +96,15 @@ export const VersionSwitcher: React.FC<VersionSwitcherProps> = ({
 
   return (
     <div className="fixed bottom-3 left-1/2 z-[90] w-[calc(100%-1rem)] max-w-5xl -translate-x-1/2">
-      {/* Strictly SINGLE-ROW ultra-clean pill dock on both mobile (360px+) and desktop */}
-      <div className="flex items-center justify-between gap-1 rounded-full border border-[#C99384]/45 bg-[#3B332F]/94 px-1.5 py-1.5 shadow-[0_20px_50px_-14px_rgba(32,24,21,0.55)] backdrop-blur-xl sm:gap-2 sm:px-2.5">
+      <div className="flex items-center justify-between gap-1 rounded-full border border-white/15 bg-[#171215]/92 px-1.5 py-1.5 shadow-[0_20px_50px_-14px_rgba(23,18,21,0.65)] backdrop-blur-xl sm:gap-2 sm:px-2.5">
         <div className="hidden items-center gap-1.5 pl-2 pr-1 xl:flex shrink-0">
-          <Layers className="h-3.5 w-3.5 text-[#E7C3B7]" />
-          <span className="font-brand text-[9px] font-semibold uppercase tracking-[0.22em] text-[#E7C3B7] whitespace-nowrap">
+          <Layers className="h-3.5 w-3.5 text-[#ff8eb5]" />
+          <span className="font-brand text-[9px] font-semibold uppercase tracking-[0.22em] text-[#ffd6e6] whitespace-nowrap">
             Maquettes
           </span>
         </div>
 
-        {/* Single horizontal row — 28px circles on mobile, full labels on desktop */}
+        {/* Single horizontal row — compact circles on mobile, full labels on desktop */}
         <div className="no-scrollbar flex min-w-0 flex-1 items-center justify-start gap-1 overflow-x-auto sm:justify-center">
           {VERSIONS.map((v) => {
             const isActive = v.id === activeVersion;
@@ -106,13 +115,13 @@ export const VersionSwitcher: React.FC<VersionSwitcherProps> = ({
                 title={v.inspiration}
                 className={`flex h-7 w-7 shrink-0 items-center justify-center gap-1.5 rounded-full transition-all whitespace-nowrap cursor-pointer md:h-auto md:w-auto md:px-3 md:py-1.5 ${
                   isActive
-                    ? 'bg-[#FAF7F5] text-[#3A2D28] shadow-sm font-semibold'
-                    : 'bg-white/8 text-[#F5ECEA] hover:bg-white/15'
+                    ? 'bg-white text-[#171215] shadow-sm font-semibold'
+                    : 'bg-white/10 text-[#ffeef5] hover:bg-white/18'
                 }`}
               >
                 <span
                   className={`font-serif-editorial text-xs sm:text-sm italic ${
-                    isActive ? 'text-[#9C6B5E]' : 'text-[#E7C3B7]'
+                    isActive ? 'text-[var(--rose-vivid)]' : 'text-[#ff8eb5]'
                   }`}
                 >
                   {v.code}
@@ -125,21 +134,30 @@ export const VersionSwitcher: React.FC<VersionSwitcherProps> = ({
           })}
         </div>
 
-        {/* Compact Miroir Virtuel & Hide buttons — always fits single-row */}
+        {/* Compact Miroir Virtuel, Admin Lock & Hide buttons — always fits single-row */}
         <div className="flex shrink-0 items-center gap-1">
           <button
             onClick={onOpenTryOn}
-            className="btn-couture inline-flex h-7 items-center gap-1 rounded-full bg-rosegold-metallic px-2.5 sm:h-auto sm:px-3.5 sm:py-1.5 font-brand text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-[#3A2D28] whitespace-nowrap cursor-pointer"
+            className="btn-couture inline-flex h-7 items-center gap-1 rounded-full bg-rosegold-metallic px-2.5 sm:h-auto sm:px-3.5 sm:py-1.5 font-brand text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-white whitespace-nowrap cursor-pointer"
           >
             <Wand2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
             <span>Miroir</span>
-            <span className="hidden sm:inline">Virtuel</span>
+          </button>
+
+          <button
+            onClick={onOpenAdmin}
+            title="Console Admin Doriana (PIN 2026)"
+            className="inline-flex h-7 items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2 sm:h-8 sm:px-3 font-brand text-[9px] font-semibold uppercase tracking-[0.14em] text-[#ffd6e6] transition hover:bg-[var(--rose-vivid)] hover:text-white whitespace-nowrap cursor-pointer"
+            aria-label="Ouvrir Espace Admin Doriana"
+          >
+            <Lock className="h-3 w-3" />
+            <span className="hidden sm:inline">Admin</span>
           </button>
 
           <button
             onClick={() => setHidden(true)}
             title="Masquer la barre"
-            className="inline-flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/8 text-[#E7C3B7] transition hover:bg-white/20 cursor-pointer"
+            className="inline-flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/8 text-[#ffd6e6] transition hover:bg-white/20 cursor-pointer"
             aria-label="Masquer la barre"
           >
             <EyeOff className="h-3.5 w-3.5" />

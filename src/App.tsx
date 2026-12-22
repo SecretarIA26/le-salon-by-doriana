@@ -2,11 +2,13 @@ import React, { useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Megaphone } from 'lucide-react';
+import { SalonCmsProvider, useSalonCms } from './context/SalonCmsContext';
 import { Preloader } from './components/Preloader';
 import { BookingModal } from './components/BookingModal';
 import { VirtualTryOnStudio } from './components/VirtualTryOnStudio';
+import { AdminConsoleModal } from './components/AdminConsoleModal';
 import { VersionSwitcher, type VersionId } from './components/VersionSwitcher';
-import { type PaletteId } from './components/PaletteSwitcher';
 import { Version1Atelier } from './versions/Version1Atelier';
 import { Version2Vogue } from './versions/Version2Vogue';
 import { Version3Palais } from './versions/Version3Palais';
@@ -24,22 +26,19 @@ function getInitialVersion(): VersionId {
   return 6;
 }
 
-function getInitialMirrorOpen(): boolean {
+function getInitialFlag(keys: string[]): boolean {
   if (typeof window === 'undefined') return false;
   const params = new URLSearchParams(window.location.search);
-  return params.get('miroir') === '1' || params.get('tryon') === '1';
+  return keys.some((k) => params.get(k) === '1');
 }
 
-export const App: React.FC = () => {
+const SalonExperience: React.FC = () => {
+  const { data, setPalette } = useSalonCms();
   const [activeVersion, setActiveVersion] = useState<VersionId>(getInitialVersion);
-  const [activePalette, setActivePalette] = useState<PaletteId>('noir-rose');
   const [bookingOpen, setBookingOpen] = useState(false);
-  const [tryOnOpen, setTryOnOpen] = useState<boolean>(getInitialMirrorOpen);
+  const [tryOnOpen, setTryOnOpen] = useState<boolean>(() => getInitialFlag(['miroir', 'tryon']));
+  const [adminOpen, setAdminOpen] = useState<boolean>(() => getInitialFlag(['admin', 'doriana']));
   const [selectedService, setSelectedService] = useState<string | undefined>(undefined);
-
-  useEffect(() => {
-    document.documentElement.dataset.palette = activePalette;
-  }, [activePalette]);
 
   const openBooking = (service?: string) => {
     setSelectedService(service);
@@ -83,12 +82,21 @@ export const App: React.FC = () => {
     <div className="relative min-h-screen bg-[var(--bg-page)]">
       <Preloader />
 
+      {/* Live Announcement Flash Bar controlled by Doriana from Admin Console */}
+      {data.announcement.enabled && data.announcement.text.trim() && (
+        <div className="relative z-[60] flex items-center justify-center gap-2 bg-[var(--rose-vivid)] px-4 py-2 text-center text-[11px] sm:text-xs font-medium text-white">
+          <Megaphone className="h-3.5 w-3.5 shrink-0" />
+          <span>{data.announcement.text}</span>
+        </div>
+      )}
+
       {activeVersion === 6 && (
         <Version6Narrative3D
           onOpenBooking={openBooking}
           onOpenTryOn={() => setTryOnOpen(true)}
-          activePalette={activePalette}
-          onChangePalette={setActivePalette}
+          onOpenAdmin={() => setAdminOpen(true)}
+          activePalette={data.palette}
+          onChangePalette={setPalette}
         />
       )}
       {activeVersion === 5 && (
@@ -103,6 +111,7 @@ export const App: React.FC = () => {
         activeVersion={activeVersion}
         onSelect={handleSelectVersion}
         onOpenTryOn={() => setTryOnOpen(true)}
+        onOpenAdmin={() => setAdminOpen(true)}
       />
 
       <VirtualTryOnStudio
@@ -110,6 +119,8 @@ export const App: React.FC = () => {
         onClose={() => setTryOnOpen(false)}
         onBookLook={(serviceLabel) => openBooking(serviceLabel)}
       />
+
+      <AdminConsoleModal open={adminOpen} onClose={() => setAdminOpen(false)} />
 
       <BookingModal
         open={bookingOpen}
@@ -119,5 +130,11 @@ export const App: React.FC = () => {
     </div>
   );
 };
+
+export const App: React.FC = () => (
+  <SalonCmsProvider>
+    <SalonExperience />
+  </SalonCmsProvider>
+);
 
 export default App;

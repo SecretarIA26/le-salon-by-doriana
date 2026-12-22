@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
-import { SERVICE_CATEGORIES } from '../data/salonData';
+import { useSalonCms } from '../context/SalonCmsContext';
 import { Tilt3DCard } from './Tilt3DCard';
 
 interface ServicesMenuProps {
@@ -8,9 +8,10 @@ interface ServicesMenuProps {
 }
 
 export const ServicesMenu: React.FC<ServicesMenuProps> = ({ onSelectService }) => {
-  const [activeId, setActiveId] = useState<string>(SERVICE_CATEGORIES[0].id);
-  const activeCategory =
-    SERVICE_CATEGORIES.find((c) => c.id === activeId) ?? SERVICE_CATEGORIES[0];
+  const { data } = useSalonCms();
+  const categories = data.serviceCategories;
+  const [activeId, setActiveId] = useState<string>(categories[0]?.id ?? 'coloration');
+  const activeCategory = categories.find((c) => c.id === activeId) ?? categories[0];
 
   return (
     <section id="carte" className="relative py-16 sm:py-28 bg-[#FAF7F5]">
@@ -30,7 +31,7 @@ export const ServicesMenu: React.FC<ServicesMenuProps> = ({ onSelectService }) =
 
         {/* Single-row horizontal scrollable category bar on mobile, centered on desktop */}
         <div className="no-scrollbar mt-8 flex flex-nowrap items-center gap-2 overflow-x-auto pb-2 sm:mt-12 sm:flex-wrap sm:justify-center sm:overflow-visible reveal-up">
-          {SERVICE_CATEGORIES.map((cat) => {
+          {categories.map((cat) => {
             const isActive = cat.id === activeId;
             return (
               <button

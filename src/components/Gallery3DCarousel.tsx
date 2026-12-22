@@ -12,37 +12,9 @@ import {
   ArrowUpRight,
   Rotate3d,
 } from 'lucide-react';
-import { REAL_SALON_GALLERY, SALON_INFO } from '../data/salonData';
+import { compressImageFile, useSalonCms, type CmsGalleryItem } from '../context/SalonCmsContext';
 
-export interface Gallery3DItem {
-  id: string;
-  title: string;
-  category: string;
-  group: 'coiffure' | 'salon';
-  priceHint: string;
-  image: string;
-  note: string;
-}
-
-const INITIAL_ITEMS: Gallery3DItem[] = [
-  ...REAL_SALON_GALLERY.slice(0, 5).map((item) => ({
-    ...item,
-    group: 'coiffure' as const,
-  })),
-  {
-    id: 'real-cover-card',
-    title: 'Les Miroirs en Arche',
-    category: 'Le Salon · Baudour',
-    group: 'salon',
-    priceHint: '60 Rue Chêne Hayette',
-    image: 'images/real/real-cover.jpg',
-    note: 'Notre écrin rose poudré lumineux avec 3 grands miroirs en arche.',
-  },
-  ...REAL_SALON_GALLERY.slice(5).map((item) => ({
-    ...item,
-    group: 'salon' as const,
-  })),
-];
+export type Gallery3DItem = CmsGalleryItem;
 
 interface Gallery3DCarouselProps {
   onBookLook: (title: string) => void;
@@ -50,14 +22,13 @@ interface Gallery3DCarouselProps {
 
 /**
  * Gallery3DCarousel — Interactive 3D Cylinder / Coverflow Photo Gallery
- * - Smooth drag / finger swipe with inertial momentum physics
- * - Click any side photo to smoothly rotate it into the 3D center spotlight
- * - Filter between "Toutes", "Réalisations Coiffure", and "Le Salon"
- * - Fullscreen 4K Lightbox with direct Salonkee booking CTA
- * - Live "+ Ajouter photos Insta" picker to test any extra Instagram photos right in the 3D ring!
+ * Live-synced with Espace Doriana Admin Console!
  */
 export const Gallery3DCarousel: React.FC<Gallery3DCarouselProps> = ({ onBookLook }) => {
-  const [items, setItems] = useState<Gallery3DItem[]>(INITIAL_ITEMS);
+  const { data, addGalleryPhoto } = useSalonCms();
+  const items = data.gallery;
+  const salonInfo = data.salonInfo;
+
   const [filter, setFilter] = useState<'all' | 'coiffure' | 'salon'>('all');
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [autoPlay, setAutoPlay] = useState<boolean>(true);
@@ -113,29 +84,28 @@ export const Gallery3DCarousel: React.FC<Gallery3DCarouselProps> = ({ onBookLook
     setIsDragging(false);
   };
 
-  // Allow user/Doriana to drop extra Instagram photos directly into the live 3D carousel
-  const handleAddInstaPhotos = (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Allow user/Doriana to drop extra Instagram photos directly into the live 3D carousel & persist them
+  const handleAddInstaPhotos = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
     if (!files.length) return;
-    files.forEach((file, idx) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result !== 'string') return;
-        const newItem: Gallery3DItem = {
-          id: `insta-${Date.now()}-${idx}`,
+    for (const file of files) {
+      try {
+        const compressed = await compressImageFile(file, 1080, 0.84);
+        addGalleryPhoto({
           title: 'Photo Instagram Doriana',
-          category: '@LESALONBYDORIANA',
+          category: salonInfo.instagramHandle,
           group: 'coiffure',
           priceHint: 'Sur Rendez-vous',
-          image: reader.result,
-          note: 'Réalisation importée depuis votre galerie Instagram.',
-        };
-        setItems((prev) => [newItem, ...prev]);
-        setFilter('all');
-        setActiveIndex(0);
-      };
-      reader.readAsDataURL(file);
-    });
+          image: compressed,
+          note: 'Réalisation ajoutée depuis Instagram.',
+        });
+      } catch {
+        // skip unreadable file
+      }
+    }
+    setFilter('all');
+    setActiveIndex(0);
+    e.target.value = '';
   };
 
   return (
@@ -174,13 +144,13 @@ export const Gallery3DCarousel: React.FC<Gallery3DCarouselProps> = ({ onBookLook
             </button>
 
             <a
-              href={SALON_INFO.instagramUrl}
+              href={salonInfo.instagramUrl}
               target="_blank"
               rel="noreferrer"
               className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[var(--ink-primary)] px-4 py-2 font-brand text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.16em] text-white whitespace-nowrap transition hover:bg-[var(--rose-vivid)]"
             >
               <Instagram className="h-3.5 w-3.5 text-[var(--rose-bright)]" />
-              {SALON_INFO.instagramHandle}
+              {salonInfo.instagramHandle}
             </a>
           </div>
         </div>
